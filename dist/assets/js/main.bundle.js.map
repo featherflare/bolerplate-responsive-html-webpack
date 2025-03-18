@@ -1,0 +1,1 @@
+{"version":3,"file":"assets/js/main.bundle.js","mappings":"mBAAAA,QAAQC,IAAI,O","sources":["webpack://crystal_sport_web_app/./src/index.js"],"sourcesContent":["console.log('test')\n"],"names":["console","log"],"sourceRoot":""}

@@ -1,4 +1,5 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin')
+const CopyWebpackPlugin = require('copy-webpack-plugin')
 const path = require('path')
 
 module.exports = {
@@ -16,7 +17,7 @@ module.exports = {
   },
 
   output: {
-    filename: '[name].bundle.js',
+    filename: 'assets/js/[name].bundle.js',
     path: path.resolve(__dirname, 'dist'),
     clean: true, // Clean the dist folder on each build
   },
@@ -52,6 +53,9 @@ module.exports = {
       {
         test: /\.(png|jpg|jpeg|gif|svg)$/, // Handle assets like images
         type: 'asset/resource',
+        generator: {
+          filename: 'assets/images/[name][ext]', // Store images in dist/assets/images
+        },
       },
     ],
   },
@@ -103,6 +107,12 @@ module.exports = {
       template: 'src/screen/topup/topup.html',
       favicon: 'src/favicon.ico',
       chunks: ['topup'],
+    }),
+    new CopyWebpackPlugin({
+      patterns: [
+        { from: 'assets/styles', to: 'assets/styles' },
+        { from: 'assets/images', to: 'assets/images' },
+      ],
     }),
   ],
   devtool: 'source-map', // Enable source maps for easier debugging
