@@ -1,3 +1,129 @@
+:root {
+  --perwidth: 1dvw;
+}
+@media (max-aspect-ratio: 3/4) {
+  :root {
+    --perwidth: 1dvw;
+  }
+}
+@media (min-aspect-ratio: 3/4) {
+  :root {
+    --perwidth: calc((100dvh * 3 / 4) / 100);
+  }
+}
+
+.prompt-thin {
+  font-family: "Prompt", sans-serif;
+  font-weight: 100;
+  font-style: normal;
+}
+
+.prompt-extralight {
+  font-family: "Prompt", sans-serif;
+  font-weight: 200;
+  font-style: normal;
+}
+
+.prompt-light, .header .booking-court .user-booking-text, .header .dashboard .wallet-row .wallet-total .wallet-total-row .wallet-total-header .wallet-total-bottom, .header .dashboard .booking-row .booking .booking-count .booking-text, .header .dashboard .booking-row .courses .header,
+.header .dashboard .booking-row .coachs .header,
+.header .dashboard .booking-row .courts .header, .header .dashboard .dashboard-header {
+  font-family: "Prompt", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.prompt-regular, .header .dashboard .wallet-row .wallet-total .wallet-total-btn .wallet-total-btn-text, .header .dashboard .wallet-row .wallet-your .wallet-your-text .wallet-your-text-1 {
+  font-family: "Prompt", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.prompt-medium, .header .dashboard .wallet-row .wallet-total .wallet-total-row .wallet-total-header .wallet-total-top {
+  font-family: "Prompt", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.prompt-semibold, .header .booking-court .user-booking-text .user-booking-text-2, .header .dashboard .wallet-row .wallet-total .wallet-total-row .wallet-total-num, .header .dashboard .wallet-row .wallet-your .wallet-your-text .wallet-your-text-2, .header .dashboard .booking-row .booking .booking-header, .header .dashboard .dashboard-header span {
+  font-family: "Prompt", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.prompt-bold, .header .dashboard .booking-row .booking .booking-count, .header .dashboard .booking-row .courses .count,
+.header .dashboard .booking-row .coachs .count,
+.header .dashboard .booking-row .courts .count {
+  font-family: "Prompt", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.prompt-extrabold {
+  font-family: "Prompt", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+}
+
+.prompt-black {
+  font-family: "Prompt", sans-serif;
+  font-weight: 900;
+  font-style: normal;
+}
+
+.prompt-thin-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 100;
+  font-style: italic;
+}
+
+.prompt-extralight-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 200;
+  font-style: italic;
+}
+
+.prompt-light-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.prompt-regular-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.prompt-medium-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.prompt-semibold-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.prompt-bold-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.prompt-extrabold-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.prompt-black-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 900;
+  font-style: italic;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -11,27 +137,303 @@ html {
 
 body {
   background-color: #c7c7c7;
-  max-width: 75dvh;
-  height: 100%;
-  margin: 0 auto;
   box-shadow: 0px 11px 23px 0px rgba(0, 0, 0, 0.1019607843), 0px 42px 42px 0px rgba(0, 0, 0, 0.0901960784), 0px 95px 57px 0px rgba(0, 0, 0, 0.0509803922), 0px 168px 67px 0px rgba(0, 0, 0, 0.0117647059), 0px 263px 74px 0px rgba(0, 0, 0, 0);
+}
+@media (max-aspect-ratio: 3/4) {
+  body {
+    width: 100dvw;
+  }
+}
+@media (min-aspect-ratio: 3/4) {
+  body {
+    width: 75dvh;
+    margin: 0 auto;
+  }
 }
 
 .header {
   display: block;
   position: relative;
-  width: 100%;
+  width: calc(100 * var(--perwidth));
 }
 .header .background-header {
-  width: 100%;
+  width: calc(100% - 10 * var(--perwidth));
   aspect-ratio: 2/1;
+  margin-bottom: calc(71 * var(--perwidth));
   background-image: url("/assets/images/home-bg.png");
   background-position: 50% 50%;
   background-repeat: no-repeat;
   background-size: cover;
+  padding: calc(10 * var(--perwidth)) calc(5 * var(--perwidth));
+  display: flex;
+  justify-content: space-between;
+}
+.header .background-header .header-icon {
+  height: calc(9 * var(--perwidth));
+  aspect-ratio: 3/1;
+  background-image: url("/assets/images/appicon.svg");
+  background-position: 0% -50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.header .background-header .header-action {
+  padding: calc(1.5 * var(--perwidth)) 0;
+  height: calc(9 * var(--perwidth));
+  display: flex;
+  gap: calc(5 * var(--perwidth));
+}
+.header .background-header .header-action .header-profile {
+  height: calc(6 * var(--perwidth));
+  aspect-ratio: 1/1;
+  background-image: url("/assets/images/profile.svg");
+  background-position: 0% -50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.header .background-header .header-action .header-noti {
+  height: calc(6 * var(--perwidth));
+  aspect-ratio: 1/1;
+  background-image: url("/assets/images/notification.svg");
+  background-position: 0% -50%;
+  background-repeat: no-repeat;
+  background-size: contain;
 }
 .header .dashboard {
+  position: absolute;
+  top: calc(29 * var(--perwidth));
   background-color: #fff;
+  width: calc(100% - 12 * var(--perwidth));
+  padding: calc(3 * var(--perwidth)) calc(6 * var(--perwidth));
+  border-radius: calc(6 * var(--perwidth));
+  color: #333333;
+  box-shadow: 0px 4px 12.5px 0px rgba(0, 0, 0, 0.1490196078);
+}
+.header .dashboard .dashboard-header {
+  color: #c1c1c1;
+  font-size: calc(4 * var(--perwidth));
+  text-align: center;
+}
+.header .dashboard .booking-row {
+  display: flex;
+  padding: calc(4 * var(--perwidth)) 0;
+  justify-content: space-between;
+}
+.header .dashboard .booking-row .divider-vertical {
+  width: calc(0.25 * var(--perwidth));
+  height: calc(28 * var(--perwidth));
+  background-image: linear-gradient(#c1c1c1 50%, rgba(255, 255, 255, 0) 0%);
+  background-position: right;
+  background-size: calc(0.25 * var(--perwidth)) 10px;
+  background-repeat: repeat-y;
+}
+.header .dashboard .booking-row .courses,
+.header .dashboard .booking-row .coachs,
+.header .dashboard .booking-row .courts {
+  position: relative;
+  width: calc(20 * var(--perwidth) - 9 * var(--perwidth));
+  padding: calc(4 * var(--perwidth));
+  text-align: right;
+}
+.header .dashboard .booking-row .courses .icon,
+.header .dashboard .booking-row .coachs .icon,
+.header .dashboard .booking-row .courts .icon {
+  margin-left: auto;
+  padding-bottom: calc(3 * var(--perwidth));
+  width: calc(7 * var(--perwidth));
+  aspect-ratio: 1/1;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.header .dashboard .booking-row .courses .count,
+.header .dashboard .booking-row .coachs .count,
+.header .dashboard .booking-row .courts .count {
+  font-size: calc(8 * var(--perwidth));
+  line-height: 1;
+}
+.header .dashboard .booking-row .courses .header,
+.header .dashboard .booking-row .coachs .header,
+.header .dashboard .booking-row .courts .header {
+  width: calc(20 * var(--perwidth) - 9 * var(--perwidth));
+  font-size: calc(2.5 * var(--perwidth));
+  line-height: 1;
+}
+.header .dashboard .booking-row .courses .icon {
+  background-image: url("/assets/images/courses.svg");
+}
+.header .dashboard .booking-row .coachs .icon {
+  background-image: url("/assets/images/coachs.svg");
+}
+.header .dashboard .booking-row .courts .icon {
+  background-image: url("/assets/images/courts.svg");
+}
+.header .dashboard .booking-row .booking {
+  width: calc(40 * var(--perwidth) - 9 * var(--perwidth));
+  padding: calc(4 * var(--perwidth));
+}
+.header .dashboard .booking-row .booking .booking-icon {
+  position: relative;
+  width: calc(7 * var(--perwidth));
+  aspect-ratio: 1/1;
+}
+.header .dashboard .booking-row .booking .booking-icon::before {
+  position: absolute;
+  z-index: 0;
+  content: "";
+  width: calc(6 * var(--perwidth));
+  top: calc(-2.5 * var(--perwidth));
+  right: calc(-2.5 * var(--perwidth));
+  aspect-ratio: 1/1;
+  border-radius: calc(7 * var(--perwidth));
+  background-color: #d0d80b;
+}
+.header .dashboard .booking-row .booking .booking-icon::after {
+  position: absolute;
+  z-index: 0;
+  content: "";
+  width: calc(7 * var(--perwidth));
+  aspect-ratio: 1/1;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("/assets/images/booking.svg");
+}
+.header .dashboard .booking-row .booking .booking-count {
+  font-size: calc(10 * var(--perwidth));
+  line-height: 1;
+}
+.header .dashboard .booking-row .booking .booking-count .booking-text {
+  font-size: calc(2.5 * var(--perwidth));
+  line-height: 1;
+}
+.header .dashboard .booking-row .booking .booking-header {
+  font-size: calc(3 * var(--perwidth));
+  line-height: 1.5;
+}
+.header .dashboard .divider-horizontal {
+  height: calc(0.25 * var(--perwidth));
   width: 100%;
-  padding: 0 24px;
+  background-color: #c1c1c1;
+}
+.header .dashboard .wallet-row {
+  display: flex;
+  padding: calc(8 * var(--perwidth)) calc(4 * var(--perwidth)) calc(19 * var(--perwidth)) calc(4 * var(--perwidth));
+  justify-content: space-between;
+  align-items: center;
+}
+.header .dashboard .wallet-row .wallet-your .wallet-your-icon {
+  position: relative;
+  width: calc(9 * var(--perwidth));
+  aspect-ratio: 1/1;
+}
+.header .dashboard .wallet-row .wallet-your .wallet-your-icon::before {
+  position: absolute;
+  z-index: 0;
+  content: "";
+  width: calc(9 * var(--perwidth));
+  top: calc(-4 * var(--perwidth));
+  right: calc(-4 * var(--perwidth));
+  aspect-ratio: 1/1;
+  border-radius: calc(7 * var(--perwidth));
+  background-color: #d0d80b;
+}
+.header .dashboard .wallet-row .wallet-your .wallet-your-icon::after {
+  position: absolute;
+  z-index: 0;
+  content: "";
+  width: calc(9 * var(--perwidth));
+  aspect-ratio: 1/1;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("/assets/images/wallet.svg");
+}
+.header .dashboard .wallet-row .wallet-your .wallet-your-text {
+  font-size: calc(4.5 * var(--perwidth));
+  line-height: 1;
+  color: #10183f;
+}
+.header .dashboard .wallet-row .wallet-total .wallet-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(7 * var(--perwidth));
+}
+.header .dashboard .wallet-row .wallet-total .wallet-total-row .wallet-total-header .wallet-total-top {
+  font-size: calc(4 * var(--perwidth));
+  line-height: 1;
+  text-align: right;
+}
+.header .dashboard .wallet-row .wallet-total .wallet-total-row .wallet-total-header .wallet-total-bottom {
+  font-size: calc(2.5 * var(--perwidth));
+  line-height: 1;
+  text-align: right;
+}
+.header .dashboard .wallet-row .wallet-total .wallet-total-row .wallet-total-num {
+  font-size: calc(7 * var(--perwidth));
+  line-height: 1;
+  color: #10183f;
+}
+.header .dashboard .wallet-row .wallet-total .wallet-total-btn {
+  display: flex;
+  gap: calc(2.5 * var(--perwidth));
+  margin-top: calc(4 * var(--perwidth));
+  margin-left: auto;
+  width: -moz-min-content;
+  width: min-content;
+  padding: calc(2 * var(--perwidth)) calc(4 * var(--perwidth));
+  border-radius: calc(10 * var(--perwidth));
+  background-color: #10183f;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.1490196078);
+}
+.header .dashboard .wallet-row .wallet-total .wallet-total-btn .wallet-total-btn-icon {
+  width: calc(4 * var(--perwidth));
+  aspect-ratio: 1/1;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("/assets/images/topup.svg");
+}
+.header .dashboard .wallet-row .wallet-total .wallet-total-btn .wallet-total-btn-text {
+  color: #f3f3f3;
+  font-size: calc(4 * var(--perwidth));
+}
+.header .booking-court {
+  position: absolute;
+  bottom: calc(-73 * var(--perwidth));
+  width: calc(100% - 30 * var(--perwidth));
+  margin: 0 calc(10 * var(--perwidth));
+  border-radius: calc(6 * var(--perwidth));
+  color: #f3f3f3;
+  background-color: #10183f;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.1490196078);
+  padding: calc(3 * var(--perwidth)) calc(5 * var(--perwidth));
+  display: flex;
+  justify-content: space-between;
+}
+.header .booking-court .user-booking-text {
+  font-size: calc(6 * var(--perwidth));
+  line-height: 0.9;
+}
+.header .booking-court .user-booking-text .user-booking-text-3 {
+  line-height: 1.2;
+  font-size: calc(4.5 * var(--perwidth));
+}
+.header .booking-court .user-booking-img {
+  height: calc(16.5 * var(--perwidth));
+  aspect-ratio: 2/1;
+  background-position: 50% calc(2 * var(--perwidth));
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("/assets/images/find-your-court.png");
+}
+
+.coach-section {
+  background-color: #fff;
+  width: calc(100% - 12 * var(--perwidth));
+  padding: calc(8 * var(--perwidth)) calc(6 * var(--perwidth));
+  border-radius: calc(6 * var(--perwidth));
+  color: #333333;
+  box-shadow: 0px 4px 12.5px 0px rgba(0, 0, 0, 0.1490196078);
+  margin-top: calc(79 * var(--perwidth));
 }/*# sourceMappingURL=styles.css.map */

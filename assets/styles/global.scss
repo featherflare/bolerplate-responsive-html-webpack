@@ -1,3 +1,15 @@
+:root {
+  --perwidth: 1dvw;
+
+  @media (max-aspect-ratio: 3/4) {
+    --perwidth: 1dvw;
+  }
+
+  @media (min-aspect-ratio: 3/4) {
+    --perwidth: calc((100dvh * 3 / 4) / 100);
+  }
+}
+
 // Color Theme //
 $background-color: #c7c7c7;
 $primary-color: #10183f;
@@ -9,6 +21,8 @@ $textread-medium-color: #c1c1c1;
 $textread-light-color: #f3f3f3;
 $box-color: #dadada;
 $border-color: #dddddd;
+
+$perwidth: clamp(1dvw, calc((100dvh * 0.75) * 0.01), 100dvw);
 
 // Gradian Color Theme //
 $history-background-color: linearGradient(180deg, #587ebf 0%, #10183f 72.4%);
@@ -30,6 +44,12 @@ $screen-shadow:
   0px 263px 74px 0px #00000000;
 
 // Font Theme //
+
+@mixin prompt($font-weight, $font-style) {
+  font-family: 'Prompt', sans-serif;
+  font-weight: $font-weight;
+  font-style: $font-style;
+}
 
 .prompt-thin {
   @include prompt(100, normal);
@@ -125,10 +145,22 @@ $screen-shadow:
   background: radial-gradient($direction, $list);
 }
 
-@mixin prompt($font-weight, $font-style) {
-  font-family: 'Prompt', sans-serif;
-  font-weight: $font-weight;
-  font-style: $font-style;
+@mixin dashedvertical($sized, $lenght, $dashlenght, $color) {
+  width: $sized;
+  height: $lenght;
+  background-image: linear-gradient($color 50%, rgba(255, 255, 255, 0) 0%);
+  background-position: right;
+  background-size: $sized $dashlenght;
+  background-repeat: repeat-y;
+}
+
+@mixin dashedhorizontal($sized, $list) {
+  height: $sized;
+  width: $lenght;
+  background-image: linear-gradient($color 50%, rgba(255, 255, 255, 0) 0%);
+  background-position: right;
+  background-size: $dashlenght $sized;
+  background-repeat: repeat-x;
 }
 
 * {
@@ -144,8 +176,13 @@ html {
 
 body {
   background-color: $background-color;
-  max-width: calc(100dvh * 3 / 4);
-  height: 100%;
-  margin: 0 auto;
   box-shadow: $screen-shadow;
+  @media (max-aspect-ratio: 3/4) {
+    width: 100dvw;
+  }
+
+  @media (min-aspect-ratio: 3/4) {
+    width: calc(100dvh * 3 / 4);
+    margin: 0 auto;
+  }
 }

@@ -3,19 +3,328 @@
 .header {
   display: block;
   position: relative;
-  width: 100%;
+  width: calc(100 * var(--perwidth));
+
   .background-header {
-    width: 100%;
+    width: calc(100% - 10 * var(--perwidth));
     aspect-ratio: 2/1;
+    margin-bottom: calc(71 * var(--perwidth));
     background-image: url('/assets/images/home-bg.png');
     background-position: 50% 50%;
     background-repeat: no-repeat;
     background-size: cover;
+    padding: calc(10 * var(--perwidth)) calc(5 * var(--perwidth));
+    display: flex;
+    justify-content: space-between;
+    .header-icon {
+      height: calc(9 * var(--perwidth));
+      aspect-ratio: 3/1;
+      background-image: url('/assets/images/appicon.svg');
+      background-position: 0% -50%;
+      background-repeat: no-repeat;
+      background-size: contain;
+    }
+    .header-action {
+      padding: calc(1.5 * var(--perwidth)) 0;
+      height: calc(9 * var(--perwidth));
+      display: flex;
+      gap: calc(5 * var(--perwidth));
+      .header-profile {
+        height: calc(6 * var(--perwidth));
+        aspect-ratio: 1/1;
+        background-image: url('/assets/images/profile.svg');
+        background-position: 0% -50%;
+        background-repeat: no-repeat;
+        background-size: contain;
+      }
+      .header-noti {
+        height: calc(6 * var(--perwidth));
+        aspect-ratio: 1/1;
+        background-image: url('/assets/images/notification.svg');
+        background-position: 0% -50%;
+        background-repeat: no-repeat;
+        background-size: contain;
+      }
+    }
   }
   .dashboard {
-    @extend .prompt-thin;
+    position: absolute;
+    top: calc(29 * var(--perwidth));
     background-color: #fff;
-    width: 100%;
-    padding: 0 24px;
+    width: calc(100% - calc(12 * var(--perwidth)));
+    padding: calc(3 * var(--perwidth)) calc(6 * var(--perwidth));
+    border-radius: calc(6 * var(--perwidth));
+    color: $textread-color;
+    box-shadow: $container-shadow;
+    .dashboard-header {
+      @extend .prompt-light;
+      color: $textread-medium-color;
+      font-size: calc(4 * var(--perwidth));
+      text-align: center;
+      span {
+        @extend .prompt-semibold;
+      }
+    }
+    .booking-row {
+      display: flex;
+      padding: calc(4 * var(--perwidth)) 0;
+      justify-content: space-between;
+      .divider-vertical {
+        @include dashedvertical(
+          calc(0.25 * var(--perwidth)),
+          calc(28 * var(--perwidth)),
+          10px,
+          $textread-medium-color
+        );
+      }
+
+      .courses,
+      .coachs,
+      .courts {
+        position: relative;
+        width: calc(20 * var(--perwidth) - 9 * var(--perwidth));
+        padding: calc(4 * var(--perwidth));
+        text-align: right;
+        .icon {
+          margin-left: auto;
+          padding-bottom: calc(3 * var(--perwidth));
+          width: calc(7 * var(--perwidth));
+          aspect-ratio: 1/1;
+          background-position: 50% 50%;
+          background-repeat: no-repeat;
+          background-size: contain;
+        }
+        .count {
+          @extend .prompt-bold;
+          font-size: calc(8 * var(--perwidth));
+          line-height: 1;
+        }
+        .header {
+          width: calc(20 * var(--perwidth) - 9 * var(--perwidth));
+          @extend .prompt-light;
+          font-size: calc(2.5 * var(--perwidth));
+          line-height: 1;
+        }
+      }
+
+      .courses {
+        .icon {
+          background-image: url('/assets/images/courses.svg');
+        }
+      }
+
+      .coachs {
+        .icon {
+          background-image: url('/assets/images/coachs.svg');
+        }
+      }
+
+      .courts {
+        .icon {
+          background-image: url('/assets/images/courts.svg');
+        }
+      }
+
+      .booking {
+        width: calc(40 * var(--perwidth) - 9 * var(--perwidth));
+        padding: calc(4 * var(--perwidth));
+        .booking-icon {
+          position: relative;
+          width: calc(7 * var(--perwidth));
+          aspect-ratio: 1/1;
+          &::before {
+            position: absolute;
+            z-index: 0;
+            content: '';
+            width: calc(6 * var(--perwidth));
+            top: calc(-2.5 * var(--perwidth));
+            right: calc(-2.5 * var(--perwidth));
+            aspect-ratio: 1/1;
+            border-radius: calc(7 * var(--perwidth));
+            background-color: $secondary-color;
+          }
+          &::after {
+            position: absolute;
+            z-index: 0;
+            content: '';
+            width: calc(7 * var(--perwidth));
+            aspect-ratio: 1/1;
+            background-position: 50% 50%;
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-image: url('/assets/images/booking.svg');
+          }
+        }
+        .booking-count {
+          @extend .prompt-bold;
+          font-size: calc(10 * var(--perwidth));
+          line-height: 1;
+          .booking-text {
+            @extend .prompt-light;
+            font-size: calc(2.5 * var(--perwidth));
+            line-height: 1;
+          }
+        }
+        .booking-header {
+          @extend .prompt-semibold;
+          font-size: calc(3 * var(--perwidth));
+          line-height: 1.5;
+        }
+      }
+    }
+
+    .divider-horizontal {
+      height: calc(0.25 * var(--perwidth));
+      width: 100%;
+      background-color: $textread-medium-color;
+    }
+
+    .wallet-row {
+      display: flex;
+      padding: calc(8 * var(--perwidth)) calc(4 * var(--perwidth))
+        calc(19 * var(--perwidth)) calc(4 * var(--perwidth));
+      justify-content: space-between;
+      align-items: center;
+
+      .wallet-your {
+        .wallet-your-icon {
+          position: relative;
+          width: calc(9 * var(--perwidth));
+          aspect-ratio: 1/1;
+          &::before {
+            position: absolute;
+            z-index: 0;
+            content: '';
+            width: calc(9 * var(--perwidth));
+            top: calc(-4 * var(--perwidth));
+            right: calc(-4 * var(--perwidth));
+            aspect-ratio: 1/1;
+            border-radius: calc(7 * var(--perwidth));
+            background-color: $secondary-color;
+          }
+          &::after {
+            position: absolute;
+            z-index: 0;
+            content: '';
+            width: calc(9 * var(--perwidth));
+            aspect-ratio: 1/1;
+            background-position: 50% 50%;
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-image: url('/assets/images/wallet.svg');
+          }
+        }
+
+        .wallet-your-text {
+          font-size: calc(4.5 * var(--perwidth));
+          line-height: 1;
+          color: $primary-color;
+
+          .wallet-your-text-1 {
+            @extend .prompt-regular;
+          }
+
+          .wallet-your-text-2 {
+            @extend .prompt-semibold;
+          }
+        }
+      }
+      .wallet-total {
+        .wallet-total-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: calc(7 * var(--perwidth));
+          .wallet-total-header {
+            .wallet-total-top {
+              @extend .prompt-medium;
+              font-size: calc(4 * var(--perwidth));
+              line-height: 1;
+              text-align: right;
+            }
+            .wallet-total-bottom {
+              @extend .prompt-light;
+              font-size: calc(2.5 * var(--perwidth));
+              line-height: 1;
+              text-align: right;
+            }
+          }
+          .wallet-total-num {
+            @extend .prompt-semibold;
+            font-size: calc(7 * var(--perwidth));
+            line-height: 1;
+            color: $primary-color;
+          }
+        }
+        .wallet-total-btn {
+          display: flex;
+          gap: calc(2.5 * var(--perwidth));
+          margin-top: calc(4 * var(--perwidth));
+          margin-left: auto;
+          width: min-content;
+          padding: calc(2 * var(--perwidth)) calc(4 * var(--perwidth));
+          border-radius: calc(10 * var(--perwidth));
+          background-color: $primary-color;
+          box-shadow: $button-shadow;
+          .wallet-total-btn-icon {
+            width: calc(4 * var(--perwidth));
+            aspect-ratio: 1/1;
+            background-position: 50% 50%;
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-image: url('/assets/images/topup.svg');
+          }
+          .wallet-total-btn-text {
+            @extend .prompt-regular;
+            color: $textread-light-color;
+            font-size: calc(4 * var(--perwidth));
+          }
+        }
+      }
+    }
   }
+
+  .booking-court {
+    position: absolute;
+    bottom: calc(-73 * var(--perwidth));
+    width: calc(100% - 30 * var(--perwidth));
+    margin: 0 calc(10 * var(--perwidth));
+    border-radius: calc(6 * var(--perwidth));
+    color: $textread-light-color;
+    background-color: $primary-color;
+    box-shadow: $button-shadow;
+    padding: calc(3 * var(--perwidth)) calc(5 * var(--perwidth));
+    display: flex;
+    justify-content: space-between;
+    .user-booking-text {
+      @extend .prompt-light;
+      font-size: calc(6 * var(--perwidth));
+      line-height: 0.9;
+      .user-booking-text-2 {
+        @extend .prompt-semibold;
+      }
+      .user-booking-text-3 {
+        line-height: 1.2;
+        font-size: calc(4.5 * var(--perwidth));
+      }
+    }
+    .user-booking-img {
+      height: calc(16.5 * var(--perwidth));
+      aspect-ratio: 2/1;
+      background-position: 50% calc(2 * var(--perwidth));
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-image: url('/assets/images/find-your-court.png');
+    }
+  }
+}
+
+.coach-section {
+  background-color: #fff;
+  width: calc(100% - calc(12 * var(--perwidth)));
+  padding: calc(8 * var(--perwidth)) calc(6 * var(--perwidth));
+  border-radius: calc(6 * var(--perwidth));
+  color: $textread-color;
+  box-shadow: $container-shadow;
+  margin-top: calc(79 * var(--perwidth));
 }
