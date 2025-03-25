@@ -24,7 +24,7 @@
   font-style: normal;
 }
 
-.prompt-light, .header .booking-court .user-booking-text, .header .dashboard .wallet-row .wallet-total .wallet-total-row .wallet-total-header .wallet-total-bottom, .header .dashboard .booking-row .booking .booking-count .booking-text, .header .dashboard .booking-row .courses .header,
+.prompt-light, .package-section .footer .footer-bar span, .package-section .footer .footer-text .footer-text-2, .package-section .footer .footer-text .footer-text-1 span, .package-section .package-padding .pro-package-header, .booking-section .booking-history-header span, .coach-section .select-team .coach-team, .coach-section .coach-select-header, .header .booking-court .user-booking-text, .header .dashboard .wallet-row .wallet-total .wallet-total-row .wallet-total-header .wallet-total-bottom, .header .dashboard .booking-row .booking .booking-count .booking-text, .header .dashboard .booking-row .courses .header,
 .header .dashboard .booking-row .coachs .header,
 .header .dashboard .booking-row .courts .header, .header .dashboard .dashboard-header {
   font-family: "Prompt", sans-serif;
@@ -44,7 +44,7 @@
   font-style: normal;
 }
 
-.prompt-semibold, .header .booking-court .user-booking-text .user-booking-text-2, .header .dashboard .wallet-row .wallet-total .wallet-total-row .wallet-total-num, .header .dashboard .wallet-row .wallet-your .wallet-your-text .wallet-your-text-2, .header .dashboard .booking-row .booking .booking-header, .header .dashboard .dashboard-header span {
+.prompt-semibold, .package-section .footer .footer-bar, .package-section .footer .footer-text .footer-text-2 span, .package-section .footer .footer-text .footer-text-1, .package-section .package-padding .pro-package-header span, .booking-section .booking-history-header, .coach-section .coach-select-header span, .header .booking-court .user-booking-text .user-booking-text-2, .header .dashboard .wallet-row .wallet-total .wallet-total-row .wallet-total-num, .header .dashboard .wallet-row .wallet-your .wallet-your-text .wallet-your-text-2, .header .dashboard .booking-row .booking .booking-header, .header .dashboard .dashboard-header span {
   font-family: "Prompt", sans-serif;
   font-weight: 600;
   font-style: normal;
@@ -219,18 +219,18 @@ body {
   justify-content: space-between;
 }
 .header .dashboard .booking-row .divider-vertical {
-  width: calc(0.25 * var(--perwidth));
+  width: calc(0.5 * var(--perwidth));
   height: calc(28 * var(--perwidth));
   background-image: linear-gradient(#c1c1c1 50%, rgba(255, 255, 255, 0) 0%);
   background-position: right;
-  background-size: calc(0.25 * var(--perwidth)) 10px;
+  background-size: calc(0.5 * var(--perwidth)) 10px;
   background-repeat: repeat-y;
 }
 .header .dashboard .booking-row .courses,
 .header .dashboard .booking-row .coachs,
 .header .dashboard .booking-row .courts {
   position: relative;
-  width: calc(20 * var(--perwidth) - 9 * var(--perwidth));
+  width: calc(20 * var(--perwidth) - 9.5 * var(--perwidth));
   padding: calc(4 * var(--perwidth));
   text-align: right;
 }
@@ -254,7 +254,7 @@ body {
 .header .dashboard .booking-row .courses .header,
 .header .dashboard .booking-row .coachs .header,
 .header .dashboard .booking-row .courts .header {
-  width: calc(20 * var(--perwidth) - 9 * var(--perwidth));
+  width: calc(20 * var(--perwidth) - 9.5 * var(--perwidth));
   font-size: calc(2.5 * var(--perwidth));
   line-height: 1;
 }
@@ -268,7 +268,7 @@ body {
   background-image: url("/assets/images/courts.svg");
 }
 .header .dashboard .booking-row .booking {
-  width: calc(40 * var(--perwidth) - 9 * var(--perwidth));
+  width: calc(40 * var(--perwidth) - 9.5 * var(--perwidth));
   padding: calc(4 * var(--perwidth));
 }
 .header .dashboard .booking-row .booking .booking-icon {
@@ -435,5 +435,111 @@ body {
   border-radius: calc(6 * var(--perwidth));
   color: #333333;
   box-shadow: 0px 4px 12.5px 0px rgba(0, 0, 0, 0.1490196078);
-  margin-top: calc(79 * var(--perwidth));
+  margin-top: calc(81 * var(--perwidth));
+}
+.coach-section .coach-select-header {
+  text-align: center;
+  font-size: calc(5 * var(--perwidth));
+}
+.coach-section .select-team {
+  display: flex;
+  border: 1px solid #dddddd;
+  border-radius: 999px;
+  overflow: hidden;
+  width: -moz-fit-content;
+  width: fit-content;
+  margin: calc(8 * var(--perwidth)) auto;
+}
+.coach-section .select-team .coach-team {
+  color: #c1c1c1;
+  font-size: calc(4 * var(--perwidth));
+  border-left: 1px solid #dddddd;
+  padding: calc(2.5 * var(--perwidth)) calc(5 * var(--perwidth));
+}
+.coach-section .select-team .coach-team.active {
+  color: #f3f3f3;
+  background-color: #10183f;
+}
+
+.booking-section {
+  background-color: #fff;
+  width: calc(100% - 12 * var(--perwidth));
+  padding: calc(8 * var(--perwidth)) calc(6 * var(--perwidth));
+  border-radius: calc(6 * var(--perwidth));
+  color: #333333;
+  box-shadow: 0px 4px 12.5px 0px rgba(0, 0, 0, 0.1490196078);
+  margin-top: calc(8 * var(--perwidth));
+}
+.booking-section .booking-history-header {
+  text-align: center;
+  font-size: calc(5 * var(--perwidth));
+}
+.package-section {
+  background-color: #fff;
+  width: 100%;
+  border-radius: calc(6 * var(--perwidth)) calc(6 * var(--perwidth)) 0 0;
+  color: #333333;
+  box-shadow: 0px 4px 12.5px 0px rgba(0, 0, 0, 0.1490196078);
+  margin-top: calc(8 * var(--perwidth));
+}
+.package-section .package-padding {
+  padding: calc(8 * var(--perwidth)) calc(6 * var(--perwidth)) 0 calc(6 * var(--perwidth));
+}
+.package-section .package-padding .pro-package-header {
+  text-align: right;
+  font-size: calc(5 * var(--perwidth));
+}
+.package-section .footer {
+  position: relative;
+}
+.package-section .footer .footer-img {
+  position: relative;
+  width: calc(100 * var(--perwidth));
+  aspect-ratio: 3/4;
+}
+.package-section .footer .footer-img .footer-img-1 {
+  position: absolute;
+  top: calc(-20 * var(--perwidth));
+  margin-left: calc(10 * var(--perwidth));
+  width: calc(90 * var(--perwidth));
+  aspect-ratio: 3/4;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("/assets/images/footer-bg-1.png");
+  mix-blend-mode: luminosity;
+}
+.package-section .footer .footer-img .footer-img-2 {
+  position: absolute;
+  margin-left: calc(10 * var(--perwidth));
+  top: calc(0 * var(--perwidth));
+  left: calc(0 * var(--perwidth));
+  width: calc(90 * var(--perwidth));
+  aspect-ratio: 3/4;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("/assets/images/footer-bg-2.png");
+}
+.package-section .footer .footer-text {
+  position: absolute;
+  top: calc(20 * var(--perwidth));
+  color: #c1c1c1;
+  font-size: calc(5 * var(--perwidth));
+  width: calc(50 * var(--perwidth));
+  padding: calc(10 * var(--perwidth)) calc(6 * var(--perwidth));
+  line-height: 1;
+}
+.package-section .footer .footer-text .footer-text-2 {
+  text-align: right;
+}
+.package-section .footer .footer-bar {
+  position: absolute;
+  bottom: calc(0 * var(--perwidth));
+  width: calc(88 * var(--perwidth));
+  text-align: center;
+  border-radius: calc(6 * var(--perwidth)) 0 0 0;
+  padding: calc(10 * var(--perwidth)) calc(6 * var(--perwidth));
+  color: #f3f3f3;
+  background: linear-gradient(0deg, #587ebf 0%, #10183f 72.4%);
 }/*# sourceMappingURL=styles.css.map */

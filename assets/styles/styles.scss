@@ -71,7 +71,7 @@
       justify-content: space-between;
       .divider-vertical {
         @include dashedvertical(
-          calc(0.25 * var(--perwidth)),
+          calc(0.5 * var(--perwidth)),
           calc(28 * var(--perwidth)),
           10px,
           $textread-medium-color
@@ -82,7 +82,7 @@
       .coachs,
       .courts {
         position: relative;
-        width: calc(20 * var(--perwidth) - 9 * var(--perwidth));
+        width: calc(20 * var(--perwidth) - 9.5 * var(--perwidth));
         padding: calc(4 * var(--perwidth));
         text-align: right;
         .icon {
@@ -100,7 +100,7 @@
           line-height: 1;
         }
         .header {
-          width: calc(20 * var(--perwidth) - 9 * var(--perwidth));
+          width: calc(20 * var(--perwidth) - 9.5 * var(--perwidth));
           @extend .prompt-light;
           font-size: calc(2.5 * var(--perwidth));
           line-height: 1;
@@ -126,7 +126,7 @@
       }
 
       .booking {
-        width: calc(40 * var(--perwidth) - 9 * var(--perwidth));
+        width: calc(40 * var(--perwidth) - 9.5 * var(--perwidth));
         padding: calc(4 * var(--perwidth));
         .booking-icon {
           position: relative;
@@ -326,5 +326,142 @@
   border-radius: calc(6 * var(--perwidth));
   color: $textread-color;
   box-shadow: $container-shadow;
-  margin-top: calc(79 * var(--perwidth));
+  margin-top: calc(81 * var(--perwidth));
+  .coach-select-header {
+    text-align: center;
+    @extend .prompt-light;
+    font-size: calc(5 * var(--perwidth));
+    span {
+      @extend .prompt-semibold;
+    }
+  }
+
+  .select-team {
+    display: flex;
+    border: 1px solid $border-color;
+    border-radius: 999px;
+    overflow: hidden;
+    width: fit-content;
+    margin: calc(8 * var(--perwidth)) auto;
+    .coach-team {
+      @extend .prompt-light;
+      color: $textread-medium-color;
+      font-size: calc(4 * var(--perwidth));
+      border-left: 1px solid $border-color;
+      padding: calc(2.5 * var(--perwidth)) calc(5 * var(--perwidth));
+
+      &.active {
+        color: $textread-light-color;
+        background-color: $primary-color;
+      }
+    }
+  }
+}
+
+.booking-section {
+  background-color: #fff;
+  width: calc(100% - calc(12 * var(--perwidth)));
+  padding: calc(8 * var(--perwidth)) calc(6 * var(--perwidth));
+  border-radius: calc(6 * var(--perwidth));
+  color: $textread-color;
+  box-shadow: $container-shadow;
+  margin-top: calc(8 * var(--perwidth));
+  .booking-history-header {
+    text-align: center;
+    @extend .prompt-semibold;
+    font-size: calc(5 * var(--perwidth));
+    span {
+      @extend .prompt-light;
+    }
+  }
+}
+
+.package-section {
+  background-color: #fff;
+  width: calc(100%);
+  border-radius: calc(6 * var(--perwidth)) calc(6 * var(--perwidth)) 0 0;
+  color: $textread-color;
+  box-shadow: $container-shadow;
+  margin-top: calc(8 * var(--perwidth));
+  .package-padding {
+    padding: calc(8 * var(--perwidth)) calc(6 * var(--perwidth)) 0
+      calc(6 * var(--perwidth));
+    .pro-package-header {
+      text-align: right;
+      @extend .prompt-light;
+      font-size: calc(5 * var(--perwidth));
+      span {
+        @extend .prompt-semibold;
+      }
+    }
+  }
+
+  .footer {
+    position: relative;
+    .footer-img {
+      position: relative;
+      width: calc(100 * var(--perwidth));
+      aspect-ratio: 3/4;
+      .footer-img-1 {
+        position: absolute;
+        top: calc(-20 * var(--perwidth));
+        margin-left: calc(10 * var(--perwidth));
+        width: calc(90 * var(--perwidth));
+        aspect-ratio: 3/4;
+        background-position: 50% 50%;
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-image: url('/assets/images/footer-bg-1.png');
+        mix-blend-mode: luminosity;
+      }
+      .footer-img-2 {
+        position: absolute;
+        margin-left: calc(10 * var(--perwidth));
+        top: calc(0 * var(--perwidth));
+        left: calc(0 * var(--perwidth));
+        width: calc(90 * var(--perwidth));
+        aspect-ratio: 3/4;
+        background-position: 50% 50%;
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-image: url('/assets/images/footer-bg-2.png');
+      }
+    }
+    .footer-text {
+      position: absolute;
+      top: calc(20 * var(--perwidth));
+      color: $textread-medium-color;
+      font-size: calc(5 * var(--perwidth));
+      width: calc(50 * var(--perwidth));
+      padding: calc(10 * var(--perwidth)) calc(6 * var(--perwidth));
+      line-height: 1;
+      .footer-text-1 {
+        @extend .prompt-semibold;
+        span {
+          @extend .prompt-light;
+        }
+      }
+      .footer-text-2 {
+        text-align: right;
+        @extend .prompt-light;
+        span {
+          @extend .prompt-semibold;
+        }
+      }
+    }
+    .footer-bar {
+      position: absolute;
+      bottom: calc(0 * var(--perwidth));
+      width: calc(88 * var(--perwidth));
+      text-align: center;
+      border-radius: calc(6 * var(--perwidth)) 0 0 0;
+      padding: calc(10 * var(--perwidth)) calc(6 * var(--perwidth));
+      color: $textread-light-color;
+      @include linearGradient(0deg, $history-background-color);
+      @extend .prompt-semibold;
+      span {
+        @extend .prompt-light;
+      }
+    }
+  }
 }

@@ -25,7 +25,9 @@ $border-color: #dddddd;
 $perwidth: clamp(1dvw, calc((100dvh * 0.75) * 0.01), 100dvw);
 
 // Gradian Color Theme //
-$history-background-color: linearGradient(180deg, #587ebf 0%, #10183f 72.4%);
+$history-background-color:
+  #587ebf 0%,
+  #10183f 72.4%;
 
 // Shadow Theme //
 $button-shadow: 0px 4px 4px 0px #00000026;
