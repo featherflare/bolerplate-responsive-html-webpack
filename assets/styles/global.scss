@@ -209,6 +209,22 @@ body {
   border-radius: calc(($border-radius * var(--perwidth)) + $offset);
 }
 
+@mixin border-radius4(
+  $topleft,
+  $topright,
+  $bottomright,
+  $bottomleft,
+  $offsettopleft: 0%,
+  $offsettopright: 0%,
+  $offsetbottomright: 0%,
+  $offsetbottomleft: 0%
+) {
+  border-radius: calc(($topleft * var(--perwidth)) + $offsettopleft)
+    calc(($topright * var(--perwidth)) + $offsettopright)
+    calc(($bottomright * var(--perwidth)) + $offsetbottomright)
+    calc(($bottomleft * var(--perwidth)) + $offsetbottomleft);
+}
+
 @mixin padding1($padding, $offset: 0%) {
   padding: calc(($padding * var(--perwidth)) + $offset);
 }
@@ -269,12 +285,28 @@ body {
     calc(($marginLeft * var(--perwidth)) + $offsetLeft);
 }
 
-@mixin absolute($top: auto, $right: auto, $bottom: auto, $right: auto) {
+@mixin absolute($top: auto, $right: auto, $bottom: auto, $left: auto) {
   position: absolute;
-  top: calc($top * var(--perwidth));
-  right: calc($right * var(--perwidth));
-  bottom: calc($bottom * var(--perwidth));
-  right: calc($right * var(--perwidth));
+  @if $top == auto {
+    top: $top;
+  } @else {
+    top: calc($top * var(--perwidth));
+  }
+  @if $right == auto {
+    right: $right;
+  } @else {
+    right: calc($right * var(--perwidth));
+  }
+  @if $bottom == auto {
+    bottom: $bottom;
+  } @else {
+    bottom: calc($bottom * var(--perwidth));
+  }
+  @if $left == auto {
+    left: $left;
+  } @else {
+    left: calc($left * var(--perwidth));
+  }
 }
 
 @mixin flex($justify-content: center, $align-items: center, $gap: 0) {
@@ -282,4 +314,16 @@ body {
   justify-content: $justify-content;
   align-items: $align-items;
   gap: calc($gap * var(--perwidth));
+}
+
+@mixin fontstyle(
+  $fontsize,
+  $color: $textread-color,
+  $textalign: center,
+  $lineheight: normal
+) {
+  font-size: calc($fontsize * var(--perwidth));
+  color: $color;
+  text-align: $textalign;
+  line-height: $lineheight;
 }

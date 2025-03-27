@@ -7,14 +7,14 @@
 
   .background-header {
     @include width(-10, 100%);
-    @include backgroundimg(2/1, '/assets/images/home-bg.png', 50% 50%, cover);
+    @include backgroundimg(2, '/assets/images/home-bg.png', 50% 50%, cover);
     @include flex(space-between, flex-start);
     @include margin4(0, 0, 71, 0);
     @include padding2(10, 5);
     .header-icon {
       @include height(9);
       @include backgroundimg(
-        3/1,
+        3,
         '/assets/images/appicon.svg',
         0% calc(1 * var(--perwidth)),
         contain
@@ -26,7 +26,7 @@
       .header-profile {
         @include height(6);
         @include backgroundimg(
-          1/1,
+          1,
           '/assets/images/profile.svg',
           0% -50%,
           contain
@@ -35,7 +35,7 @@
       .header-noti {
         @include height(6);
         @include backgroundimg(
-          1/1,
+          1,
           '/assets/images/notification.svg',
           0% -50%,
           contain
@@ -49,21 +49,17 @@
     @include padding2(3, 6);
     @include border-radius(6);
     background-color: #fff;
-    color: $textread-color;
     box-shadow: $container-shadow;
     .dashboard-header {
       @extend .prompt-light;
-      color: $textread-medium-color;
-      font-size: calc(4 * var(--perwidth));
-      text-align: center;
+      @include fontstyle(4, $textread-medium-color);
       span {
         @extend .prompt-semibold;
       }
     }
     .booking-row {
-      display: flex;
-      padding: calc(4 * var(--perwidth)) 0;
-      justify-content: space-between;
+      @include flex(space-between, flex-start);
+      @include padding2(4, 0);
       .divider-vertical {
         @include dashedvertical(
           calc(0.5 * var(--perwidth)),
@@ -77,144 +73,141 @@
       .coachs,
       .courts {
         position: relative;
-        width: calc(20 * var(--perwidth) - 9.5 * var(--perwidth));
-        padding: calc(4 * var(--perwidth));
-        text-align: right;
+        @include width(20, calc(-9.5 * var(--perwidth)));
+        @include padding1(4);
         .icon {
           margin-left: auto;
-          padding-bottom: calc(3 * var(--perwidth));
-          width: calc(7 * var(--perwidth));
-          aspect-ratio: 1/1;
-          background-position: 50% 50%;
-          background-repeat: no-repeat;
-          background-size: contain;
+          @include padding4(0, 0, 3, 0);
+          @include width(7);
         }
         .count {
           @extend .prompt-bold;
-          font-size: calc(8 * var(--perwidth));
-          line-height: 1;
+          @include fontstyle(8, $textread-color, right, 1);
         }
         .header {
-          width: calc(20 * var(--perwidth) - 9.5 * var(--perwidth));
+          @include width(20, calc(-9.5 * var(--perwidth)));
           @extend .prompt-light;
-          font-size: calc(2.5 * var(--perwidth));
-          line-height: 1;
+          @include fontstyle(2.5, $textread-color, right, 1);
         }
       }
 
       .courses {
         .icon {
-          background-image: url('/assets/images/courses.svg');
+          @include backgroundimg(
+            1,
+            '/assets/images/courses.svg',
+            50% 50%,
+            contain
+          );
         }
       }
 
       .coachs {
         .icon {
-          background-image: url('/assets/images/coachs.svg');
+          @include backgroundimg(
+            1,
+            '/assets/images/coachs.svg',
+            50% 50%,
+            contain
+          );
         }
       }
 
       .courts {
         .icon {
-          background-image: url('/assets/images/courts.svg');
+          @include backgroundimg(
+            1,
+            '/assets/images/courts.svg',
+            50% 50%,
+            contain
+          );
         }
       }
 
       .booking {
-        width: calc(40 * var(--perwidth) - 9.5 * var(--perwidth));
-        padding: calc(4 * var(--perwidth));
+        @include width(40, calc(-9.5 * var(--perwidth)));
+        @include padding1(4);
         .booking-icon {
           position: relative;
-          width: calc(7 * var(--perwidth));
+          @include width(7);
           aspect-ratio: 1/1;
           &::before {
-            position: absolute;
             z-index: 0;
             content: '';
-            width: calc(6 * var(--perwidth));
-            top: calc(-2.5 * var(--perwidth));
-            right: calc(-2.5 * var(--perwidth));
+            @include width(6);
+            @include absolute(-2.5, -2.5);
+            @include border-radius(7);
             aspect-ratio: 1/1;
-            border-radius: calc(7 * var(--perwidth));
             background-color: $secondary-color;
           }
           &::after {
             position: absolute;
             z-index: 0;
             content: '';
-            width: calc(7 * var(--perwidth));
-            aspect-ratio: 1/1;
-            background-position: 50% 50%;
-            background-repeat: no-repeat;
-            background-size: contain;
-            background-image: url('/assets/images/booking.svg');
+            @include width(7);
+            @include backgroundimg(
+              1,
+              '/assets/images/booking.svg',
+              50% 50%,
+              contain
+            );
           }
         }
         .booking-count {
           @extend .prompt-bold;
-          font-size: calc(10 * var(--perwidth));
-          line-height: 1;
+          @include fontstyle(10, $textread-color, left, 1);
           .booking-text {
             @extend .prompt-light;
-            font-size: calc(2.5 * var(--perwidth));
-            line-height: 1;
+            @include fontstyle(2.5, $textread-color, left, 1);
           }
         }
         .booking-header {
           @extend .prompt-semibold;
-          font-size: calc(3 * var(--perwidth));
-          line-height: 1.5;
+          @include fontstyle(3, $textread-color, left, 1.5);
         }
       }
     }
 
     .divider-horizontal {
-      height: calc(0.25 * var(--perwidth));
+      @include height(0.25);
       width: 100%;
       background-color: $textread-medium-color;
     }
 
     .wallet-row {
-      display: flex;
-      padding: calc(8 * var(--perwidth)) calc(4 * var(--perwidth))
-        calc(19 * var(--perwidth)) calc(4 * var(--perwidth));
-      justify-content: space-between;
-      align-items: center;
+      @include flex(space-between, center);
+      @include padding4(8, 4, 19, 4);
 
       .wallet-your {
         .wallet-your-icon {
           position: relative;
-          width: calc(9 * var(--perwidth));
+          @include width(9);
           aspect-ratio: 1/1;
           &::before {
-            position: absolute;
             z-index: 0;
             content: '';
-            width: calc(9 * var(--perwidth));
-            top: calc(-4 * var(--perwidth));
-            right: calc(-4 * var(--perwidth));
+            @include absolute(-4, -4);
+            @include width(9);
+            @include border-radius(7);
             aspect-ratio: 1/1;
-            border-radius: calc(7 * var(--perwidth));
             background-color: $secondary-color;
           }
           &::after {
             position: absolute;
             z-index: 0;
             content: '';
-            width: calc(9 * var(--perwidth));
-            aspect-ratio: 1/1;
-            background-position: 50% 50%;
-            background-repeat: no-repeat;
-            background-size: contain;
-            background-image: url('/assets/images/wallet.svg');
+            @include width(9);
+            @include backgroundimg(
+              1,
+              '/assets/images/wallet.svg',
+              50% 50%,
+              contain
+            );
           }
         }
 
         .wallet-your-text {
-          font-size: calc(4.5 * var(--perwidth));
-          line-height: 1;
-          color: $primary-color;
-
+          @include fontstyle(4.5, $primary-color, left, 1);
           .wallet-your-text-1 {
             @extend .prompt-regular;
           }
@@ -226,53 +219,43 @@
       }
       .wallet-total {
         .wallet-total-row {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          gap: calc(7 * var(--perwidth));
+          @include flex(space-between, center, 7);
           .wallet-total-header {
             .wallet-total-top {
               @extend .prompt-medium;
-              font-size: calc(4 * var(--perwidth));
-              line-height: 1;
-              text-align: right;
+              @include fontstyle(4, $textread-color, right, 1);
             }
             .wallet-total-bottom {
               @extend .prompt-light;
-              font-size: calc(2.5 * var(--perwidth));
-              line-height: 1;
-              text-align: right;
+              @include fontstyle(2.5, $textread-color, right, 1);
             }
           }
           .wallet-total-num {
             @extend .prompt-semibold;
-            font-size: calc(7 * var(--perwidth));
-            line-height: 1;
-            color: $primary-color;
+            @include fontstyle(7, $primary-color, right, 1);
           }
         }
         .wallet-total-btn {
-          display: flex;
-          gap: calc(2.5 * var(--perwidth));
+          @include border-radius(10);
+          @include flex(center, center, 2.5);
           margin-top: calc(4 * var(--perwidth));
           margin-left: auto;
           width: min-content;
-          padding: calc(2 * var(--perwidth)) calc(4 * var(--perwidth));
-          border-radius: calc(10 * var(--perwidth));
+          @include padding2(2, 4);
           background-color: $primary-color;
           box-shadow: $button-shadow;
           .wallet-total-btn-icon {
-            width: calc(4 * var(--perwidth));
-            aspect-ratio: 1/1;
-            background-position: 50% 50%;
-            background-repeat: no-repeat;
-            background-size: contain;
-            background-image: url('/assets/images/topup.svg');
+            @include width(4, 0px);
+            @include backgroundimg(
+              1,
+              '/assets/images/topup.svg',
+              50% 50%,
+              contain
+            );
           }
           .wallet-total-btn-text {
             @extend .prompt-regular;
-            color: $textread-light-color;
-            font-size: calc(4 * var(--perwidth));
+            @include fontstyle(4, $textread-light-color, left);
           }
         }
       }
@@ -280,70 +263,63 @@
   }
 
   .booking-court {
-    position: absolute;
-    bottom: calc(-73 * var(--perwidth));
-    width: calc(100% - 30 * var(--perwidth));
-    margin: 0 calc(10 * var(--perwidth));
-    border-radius: calc(6 * var(--perwidth));
-    color: $textread-light-color;
+    @include absolute(auto, auto, -73);
+    @include width(-30, 100%);
+    @include border-radius(6);
+    @include margin2(0, 10);
     background-color: $primary-color;
     box-shadow: $button-shadow;
-    padding: calc(3 * var(--perwidth)) calc(5 * var(--perwidth));
-    display: flex;
-    justify-content: space-between;
+    @include padding2(3, 5);
+    @include flex(space-between);
     .user-booking-text {
       @extend .prompt-light;
-      font-size: calc(6 * var(--perwidth));
-      line-height: 0.9;
+      @include fontstyle(6, $textread-light-color, left, 0.9);
       .user-booking-text-2 {
         @extend .prompt-semibold;
       }
       .user-booking-text-3 {
-        line-height: 1.2;
-        font-size: calc(4.5 * var(--perwidth));
+        @include fontstyle(4.5, $textread-light-color, left, 1.2);
       }
     }
     .user-booking-img {
-      height: calc(16.5 * var(--perwidth));
-      aspect-ratio: 2/1;
-      background-position: 50% calc(2 * var(--perwidth));
-      background-repeat: no-repeat;
-      background-size: contain;
-      background-image: url('/assets/images/find-your-court.png');
+      @include height(16.5, 0px);
+      @include backgroundimg(
+        2,
+        '/assets/images/find-your-court.png',
+        50% calc(2 * var(--perwidth)),
+        contain
+      );
     }
   }
 }
 
 .coach-section {
   background-color: #fff;
-  width: calc(100% - calc(12 * var(--perwidth)));
-  padding: calc(8 * var(--perwidth)) calc(6 * var(--perwidth));
-  border-radius: calc(6 * var(--perwidth));
-  color: $textread-color;
+  @include width(-12, 100%);
+  @include padding2(8, 6);
+  @include border-radius(6);
   box-shadow: $container-shadow;
-  margin-top: calc(81 * var(--perwidth));
+  @include margin4(81, 0, 0, 0);
   .coach-select-header {
-    text-align: center;
     @extend .prompt-light;
-    font-size: calc(5 * var(--perwidth));
+    @include fontstyle(5);
     span {
       @extend .prompt-semibold;
     }
   }
 
   .select-team {
-    display: flex;
+    @include flex(space-between, center);
     border: 1px solid $border-color;
-    border-radius: 999px;
+    @include border-radius(100);
     overflow: hidden;
     width: fit-content;
     margin: calc(8 * var(--perwidth)) auto;
     .coach-team {
       @extend .prompt-light;
-      color: $textread-medium-color;
-      font-size: calc(4 * var(--perwidth));
+      @include fontstyle(4, $textread-medium-color);
       border-left: 1px solid $border-color;
-      padding: calc(2.5 * var(--perwidth)) calc(5 * var(--perwidth));
+      @include padding2(2.5, 5);
 
       &.active {
         color: $textread-light-color;
@@ -355,16 +331,14 @@
 
 .booking-section {
   background-color: #fff;
-  width: calc(100% - calc(12 * var(--perwidth)));
-  padding: calc(8 * var(--perwidth)) calc(6 * var(--perwidth));
-  border-radius: calc(6 * var(--perwidth));
-  color: $textread-color;
+  @include width(-12, 100%);
+  @include padding2(8, 6);
+  @include border-radius(6);
   box-shadow: $container-shadow;
-  margin-top: calc(8 * var(--perwidth));
+  @include margin4(8, 0, 0, 0);
   .booking-history-header {
-    text-align: center;
     @extend .prompt-semibold;
-    font-size: calc(5 * var(--perwidth));
+    @include fontstyle(5);
     span {
       @extend .prompt-light;
     }
@@ -373,18 +347,15 @@
 
 .package-section {
   background-color: #fff;
-  width: calc(100%);
-  border-radius: calc(6 * var(--perwidth)) calc(6 * var(--perwidth)) 0 0;
-  color: $textread-color;
+  width: 100%;
+  @include border-radius4(6, 6, 0, 0);
   box-shadow: $container-shadow;
-  margin-top: calc(8 * var(--perwidth));
+  @include margin4(8, 0, 0, 0);
   .package-padding {
-    padding: calc(8 * var(--perwidth)) calc(6 * var(--perwidth)) 0
-      calc(6 * var(--perwidth));
+    @include padding4(8, 6, 0, 6);
     .pro-package-header {
-      text-align: right;
       @extend .prompt-light;
-      font-size: calc(5 * var(--perwidth));
+      @include fontstyle(5, $textread-color, right);
       span {
         @extend .prompt-semibold;
       }
@@ -395,49 +366,46 @@
     position: relative;
     .footer-img {
       position: relative;
-      width: calc(100 * var(--perwidth));
+      @include width(100);
       aspect-ratio: 3/4;
       .footer-img-1 {
-        position: absolute;
-        top: calc(-20 * var(--perwidth));
-        margin-left: calc(10 * var(--perwidth));
-        width: calc(90 * var(--perwidth));
-        aspect-ratio: 3/4;
-        background-position: 50% 50%;
-        background-repeat: no-repeat;
-        background-size: contain;
-        background-image: url('/assets/images/footer-bg-1.png');
+        @include absolute(-20);
+        @include margin4(0, 0, 0, 10);
+        @include width(90);
+        @include backgroundimg(
+          0.75,
+          '/assets/images/footer-bg-1.png',
+          50% 50%,
+          contain
+        );
         mix-blend-mode: luminosity;
       }
       .footer-img-2 {
-        position: absolute;
-        margin-left: calc(10 * var(--perwidth));
-        top: calc(0 * var(--perwidth));
-        left: calc(0 * var(--perwidth));
-        width: calc(90 * var(--perwidth));
-        aspect-ratio: 3/4;
-        background-position: 50% 50%;
-        background-repeat: no-repeat;
-        background-size: contain;
-        background-image: url('/assets/images/footer-bg-2.png');
+        @include absolute(0, auto, auto, 0);
+        @include margin4(0, 0, 0, 10);
+        @include width(90);
+        @include backgroundimg(
+          0.75,
+          '/assets/images/footer-bg-2.png',
+          50% 50%,
+          contain
+        );
       }
     }
     .footer-text {
-      position: absolute;
-      top: calc(20 * var(--perwidth));
-      color: $textread-medium-color;
-      font-size: calc(5 * var(--perwidth));
-      width: calc(50 * var(--perwidth));
-      padding: calc(10 * var(--perwidth)) calc(6 * var(--perwidth));
-      line-height: 1;
+      @include absolute(20);
+      @include width(50);
+      @include padding2(10, 6);
+
       .footer-text-1 {
+        @include fontstyle(5, $textread-medium-color, left, 1);
         @extend .prompt-semibold;
         span {
           @extend .prompt-light;
         }
       }
       .footer-text-2 {
-        text-align: right;
+        @include fontstyle(5, $textread-medium-color, right, 1);
         @extend .prompt-light;
         span {
           @extend .prompt-semibold;
@@ -445,13 +413,11 @@
       }
     }
     .footer-bar {
-      position: absolute;
-      bottom: calc(0 * var(--perwidth));
-      width: calc(88 * var(--perwidth));
-      text-align: center;
-      border-radius: calc(6 * var(--perwidth)) 0 0 0;
-      padding: calc(10 * var(--perwidth)) calc(6 * var(--perwidth));
-      color: $textread-light-color;
+      @include absolute(auto, auto, 0);
+      @include width(88);
+      @include fontstyle(4.5, $textread-light-color);
+      @include border-radius4(6, 0, 0, 0);
+      @include padding2(10, 6);
       @include linearGradient(0deg, $history-background-color);
       @extend .prompt-semibold;
       span {
