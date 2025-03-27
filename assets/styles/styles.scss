@@ -3,57 +3,52 @@
 .header {
   display: block;
   position: relative;
-  width: calc(100 * var(--perwidth));
+  @include width(100);
 
   .background-header {
-    width: calc(100% - 10 * var(--perwidth));
-    aspect-ratio: 2/1;
-    margin-bottom: calc(71 * var(--perwidth));
-    background-image: url('/assets/images/home-bg.png');
-    background-position: 50% 50%;
-    background-repeat: no-repeat;
-    background-size: cover;
-    padding: calc(10 * var(--perwidth)) calc(5 * var(--perwidth));
-    display: flex;
-    justify-content: space-between;
+    @include width(-10, 100%);
+    @include backgroundimg(2/1, '/assets/images/home-bg.png', 50% 50%, cover);
+    @include flex(space-between, flex-start);
+    @include margin4(0, 0, 71, 0);
+    @include padding2(10, 5);
     .header-icon {
-      height: calc(9 * var(--perwidth));
-      aspect-ratio: 3/1;
-      background-image: url('/assets/images/appicon.svg');
-      background-position: 0% -50%;
-      background-repeat: no-repeat;
-      background-size: contain;
+      @include height(9);
+      @include backgroundimg(
+        3/1,
+        '/assets/images/appicon.svg',
+        0% calc(1 * var(--perwidth)),
+        contain
+      );
     }
     .header-action {
-      padding: calc(1.5 * var(--perwidth)) 0;
-      height: calc(9 * var(--perwidth));
-      display: flex;
-      gap: calc(5 * var(--perwidth));
+      @include height(9);
+      @include flex(center, center, 5);
       .header-profile {
-        height: calc(6 * var(--perwidth));
-        aspect-ratio: 1/1;
-        background-image: url('/assets/images/profile.svg');
-        background-position: 0% -50%;
-        background-repeat: no-repeat;
-        background-size: contain;
+        @include height(6);
+        @include backgroundimg(
+          1/1,
+          '/assets/images/profile.svg',
+          0% -50%,
+          contain
+        );
       }
       .header-noti {
-        height: calc(6 * var(--perwidth));
-        aspect-ratio: 1/1;
-        background-image: url('/assets/images/notification.svg');
-        background-position: 0% -50%;
-        background-repeat: no-repeat;
-        background-size: contain;
+        @include height(6);
+        @include backgroundimg(
+          1/1,
+          '/assets/images/notification.svg',
+          0% -50%,
+          contain
+        );
       }
     }
   }
   .dashboard {
-    position: absolute;
-    top: calc(29 * var(--perwidth));
+    @include absolute(29);
+    @include width(-12, 100%);
+    @include padding2(3, 6);
+    @include border-radius(6);
     background-color: #fff;
-    width: calc(100% - calc(12 * var(--perwidth)));
-    padding: calc(3 * var(--perwidth)) calc(6 * var(--perwidth));
-    border-radius: calc(6 * var(--perwidth));
     color: $textread-color;
     box-shadow: $container-shadow;
     .dashboard-header {

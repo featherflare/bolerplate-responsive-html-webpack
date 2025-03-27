@@ -1,12 +1,12 @@
 :root {
   --perwidth: 1dvw;
 
-  @media (max-aspect-ratio: 3/4) {
+  @media (max-aspect-ratio: 9/16) {
     --perwidth: 1dvw;
   }
 
-  @media (min-aspect-ratio: 3/4) {
-    --perwidth: calc((100dvh * 3 / 4) / 100);
+  @media (min-aspect-ratio: 9/16) {
+    --perwidth: calc((100dvh * 9 / 16) / 100);
   }
 }
 
@@ -46,7 +46,6 @@ $screen-shadow:
   0px 263px 74px 0px #00000000;
 
 // Font Theme //
-
 @mixin prompt($font-weight, $font-style) {
   font-family: 'Prompt', sans-serif;
   font-weight: $font-weight;
@@ -179,12 +178,108 @@ html {
 body {
   background-color: $background-color;
   box-shadow: $screen-shadow;
-  @media (max-aspect-ratio: 3/4) {
+  @media (max-aspect-ratio: 9/16) {
     width: 100dvw;
   }
 
-  @media (min-aspect-ratio: 3/4) {
-    width: calc(100dvh * 3 / 4);
+  @media (min-aspect-ratio: 9/16) {
+    width: calc(100dvh * 9 / 16);
     margin: 0 auto;
   }
+}
+
+//Setup Useful Func//
+@mixin backgroundimg($aspect-ratio, $url, $position, $bgsize) {
+  aspect-ratio: $aspect-ratio;
+  background-image: url($url);
+  background-position: $position;
+  background-repeat: no-repeat;
+  background-size: $bgsize;
+}
+
+@mixin height($height, $offset: 0%) {
+  height: calc(($height * var(--perwidth)) + $offset);
+}
+
+@mixin width($width, $offset: 0%) {
+  width: calc(($width * var(--perwidth)) + $offset);
+}
+
+@mixin border-radius($border-radius, $offset: 0%) {
+  border-radius: calc(($border-radius * var(--perwidth)) + $offset);
+}
+
+@mixin padding1($padding, $offset: 0%) {
+  padding: calc(($padding * var(--perwidth)) + $offset);
+}
+
+@mixin padding2(
+  $paddingVertical,
+  $paddingHorizontal,
+  $offsetVertical: 0%,
+  $offsetHorizontal: 0%
+) {
+  padding: calc(($paddingVertical * var(--perwidth)) + $offsetVertical)
+    calc(($paddingHorizontal * var(--perwidth)) + $offsetHorizontal);
+}
+
+@mixin padding4(
+  $paddingTop,
+  $paddingRight,
+  $paddingBottom,
+  $paddingLeft,
+  $offsetTop: 0%,
+  $offsetRight: 0%,
+  $offsetBottom: 0%,
+  $offsetLeft: 0%
+) {
+  padding: calc(($paddingTop * var(--perwidth)) + $offsetTop)
+    calc(($paddingRight * var(--perwidth)) + $offsetRight)
+    calc(($paddingBottom * var(--perwidth)) + $offsetBottom)
+    calc(($paddingLeft * var(--perwidth)) + $offsetLeft);
+}
+
+@mixin margin1($margin, $offset: 0%) {
+  margin: calc(($margin * var(--perwidth)) + $offset);
+}
+
+@mixin margin2(
+  $marginVertical,
+  $marginHorizontal,
+  $offsetVertical: 0%,
+  $offsetHorizontal: 0%
+) {
+  margin: calc(($marginVertical * var(--perwidth)) + $offsetVertical)
+    calc(($marginHorizontal * var(--perwidth)) + $offsetHorizontal);
+}
+
+@mixin margin4(
+  $marginTop,
+  $marginRight,
+  $marginBottom,
+  $marginLeft,
+  $offsetTop: 0%,
+  $offsetRight: 0%,
+  $offsetBottom: 0%,
+  $offsetLeft: 0%
+) {
+  margin: calc(($marginTop * var(--perwidth)) + $offsetTop)
+    calc(($marginRight * var(--perwidth)) + $offsetRight)
+    calc(($marginBottom * var(--perwidth)) + $offsetBottom)
+    calc(($marginLeft * var(--perwidth)) + $offsetLeft);
+}
+
+@mixin absolute($top: auto, $right: auto, $bottom: auto, $right: auto) {
+  position: absolute;
+  top: calc($top * var(--perwidth));
+  right: calc($right * var(--perwidth));
+  bottom: calc($bottom * var(--perwidth));
+  right: calc($right * var(--perwidth));
+}
+
+@mixin flex($justify-content: center, $align-items: center, $gap: 0) {
+  display: flex;
+  justify-content: $justify-content;
+  align-items: $align-items;
+  gap: calc($gap * var(--perwidth));
 }

@@ -1,14 +1,14 @@
 :root {
   --perwidth: 1dvw;
 }
-@media (max-aspect-ratio: 3/4) {
+@media (max-aspect-ratio: 9/16) {
   :root {
     --perwidth: 1dvw;
   }
 }
-@media (min-aspect-ratio: 3/4) {
+@media (min-aspect-ratio: 9/16) {
   :root {
-    --perwidth: calc((100dvh * 3 / 4) / 100);
+    --perwidth: calc((100dvh * 9 / 16) / 100);
   }
 }
 
@@ -139,14 +139,14 @@ body {
   background-color: #c7c7c7;
   box-shadow: 0px 11px 23px 0px rgba(0, 0, 0, 0.1019607843), 0px 42px 42px 0px rgba(0, 0, 0, 0.0901960784), 0px 95px 57px 0px rgba(0, 0, 0, 0.0509803922), 0px 168px 67px 0px rgba(0, 0, 0, 0.0117647059), 0px 263px 74px 0px rgba(0, 0, 0, 0);
 }
-@media (max-aspect-ratio: 3/4) {
+@media (max-aspect-ratio: 9/16) {
   body {
     width: 100dvw;
   }
 }
-@media (min-aspect-ratio: 3/4) {
+@media (min-aspect-ratio: 9/16) {
   body {
-    width: 75dvh;
+    width: 56.25dvh;
     margin: 0 auto;
   }
 }
@@ -154,45 +154,48 @@ body {
 .header {
   display: block;
   position: relative;
-  width: calc(100 * var(--perwidth));
+  width: calc(100 * var(--perwidth) + 0%);
 }
 .header .background-header {
-  width: calc(100% - 10 * var(--perwidth));
-  aspect-ratio: 2/1;
-  margin-bottom: calc(71 * var(--perwidth));
+  width: calc(-10 * var(--perwidth) + 100%);
+  aspect-ratio: 2;
   background-image: url("/assets/images/home-bg.png");
   background-position: 50% 50%;
   background-repeat: no-repeat;
   background-size: cover;
-  padding: calc(10 * var(--perwidth)) calc(5 * var(--perwidth));
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
+  gap: calc(0 * var(--perwidth));
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(71 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  padding: calc(10 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%);
 }
 .header .background-header .header-icon {
-  height: calc(9 * var(--perwidth));
-  aspect-ratio: 3/1;
+  height: calc(9 * var(--perwidth) + 0%);
+  aspect-ratio: 3;
   background-image: url("/assets/images/appicon.svg");
-  background-position: 0% -50%;
+  background-position: 0% calc(1 * var(--perwidth));
   background-repeat: no-repeat;
   background-size: contain;
 }
 .header .background-header .header-action {
-  padding: calc(1.5 * var(--perwidth)) 0;
-  height: calc(9 * var(--perwidth));
+  height: calc(9 * var(--perwidth) + 0%);
   display: flex;
+  justify-content: center;
+  align-items: center;
   gap: calc(5 * var(--perwidth));
 }
 .header .background-header .header-action .header-profile {
-  height: calc(6 * var(--perwidth));
-  aspect-ratio: 1/1;
+  height: calc(6 * var(--perwidth) + 0%);
+  aspect-ratio: 1;
   background-image: url("/assets/images/profile.svg");
   background-position: 0% -50%;
   background-repeat: no-repeat;
   background-size: contain;
 }
 .header .background-header .header-action .header-noti {
-  height: calc(6 * var(--perwidth));
-  aspect-ratio: 1/1;
+  height: calc(6 * var(--perwidth) + 0%);
+  aspect-ratio: 1;
   background-image: url("/assets/images/notification.svg");
   background-position: 0% -50%;
   background-repeat: no-repeat;

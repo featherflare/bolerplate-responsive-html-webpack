@@ -1,14 +1,14 @@
 :root {
   --perwidth: 1dvw;
 }
-@media (max-aspect-ratio: 3/4) {
+@media (max-aspect-ratio: 9/16) {
   :root {
     --perwidth: 1dvw;
   }
 }
-@media (min-aspect-ratio: 3/4) {
+@media (min-aspect-ratio: 9/16) {
   :root {
-    --perwidth: calc((100dvh * 3 / 4) / 100);
+    --perwidth: calc((100dvh * 9 / 16) / 100);
   }
 }
 
@@ -135,14 +135,14 @@ body {
   background-color: #c7c7c7;
   box-shadow: 0px 11px 23px 0px rgba(0, 0, 0, 0.1019607843), 0px 42px 42px 0px rgba(0, 0, 0, 0.0901960784), 0px 95px 57px 0px rgba(0, 0, 0, 0.0509803922), 0px 168px 67px 0px rgba(0, 0, 0, 0.0117647059), 0px 263px 74px 0px rgba(0, 0, 0, 0);
 }
-@media (max-aspect-ratio: 3/4) {
+@media (max-aspect-ratio: 9/16) {
   body {
     width: 100dvw;
   }
 }
-@media (min-aspect-ratio: 3/4) {
+@media (min-aspect-ratio: 9/16) {
   body {
-    width: 75dvh;
+    width: 56.25dvh;
     margin: 0 auto;
   }
 }/*# sourceMappingURL=global.css.map */
