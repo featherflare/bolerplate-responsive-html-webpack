@@ -1,3 +1,15 @@
+:root {
+  --perwidth: 1dvw;
+
+  @media (max-aspect-ratio: 9/16) {
+    --perwidth: 1dvw;
+  }
+
+  @media (min-aspect-ratio: 9/16) {
+    --perwidth: calc((100dvh * 9 / 16) / 100);
+  }
+}
+
 // Color Theme //
 $background-color: #c7c7c7;
 $primary-color: #10183f;
@@ -10,8 +22,12 @@ $textread-light-color: #f3f3f3;
 $box-color: #dadada;
 $border-color: #dddddd;
 
+$perwidth: clamp(1dvw, calc((100dvh * 0.75) * 0.01), 100dvw);
+
 // Gradian Color Theme //
-$history-background-color: linearGradient(180deg, #587ebf 0%, #10183f 72.4%);
+$history-background-color:
+  #587ebf 0%,
+  #10183f 72.4%;
 
 // Shadow Theme //
 $button-shadow: 0px 4px 4px 0px #00000026;
@@ -30,6 +46,83 @@ $screen-shadow:
   0px 263px 74px 0px #00000000;
 
 // Font Theme //
+@mixin prompt($font-weight, $font-style) {
+  font-family: 'Prompt', sans-serif;
+  font-weight: $font-weight;
+  font-style: $font-style;
+}
+
+.prompt-thin {
+  @include prompt(100, normal);
+}
+
+.prompt-extralight {
+  @include prompt(200, normal);
+}
+
+.prompt-light {
+  @include prompt(300, normal);
+}
+
+.prompt-regular {
+  @include prompt(400, normal);
+}
+
+.prompt-medium {
+  @include prompt(500, normal);
+}
+
+.prompt-semibold {
+  @include prompt(600, normal);
+}
+
+.prompt-bold {
+  @include prompt(700, normal);
+}
+
+.prompt-extrabold {
+  @include prompt(800, normal);
+}
+
+.prompt-black {
+  @include prompt(900, normal);
+}
+
+.prompt-thin-italic {
+  @include prompt(100, italic);
+}
+
+.prompt-extralight-italic {
+  @include prompt(200, italic);
+}
+
+.prompt-light-italic {
+  @include prompt(300, italic);
+}
+
+.prompt-regular-italic {
+  @include prompt(400, italic);
+}
+
+.prompt-medium-italic {
+  @include prompt(500, italic);
+}
+
+.prompt-semibold-italic {
+  @include prompt(600, italic);
+}
+
+.prompt-bold-italic {
+  @include prompt(700, italic);
+}
+
+.prompt-extrabold-italic {
+  @include prompt(800, italic);
+}
+
+.prompt-black-italic {
+  @include prompt(900, italic);
+}
 
 // Mixin Function //
 @mixin linearGradient($direction, $list) {
@@ -51,4 +144,186 @@ $screen-shadow:
   background: -moz-radial-gradient($direction, $list);
   background: -o-radial-gradient($direction, $list);
   background: radial-gradient($direction, $list);
+}
+
+@mixin dashedvertical($sized, $lenght, $dashlenght, $color) {
+  width: $sized;
+  height: $lenght;
+  background-image: linear-gradient($color 50%, rgba(255, 255, 255, 0) 0%);
+  background-position: right;
+  background-size: $sized $dashlenght;
+  background-repeat: repeat-y;
+}
+
+@mixin dashedhorizontal($sized, $list) {
+  height: $sized;
+  width: $lenght;
+  background-image: linear-gradient($color 50%, rgba(255, 255, 255, 0) 0%);
+  background-position: right;
+  background-size: $dashlenght $sized;
+  background-repeat: repeat-x;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100dvh;
+  width: 100dvw;
+  background-color: #9d9d9d;
+}
+
+body {
+  background-color: $background-color;
+  box-shadow: $screen-shadow;
+  @media (max-aspect-ratio: 9/16) {
+    width: 100dvw;
+  }
+
+  @media (min-aspect-ratio: 9/16) {
+    width: calc(100dvh * 9 / 16);
+    margin: 0 auto;
+  }
+}
+
+//Setup Useful Func//
+@mixin backgroundimg($aspect-ratio, $url, $position, $bgsize) {
+  aspect-ratio: $aspect-ratio;
+  background-image: url($url);
+  background-position: $position;
+  background-repeat: no-repeat;
+  background-size: $bgsize;
+}
+
+@mixin height($height, $offset: 0%) {
+  height: calc(($height * var(--perwidth)) + $offset);
+}
+
+@mixin width($width, $offset: 0%) {
+  width: calc(($width * var(--perwidth)) + $offset);
+}
+
+@mixin border-radius($border-radius, $offset: 0%) {
+  border-radius: calc(($border-radius * var(--perwidth)) + $offset);
+}
+
+@mixin border-radius4(
+  $topleft,
+  $topright,
+  $bottomright,
+  $bottomleft,
+  $offsettopleft: 0%,
+  $offsettopright: 0%,
+  $offsetbottomright: 0%,
+  $offsetbottomleft: 0%
+) {
+  border-radius: calc(($topleft * var(--perwidth)) + $offsettopleft)
+    calc(($topright * var(--perwidth)) + $offsettopright)
+    calc(($bottomright * var(--perwidth)) + $offsetbottomright)
+    calc(($bottomleft * var(--perwidth)) + $offsetbottomleft);
+}
+
+@mixin padding1($padding, $offset: 0%) {
+  padding: calc(($padding * var(--perwidth)) + $offset);
+}
+
+@mixin padding2(
+  $paddingVertical,
+  $paddingHorizontal,
+  $offsetVertical: 0%,
+  $offsetHorizontal: 0%
+) {
+  padding: calc(($paddingVertical * var(--perwidth)) + $offsetVertical)
+    calc(($paddingHorizontal * var(--perwidth)) + $offsetHorizontal);
+}
+
+@mixin padding4(
+  $paddingTop,
+  $paddingRight,
+  $paddingBottom,
+  $paddingLeft,
+  $offsetTop: 0%,
+  $offsetRight: 0%,
+  $offsetBottom: 0%,
+  $offsetLeft: 0%
+) {
+  padding: calc(($paddingTop * var(--perwidth)) + $offsetTop)
+    calc(($paddingRight * var(--perwidth)) + $offsetRight)
+    calc(($paddingBottom * var(--perwidth)) + $offsetBottom)
+    calc(($paddingLeft * var(--perwidth)) + $offsetLeft);
+}
+
+@mixin margin1($margin, $offset: 0%) {
+  margin: calc(($margin * var(--perwidth)) + $offset);
+}
+
+@mixin margin2(
+  $marginVertical,
+  $marginHorizontal,
+  $offsetVertical: 0%,
+  $offsetHorizontal: 0%
+) {
+  margin: calc(($marginVertical * var(--perwidth)) + $offsetVertical)
+    calc(($marginHorizontal * var(--perwidth)) + $offsetHorizontal);
+}
+
+@mixin margin4(
+  $marginTop,
+  $marginRight,
+  $marginBottom,
+  $marginLeft,
+  $offsetTop: 0%,
+  $offsetRight: 0%,
+  $offsetBottom: 0%,
+  $offsetLeft: 0%
+) {
+  margin: calc(($marginTop * var(--perwidth)) + $offsetTop)
+    calc(($marginRight * var(--perwidth)) + $offsetRight)
+    calc(($marginBottom * var(--perwidth)) + $offsetBottom)
+    calc(($marginLeft * var(--perwidth)) + $offsetLeft);
+}
+
+@mixin absolute($top: auto, $right: auto, $bottom: auto, $left: auto) {
+  position: absolute;
+  @if $top == auto {
+    top: $top;
+  } @else {
+    top: calc($top * var(--perwidth));
+  }
+  @if $right == auto {
+    right: $right;
+  } @else {
+    right: calc($right * var(--perwidth));
+  }
+  @if $bottom == auto {
+    bottom: $bottom;
+  } @else {
+    bottom: calc($bottom * var(--perwidth));
+  }
+  @if $left == auto {
+    left: $left;
+  } @else {
+    left: calc($left * var(--perwidth));
+  }
+}
+
+@mixin flex($justify-content: center, $align-items: center, $gap: 0) {
+  display: flex;
+  justify-content: $justify-content;
+  align-items: $align-items;
+  gap: calc($gap * var(--perwidth));
+}
+
+@mixin fontstyle(
+  $fontsize,
+  $color: $textread-color,
+  $textalign: center,
+  $lineheight: normal
+) {
+  font-size: calc($fontsize * var(--perwidth));
+  color: $color;
+  text-align: $textalign;
+  line-height: $lineheight;
 }
