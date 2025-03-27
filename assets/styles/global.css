@@ -42,7 +42,7 @@
   font-style: normal;
 }
 
-.prompt-semibold {
+.prompt-semibold, .containerBG .appbar .appbar-title {
   font-family: "Prompt", sans-serif;
   font-weight: 600;
   font-style: normal;
@@ -134,6 +134,7 @@ html {
 body {
   background-color: #c7c7c7;
   box-shadow: 0px 11px 23px 0px rgba(0, 0, 0, 0.1019607843), 0px 42px 42px 0px rgba(0, 0, 0, 0.0901960784), 0px 95px 57px 0px rgba(0, 0, 0, 0.0509803922), 0px 168px 67px 0px rgba(0, 0, 0, 0.0117647059), 0px 263px 74px 0px rgba(0, 0, 0, 0);
+  min-height: 100%;
 }
 @media (max-aspect-ratio: 9/16) {
   body {
@@ -145,4 +146,54 @@ body {
     width: 56.25dvh;
     margin: 0 auto;
   }
+}
+
+.containerBG {
+  height: 100%;
+  background-color: #10183f;
+}
+.containerBG .appbar {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: calc(0 * var(--perwidth));
+  height: calc(6 * var(--perwidth) + 0px);
+  padding: calc(16 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
+.containerBG .appbar .appbar-back {
+  padding: calc(1 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  position: absolute;
+  top: calc(16 * var(--perwidth));
+  right: auto;
+  bottom: calc(5 * var(--perwidth));
+  left: calc(6 * var(--perwidth));
+  height: calc(4 * var(--perwidth) + 0px);
+  aspect-ratio: 1;
+  background-image: url("/assets/images/back.svg");
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.containerBG .appbar .appbar-title {
+  font-size: calc(4 * var(--perwidth));
+  color: #f3f3f3;
+  text-align: center;
+  line-height: normal;
+}
+.containerBG .appbar .appbar-action {
+  padding: calc(1 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  position: absolute;
+  top: calc(16 * var(--perwidth));
+  right: calc(6 * var(--perwidth));
+  bottom: calc(5 * var(--perwidth));
+  left: auto;
+  height: calc(5 * var(--perwidth) + 0%);
+}
+.containerBG .container {
+  background-color: #fff;
+  padding: calc(0 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%);
+  border-radius: calc(6 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  width: calc(88 * var(--perwidth) + 0px);
+  height: calc(100dvh - 27 * var(--perwidth));
 }/*# sourceMappingURL=global.css.map */

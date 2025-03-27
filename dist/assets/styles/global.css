@@ -145,4 +145,22 @@ body {
     width: 56.25dvh;
     margin: 0 auto;
   }
+}
+
+.containerBG {
+  background-color: #10183f;
+  min-height: 100%;
+}
+.containerBG .appbar {
+  height: calc(6 * var(--perwidth) + 0%);
+}
+.containerBG .appbar .appbar-back {
+  aspect-ratio: 1;
+  background-image: url("/assets/images/courses.svg");
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.containerBG .container {
+  background-color: #fff;
 }/*# sourceMappingURL=global.css.map */

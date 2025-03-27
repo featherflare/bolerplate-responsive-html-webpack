@@ -327,3 +327,21 @@ body {
   text-align: $textalign;
   line-height: $lineheight;
 }
+
+.containerBG {
+  background-color: $primary-color;
+  min-height: 100%;
+  .appbar {
+    @include height(6);
+    .appbar-back {
+      @include backgroundimg(1, '/assets/images/courses.svg', 50% 50%, contain);
+    }
+    .appbar-title {
+    }
+    .appbar-action {
+    }
+  }
+  .container {
+    background-color: #fff;
+  }
+}
