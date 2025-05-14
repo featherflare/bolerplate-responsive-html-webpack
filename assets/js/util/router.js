@@ -13,31 +13,30 @@ const routes = {
 }
 
 function router() {
-  const path = window.location.pathname
+  const path = location.hash.replace('#', '') || '/'
   const route = routes[path]
   if (route) {
     fetch(route)
       .then((res) => res.text())
       .then((html) => {
         document.body.innerHTML = html
-        window.history.pushState({}, '', path)
       })
   } else {
     document.body.innerHTML = `<h1>404 Not Found</h1>`
   }
 }
 
-window.onpopstate = router
+window.addEventListener('hashchange', router)
 window.addEventListener('DOMContentLoaded', router)
 
-function push({ route, event, replace = false }) {
+function push({ route, event }) {
   if (event) event.preventDefault()
-  const method = replace ? 'replaceState' : 'pushState'
-  history[method]({}, '', route)
-  window.dispatchEvent(new Event('popstate'))
+  location.hash = route
 }
 
 function pop({ steps, event }) {
   if (event) event.preventDefault()
   history.go(-steps)
 }
+
+export { router, push, pop }

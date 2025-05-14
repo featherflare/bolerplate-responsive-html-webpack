@@ -356,8 +356,8 @@ body {
   .container {
     background-color: #fff;
     @include padding4(0, 6, 0, 6);
-    @include border-radius4(6, 6, 0, 0);
     @include width(88, 0px);
+    @include border-radius4(6, 6, 0, 0);
     height: calc(100dvh - 27 * var(--perwidth));
   }
 }

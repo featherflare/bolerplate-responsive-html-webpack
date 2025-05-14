@@ -178,6 +178,7 @@ html {
 body {
   background-color: $background-color;
   box-shadow: $screen-shadow;
+  min-height: 100%;
   @media (max-aspect-ratio: 9/16) {
     width: 100dvw;
   }
@@ -329,19 +330,34 @@ body {
 }
 
 .containerBG {
+  height: 100%;
   background-color: $primary-color;
-  min-height: 100%;
   .appbar {
-    @include height(6);
+    position: relative;
+    @include flex(center, center);
+    @include height(6, 0px);
+    @include padding4(16, 0, 5, 0);
     .appbar-back {
-      @include backgroundimg(1, '/assets/images/courses.svg', 50% 50%, contain);
+      @include padding2(1, 0);
+      @include absolute(16, auto, 5, 6);
+      @include height(4, 0px);
+      @include backgroundimg(1, '/assets/images/back.svg', 50% 50%, contain);
     }
     .appbar-title {
+      @extend .prompt-semibold;
+      @include fontstyle(4, $textread-light-color);
     }
     .appbar-action {
+      @include padding4(1, 0, 0, 0);
+      @include absolute(16, 6, 5, auto);
+      @include height(5);
     }
   }
   .container {
     background-color: #fff;
+    @include padding4(0, 6, 0, 6);
+    @include width(88, 0px);
+    @include border-radius4(6, 6, 0, 0);
+    height: calc(100dvh - 27 * var(--perwidth));
   }
 }

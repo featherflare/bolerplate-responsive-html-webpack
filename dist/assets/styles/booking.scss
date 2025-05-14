@@ -1,1 +1,18 @@
 @import 'global';
+
+.containerBG {
+  @include border-radius4(0, 0, 6, 6);
+  .appbar {
+    .appbar-action {
+      @include backgroundimg(
+        1,
+        '/assets/images/notification.svg',
+        0% calc(1 * var(--perwidth)),
+        contain
+      );
+    }
+  }
+
+  .container {
+  }
+}
