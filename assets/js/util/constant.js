@@ -1,0 +1,4 @@
+const apiKey =
+  'KE612sYqtnYn2ZUYhn8SVYUYIaAAskRBaPqOwolQjcqvOvWFGT544ws21KgILteB2di9UPDu1OXYVGmMJ5KMPxGzFYMgblNaxU6Ey2zwsB3zQC53d3lBBZ95ZDsm0ixd'
+
+export { apiKey }

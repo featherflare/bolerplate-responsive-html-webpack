@@ -1,0 +1,48 @@
+const ENVIRONMENTS = {
+  PROD: 'prod',
+  DEV: 'dev',
+}
+
+class NetworkAPI {
+  static baseUrl = (env = ENVIRONMENTS.DEV) => {
+    switch (env) {
+      case ENVIRONMENTS.PROD:
+        return ''
+      case ENVIRONMENTS.DEV:
+        return 'https://stgapi-crystalsport.kegroup.co.th'
+      default:
+        return ''
+    }
+  }
+
+  static mobileLogin = '/api/v2/auth/mobilelogin'
+  static mobileVerify = '/api/v2/auth/mobileverify'
+  static lineLogin = '/api/v2/auth/linelogin'
+  static lineVerify = '/api/v2/auth/lineverify'
+
+  static queryStringFromJson = (json) => {
+    const queryParts = []
+
+    for (const key in json) {
+      const value = json[key]
+
+      if (value == null) continue // skip null or undefined
+
+      if (Array.isArray(value)) {
+        value.forEach((item, index) => {
+          queryParts.push(
+            `${encodeURIComponent(`${key}[${index}]`)}=${encodeURIComponent(item)}`
+          )
+        })
+      } else {
+        queryParts.push(
+          `${encodeURIComponent(key)}=${encodeURIComponent(value)}`
+        )
+      }
+    }
+
+    return '?' + queryParts.join('&')
+  }
+}
+
+export default NetworkAPI

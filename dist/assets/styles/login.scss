@@ -1,8 +1,90 @@
 @import 'global';
 
-.containerBG {
+#containerBG {
   background-color: #fff;
-  display: flex;
+  @include height(-40, 100dvh);
+
   flex-direction: column;
-  justify-content: space-between;
+  @include flex(space-between, center);
+  @include padding2(20, 5);
+  .login-top {
+    .app-icon {
+      @include margin4(0, 15, 20, 15);
+      align-items: center;
+      @include backgroundimg(2, '/assets/images/appicon.svg', 0% 50%, contain);
+      filter: invert(100%) sepia(0%) saturate(7500%) hue-rotate(184deg)
+        brightness(109%) contrast(105%);
+    }
+    .input-login {
+      color: $textread-color;
+      .input-desc {
+        @extend .prompt-regular;
+        @include fontstyle(3.5, $primary-color, center, 1);
+      }
+      .input-box {
+        @include margin4(5, 10, 0, 10);
+        @include padding1(3);
+        .login-input {
+          border: calc((0.3 * var(--perwidth))) solid $border-color;
+          @include border-radius(2.5);
+          @include height(13.5);
+          @include flex(center, center, 2.25);
+          @extend .prompt-semibold;
+          @include fontstyle(4.5, $primary-color, right, 1);
+          .input-field {
+            @extend .prompt-regular;
+            @include fontstyle(3.5, $primary-color, left, 1);
+            outline: none;
+            border: none;
+            &::placeholder {
+              color: $textread-medium-color;
+            }
+          }
+        }
+      }
+    }
+  }
+  .login-bottom {
+    @extend .prompt-regular;
+    @include fontstyle(3.5, $primary-color, left, 1);
+    .login-policy {
+      @include margin4(0, 0, 6.5, 0);
+      @include flex(space-between, flex-start);
+      @include height(8);
+      input[type='checkbox'] {
+        -webkit-appearance: none;
+        appearance: none;
+        @include height(6);
+        @include width(6);
+        border: calc((0.3 * var(--perwidth))) solid $border-color;
+        @include border-radius(1);
+        position: relative;
+      }
+
+      input[type='checkbox']:checked::after {
+        content: '✔';
+        @include absolute(0.75, 0.75, 0.75, 0.75);
+        @include fontstyle(4.5, $primary-color, left, 1);
+      }
+      .login-label {
+        @include width(80);
+      }
+    }
+    .login-button {
+      @include border-radius(10);
+      @include flex(center, center, 2.5);
+      @extend .prompt-semibold;
+      @include fontstyle(4.5, $primary-color, right, 1);
+      margin-top: calc(4 * var(--perwidth));
+      margin-left: auto;
+      margin-right: auto;
+      width: min-content;
+      word-wrap: normal;
+      white-space: nowrap;
+      @include padding2(3.5, 9);
+      background-color: $primary-color;
+      box-shadow: $button-shadow;
+      color: #fff;
+    }
+  }
 }

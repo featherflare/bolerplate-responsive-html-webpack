@@ -1,4 +1,5 @@
-import { push, router } from '../assets/js/util/router.js'
+import initLogin from '../assets/js/login/login.js'
+import { pop, push } from '../assets/js/util/router.js'
 
 console.log('test')
 

@@ -27,7 +27,34 @@ module.exports = {
   devServer: {
     static: path.join(__dirname, 'dist'),
     hot: true,
-    port: 3000, // Webpack Dev Server will run on port 3000
+    port: 3000,
+    historyApiFallback: {
+      rewrites: [
+        { from: /^\/$/, to: '/index.html' },
+        { from: /^\/login$/, to: '/screen/login/login.html' },
+        { from: /^\/register$/, to: '/screen/login/register.html' },
+        { from: /^\/booking$/, to: '/screen/booking/booking.html' },
+        {
+          from: /^\/booking\/confirm$/,
+          to: '/screen/booking/booking-confirm.html',
+        },
+        {
+          from: /^\/booking\/select$/,
+          to: '/screen/booking/booking-select.html',
+        },
+        {
+          from: /^\/booking\/select-coach$/,
+          to: '/screen/booking/booking-select-coach.html',
+        },
+        { from: /^\/payment$/, to: '/screen/payment/payment.html' },
+        { from: /^\/proclass$/, to: '/screen/proclass/proclass.html' },
+        { from: /^\/propack$/, to: '/screen/propack/propack.html' },
+        { from: /^\/topup$/, to: '/screen/topup/topup.html' },
+      ],
+    },
+    client: {
+      overlay: false,
+    }, // Webpack Dev Server will run on port 3000
   },
   module: {
     rules: [
@@ -79,19 +106,19 @@ module.exports = {
       filename: 'screen/booking/booking-confirm.html',
       template: 'src/screen/booking/booking-confirm.html',
       favicon: 'src/favicon.ico',
-      chunks: ['booking'],
+      chunks: ['booking-confirm'],
     }),
     new HtmlWebpackPlugin({
       filename: 'screen/booking/booking-select.html',
       template: 'src/screen/booking/booking-select.html',
       favicon: 'src/favicon.ico',
-      chunks: ['booking'],
+      chunks: ['booking-select'],
     }),
     new HtmlWebpackPlugin({
       filename: 'screen/booking/booking-select-coach.html',
       template: 'src/screen/booking/booking-select-coach.html',
       favicon: 'src/favicon.ico',
-      chunks: ['booking'],
+      chunks: ['booking-select-coach'],
     }),
     new HtmlWebpackPlugin({
       filename: 'screen/login/login.html',

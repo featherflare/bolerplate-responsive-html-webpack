@@ -4,13 +4,132 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Crystal Sport Web App</title>
-    <link rel="icon" href="/src/favicon.ico" />
+    <link rel="stylesheet" href="/assets/styles/register.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    <div id="app"></div>
+    <div id="containerBG">
+      <div class="app-icon"></div>
+      <form>
+        <div class="input-box">
+          <label class="input-label" for="firstname">+66</label>
+          <input
+            class="input-field"
+            id="firstname"
+            name="firstname"
+            placeholder="Input Field"
+            type="text"
+          />
+        </div>
+        <div class="input-box">
+          <label class="input-label" for="lastName">+66</label>
+          <input
+            class="input-field"
+            id="lastName"
+            name="lastName"
+            placeholder="Input Field"
+            type="text"
+          />
+        </div>
+        <div class="input-box">
+          <label class="input-label" for="nickname">+66</label>
+          <input
+            class="input-field"
+            id="nickname"
+            name="nickname"
+            placeholder="Input Field"
+            type="text"
+          />
+        </div>
+        <div class="input-box">
+          <label class="input-label" for="citizenID">+66</label>
+          <input
+            class="input-field"
+            id="citizenID"
+            name="citizenID"
+            placeholder="Input Field"
+            type="text"
+          />
+        </div>
+        <div class="input-box">
+          <p>Gender</p>
+          <input type="radio" id="male" name="fav_language" value="Male" />
+          <label for="male">Male</label>
+          <input type="radio" id="female" name="fav_language" value="Female" />
+          <label for="female">Female</label>
+        </div>
+        <div class="input-box">
+          <label class="input-label" for="dateofbirth">+66</label>
+          <input
+            class="input-field"
+            id="dateofbirth"
+            name="dateofbirth"
+            placeholder="Input Field"
+            type="text"
+          />
+        </div>
+        <div class="input-box">
+          <label class="input-label" for="mobilenumber">+66</label>
+          <input
+            class="input-field"
+            id="mobilenumber"
+            name="mobilenumber"
+            placeholder="Input Field"
+            type="text"
+          />
+        </div>
+        <div class="input-box">
+          <label class="input-label" for="email">+66</label>
+          <input
+            class="input-field"
+            id="email"
+            name="email"
+            placeholder="Input Field"
+            type="text"
+          />
+        </div>
+        <div class="input-box">
+          <label class="input-label" for="lineID">+66</label>
+          <input
+            class="input-field"
+            id="lineID"
+            name="lineID"
+            placeholder="Input Field"
+            type="text"
+          />
+        </div>
+        <div class="input-box">
+          <label class="input-label" for="occupation">+66</label>
+          <input
+            class="input-field"
+            id="occupation"
+            name="occupation"
+            placeholder="Input Field"
+            type="text"
+          />
+        </div>
+        <div class="input-box">
+          <label class="input-label" for="howdidyouhearaboutus">+66</label>
+          <input
+            class="input-field"
+            id="howdidyouhearaboutus"
+            name="howdidyouhearaboutus"
+            placeholder="Input Field"
+            type="text"
+          />
+        </div>
+        <div class="login-policy">
+          <input type="checkbox" id="policy" name="policy" value="true" />
+          <label for="policy" class="login-label">
+            Please verify your phone number then accept Privacy Policy and Term
+            &amp; Conditions
+          </label>
+        </div>
+        <input type="submit" value="Submit" />
+      </form>
+    </div>
   </body>
 </html>

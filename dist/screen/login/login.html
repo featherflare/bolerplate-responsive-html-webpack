@@ -4,29 +4,47 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Crystal Sport Web App</title>
-    <link rel="icon" href="/src/favicon.ico" />
     <link rel="stylesheet" href="/assets/styles/login.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" href="../../favicon.ico" />
-    <script defer src="../../assets/js/login.bundle.js"></script>
-  </head>
+  <link rel="icon" href="../../favicon.ico"><script defer src="../../assets/js/login.bundle.js"></script></head>
   <body>
-    <script src="../../../assets/js/login/login.js"></script>
     <div id="containerBG">
-      <div class="container-top">
+      <div class="login-top">
         <div class="app-icon"></div>
-        <div class="input-container">
+        <div class="input-login">
           <div class="input-desc">
-            "Please verify your phone number then accept Privacy Policy and Term
-            & Conditions"
+            Please verify your phone number then accept Privacy Policy and Term
+            &amp; Conditions
           </div>
-          <div class="input-field"></div>
+          <div class="input-box">
+            <div class="login-input">
+              <div class="input-label">+66</div>
+              <input class="input-field" placeholder="xxxxxxxxx" type="text" />
+            </div>
+            <div class="otp-input">
+              <input class="otp-field" />
+              <input class="otp-field" />
+              <input class="otp-field" />
+              <input class="otp-field" />
+              <input class="otp-field" />
+              <input class="otp-field" />
+            </div>
+          </div>
         </div>
       </div>
-      <div class="container-bottom"></div>
+      <div class="login-bottom">
+        <div class="login-policy">
+          <input type="checkbox" id="policy" name="policy" value="true" />
+          <label for="policy" class="login-label">
+            Please verify your phone number then accept Privacy Policy and Term
+            &amp; Conditions
+          </label>
+        </div>
+        <div class="login-button">Request OTP</div>
+      </div>
     </div>
   </body>
 </html>
