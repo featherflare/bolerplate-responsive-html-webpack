@@ -6,7 +6,7 @@ class NetworkService {
     this.apiKey = apiKey
   }
 
-  async postMethod({ api, header = {}, body = {}  }) {
+  async postMethod({ api, header = {}, body = {} }) {
     console.log(api)
     console.log(header)
     console.log(body)
@@ -38,13 +38,13 @@ class NetworkService {
   async getMethod({ api, header = {} }) {
     console.log(api)
     console.log(header)
-    console.log(body)
 
     try {
       const response = await fetch(NetworkAPI.baseUrl() + api, {
         method: 'GET',
         headers: {
-          Authorization: `Bearer ${this.apiKey}`,
+          'Content-Type': 'application/json',
+          ApiKey: `${this.apiKey}`,
           ...header,
         },
       })

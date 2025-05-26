@@ -8,32 +8,41 @@
   @include flex(space-between, center);
   @include padding2(20, 5);
   .login-top {
+    @include width(90);
     .app-icon {
-      @include margin4(0, 15, 20, 15);
+      @include margin4(0, 15, 30, 15);
+      @include width(60);
       align-items: center;
-      @include backgroundimg(2, '/assets/images/appicon.svg', 0% 50%, contain);
-      filter: invert(100%) sepia(0%) saturate(7500%) hue-rotate(184deg)
-        brightness(109%) contrast(105%);
+      @include load-app-icon;
     }
     .input-login {
+      &.line {
+        display: block;
+        @include width(90);
+        @include height(20);
+      }
+      &.mobile {
+        display: none;
+      }
       color: $textread-color;
       .input-desc {
         @extend .prompt-regular;
-        @include fontstyle(3.5, $primary-color, center, 1);
+        @include fontstyle(3.5, $textread-color, center, 1);
       }
       .input-box {
-        @include margin4(5, 10, 0, 10);
-        @include padding1(3);
+        @include margin4(5, 0, 0, 0);
         .login-input {
+          @include margin2(0, 10);
+          @include padding1(3);
           border: calc((0.3 * var(--perwidth))) solid $border-color;
           @include border-radius(2.5);
           @include height(13.5);
           @include flex(center, center, 2.25);
           @extend .prompt-semibold;
-          @include fontstyle(4.5, $primary-color, right, 1);
+          @include fontstyle(4.5, $textread-color, right, 1);
           .input-field {
             @extend .prompt-regular;
-            @include fontstyle(3.5, $primary-color, left, 1);
+            @include fontstyle(3.5, $textread-color, left, 1);
             outline: none;
             border: none;
             &::placeholder {
@@ -41,12 +50,49 @@
             }
           }
         }
+        .otp-input {
+          @include margin2(0, 5);
+          @include flex(space-between, center);
+          display: none;
+          .otp-field {
+            @include padding2(1, 3);
+            border: calc((0.3 * var(--perwidth))) solid $border-color;
+            @extend .prompt-regular;
+            @include fontstyle(6, $textread-color, center, 1);
+            border: calc((0.3 * var(--perwidth))) solid $border-color;
+            outline: none;
+            @include border-radius(2.5);
+            @include width(5);
+            &:focus {
+              border: calc((0.3 * var(--perwidth))) solid $primary-color;
+              outline: none;
+            }
+          }
+        }
+        .otp-timer,
+        .otp-mobile,
+        .otp-code {
+          display: none;
+          @include margin4(5, 0, 0, 0);
+          @extend .prompt-regular;
+          @include fontstyle(3.5, $textread-color, center, 1);
+        }
+        .otp-mobile,
+        .otp-code {
+          @include margin4(0, 0, 2, 0);
+        }
+        .otp-timer {
+          span {
+            @extend .prompt-semibold;
+            @include fontstyle(3.5, $primary-color, center, 1);
+          }
+        }
       }
     }
   }
   .login-bottom {
     @extend .prompt-regular;
-    @include fontstyle(3.5, $primary-color, left, 1);
+    @include fontstyle(3.5, $textread-color, left, 1);
     .login-policy {
       @include margin4(0, 0, 6.5, 0);
       @include flex(space-between, flex-start);
@@ -70,21 +116,44 @@
         @include width(80);
       }
     }
-    .login-button {
-      @include border-radius(10);
-      @include flex(center, center, 2.5);
-      @extend .prompt-semibold;
-      @include fontstyle(4.5, $primary-color, right, 1);
-      margin-top: calc(4 * var(--perwidth));
-      margin-left: auto;
-      margin-right: auto;
-      width: min-content;
-      word-wrap: normal;
-      white-space: nowrap;
-      @include padding2(3.5, 9);
-      background-color: $primary-color;
-      box-shadow: $button-shadow;
-      color: #fff;
+  }
+  .login-button {
+    @include border-radius(10);
+    @include flex(center, center, 2.5);
+    @extend .prompt-semibold;
+    @include fontstyle(4.5, $primary-color, right, 1);
+    margin-top: calc(4 * var(--perwidth));
+    margin-left: auto;
+    margin-right: auto;
+    width: min-content;
+    word-wrap: normal;
+    white-space: nowrap;
+    @include padding2(3.5, 9);
+    background-color: $primary-color;
+    box-shadow: $button-shadow;
+    color: #fff;
+    &.line {
+      background-color: $line-color;
     }
+  }
+
+  .or-divider {
+    @include width(90);
+    @include height(0.25);
+    background-color: $border-color;
+    @include margin2(8, 0);
+    position: relative;
+    &::before {
+      content: 'or';
+      @extend .prompt-regular;
+      @include absolute(-2.25, 35.5);
+      @include fontstyle(4.5, $textread-color, right, 1);
+      background-color: #fff;
+      @include padding2(0, 6);
+    }
+  }
+  .login-change {
+    @extend .prompt-semibold;
+    @include fontstyle(4.5, $textread-color, center, 1);
   }
 }

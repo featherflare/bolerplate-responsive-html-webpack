@@ -1,0 +1,139 @@
+@import 'global';
+#containerBG {
+  background-color: #fff;
+
+  @include padding2(15, 5);
+  @extend .prompt-regular;
+  @include fontstyle(3.5, $textread-color, left, 1);
+  .app-icon {
+    @include margin4(0, 20, 8, 20);
+    align-items: center;
+    @include backgroundimg(2, '/assets/images/appicon.svg', 0% 50%, contain);
+    filter: invert(100%) sepia(0%) saturate(7500%) hue-rotate(184deg)
+      brightness(109%) contrast(105%);
+  }
+  .input-box {
+    flex-direction: column;
+    @include flex(space-between, start);
+    @include margin4(0, 0, 4, 0);
+    &.require {
+      .input-label::after {
+        content: '*';
+        @include fontstyle(3.5, $red-color, left, 1);
+        @include padding4(0, 0, 0, 2);
+      }
+    }
+    .input-label {
+      @extend .prompt-semibold;
+      @include margin4(0, 0, 2, 0);
+    }
+    .input-field {
+      @include fontstyle(3.5, $textread-color, left, 1);
+      outline: none;
+      border: calc((0.3 * var(--perwidth))) solid $border-color;
+      @include padding1(3);
+      @include width(84);
+      @include border-radius(2.5);
+      &::placeholder {
+        color: $textread-medium-color;
+      }
+    }
+    &.require {
+      p::after {
+        content: '*';
+        @include fontstyle(3.5, $red-color, left, 1);
+        @include padding4(0, 0, 0, 2);
+      }
+    }
+    p {
+      @extend .prompt-semibold;
+      @include margin4(0, 0, 4, 0);
+    }
+    .input-text {
+      @include flex(start, start);
+      @include width(84);
+      @include height(6);
+      line-height: 1.75;
+      @include margin4(0, 0, 2, 0);
+      &.last {
+        @include margin4(0, 0, 0, 0);
+      }
+      input[type='radio' i] {
+        display: none;
+      }
+
+      .radio-custom {
+        @include width(0);
+        @include height(6);
+        @include border-radius(3);
+        border: calc((0.3 * var(--perwidth))) solid $border-color;
+        position: relative;
+        @include margin4(0, 2, 0, 0);
+        @include padding1(3);
+        display: block;
+
+        &::after {
+          content: '';
+          position: absolute;
+          @include absolute(0.75, 0.7);
+          @include width(4.5);
+          @include height(4.5);
+          background: $background-color;
+          border-radius: 50%;
+          opacity: 0;
+          transition: opacity 0.2s ease-in-out;
+        }
+      }
+
+      input[type='radio']:checked ~ .radio-custom::after {
+        opacity: 1;
+      }
+    }
+    .input-bottom {
+      @include width(84);
+      @extend .prompt-regular;
+      @include fontstyle(3.5, $textread-color, left, 1);
+      .input-policy {
+        @include margin4(0, 0, 6.5, 0);
+        @include flex(space-between, flex-start);
+        @include height(8);
+        
+        input[type='checkbox i'] {
+          -webkit-appearance: none;
+          appearance: none;
+          @include height(6);
+          @include width(6);
+          border: calc((0.3 * var(--perwidth))) solid $border-color;
+          @include border-radius(1);
+          position: relative;
+        }
+
+        input[type='checkbox i']:checked::after {
+          content: '✔';
+          @include absolute(0.75, 0.75, 0.75, 0.75);
+          @include fontstyle(4.5, $primary-color, left, 1);
+        }
+        .input-label {
+          @include width(80);
+        }
+      }
+    }
+
+    .input-button {
+      @include border-radius(10);
+      @include flex(center, center, 2.5);
+      @extend .prompt-semibold;
+      @include fontstyle(4.5, $primary-color, right, 1);
+      margin-top: calc(4 * var(--perwidth));
+      margin-left: auto;
+      margin-right: auto;
+      width: min-content;
+      word-wrap: normal;
+      white-space: nowrap;
+      @include padding2(3.5, 9);
+      background-color: $primary-color;
+      box-shadow: $button-shadow;
+      color: #fff;
+    }
+  }
+}

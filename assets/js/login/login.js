@@ -1,5 +1,6 @@
 import NetworkAPI from '../api/networkapi.js'
 import NetworkService from '../api/networkservice.js'
+import Cookie from '../util/cookie.js'
 import { push } from '../util/router.js'
 import Storage from '../util/storage.js'
 
@@ -38,26 +39,19 @@ window.addEventListener('load', function () {
 
 async function lineLogin() {
   const service = new NetworkService()
+  const param = NetworkAPI.queryStringFromJson({
+    redirectUrl: window.location.href,
+  })
 
   try {
-    const param = NetworkAPI.queryStringFromJson({
-      redirectUrl: window.location.href,
+    const response = await service.postMethod({
+      api: NetworkAPI.lineLogin + param,
     })
 
-    const response = await fetch(
-      NetworkAPI.baseUrl() + NetworkAPI.lineLogin + param,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ApiKey: `KE612sYqtnYn2ZUYhn8SVYUYIaAAskRBaPqOwolQjcqvOvWFGT544ws21KgILteB2di9UPDu1OXYVGmMJ5KMPxGzFYMgblNaxU6Ey2zwsB3zQC53d3lBBZ95ZDsm0ixd`,
-        },
-      }
-    )
-    response.text().then((url) => {
-      console.log(url)
-      window.location.href = url
-    })
+    if (!response.error) {
+      console.log(response.data)
+      window.location.href = response.data
+    }
 
     console.log('Response:', response)
   } catch (error) {
@@ -76,6 +70,8 @@ async function fetchAccessToken(sessionid) {
       api: NetworkAPI.lineVerify + param,
     })
 
+    Cookie.setCookie({ key: 'accessToken', value: response.data.accessToken })
+    pushToHome()
     console.log('Response:', response)
   } catch (error) {
     console.error('Login failed:', error)
@@ -292,12 +288,15 @@ async function handleOtpSubmit(otpValue) {
       otpFields.forEach((field, index) => {
         field.value = ''
       })
+      Cookie.setCookie({ key: 'accessToken', value: response.data.accessToken })
       push({ route: '/register' })
     } else if (response.code == 'OTP002') {
       otpFields.forEach((field, index) => {
         field.style.border = 'calc((0.3 * var(--perwidth))) solid #ef1414'
       })
     } else {
+      Cookie.setCookie({ key: 'accessToken', value: response.data.accessToken })
+      pushToHome()
     }
   } catch (error) {
     console.error('Login failed:', error)
@@ -305,6 +304,7 @@ async function handleOtpSubmit(otpValue) {
 }
 
 function pushToHome() {
+  window.scrollTo(0, 0)
   push({ route: '/' })
 }
 

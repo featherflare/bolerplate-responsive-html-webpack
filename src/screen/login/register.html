@@ -12,10 +12,11 @@
   </head>
   <body>
     <div id="containerBG">
+      <div class="back-btn"></div>
       <div class="app-icon"></div>
       <form>
-        <div class="input-box">
-          <label class="input-label" for="firstname">+66</label>
+        <div class="input-box require">
+          <label class="input-label" for="firstname">Firstname</label>
           <input
             class="input-field"
             id="firstname"
@@ -24,8 +25,8 @@
             type="text"
           />
         </div>
-        <div class="input-box">
-          <label class="input-label" for="lastName">+66</label>
+        <div class="input-box require">
+          <label class="input-label" for="lastName">Lastname</label>
           <input
             class="input-field"
             id="lastName"
@@ -34,8 +35,8 @@
             type="text"
           />
         </div>
-        <div class="input-box">
-          <label class="input-label" for="nickname">+66</label>
+        <div class="input-box require">
+          <label class="input-label" for="nickname">Nickname</label>
           <input
             class="input-field"
             id="nickname"
@@ -44,45 +45,42 @@
             type="text"
           />
         </div>
-        <div class="input-box">
-          <label class="input-label" for="citizenID">+66</label>
-          <input
-            class="input-field"
-            id="citizenID"
-            name="citizenID"
-            placeholder="Input Field"
-            type="text"
-          />
-        </div>
-        <div class="input-box">
+        <div class="input-box require">
           <p>Gender</p>
-          <input type="radio" id="male" name="fav_language" value="Male" />
-          <label for="male">Male</label>
-          <input type="radio" id="female" name="fav_language" value="Female" />
-          <label for="female">Female</label>
+          <label class="input-text" for="male">
+            <input type="radio" id="male" name="gender" value="Male" />
+            <span class="radio-custom"></span>Male</label
+          >
+          <label class="input-text last" for="female"
+            ><input type="radio" id="female" name="gender" value="Female" />
+            <span class="radio-custom"></span>Female</label
+          >
         </div>
-        <div class="input-box">
-          <label class="input-label" for="dateofbirth">+66</label>
+        <div class="input-box require date">
+          <label class="input-label" for="dateofbirth">Date of Birth</label>
           <input
             class="input-field"
             id="dateofbirth"
             name="dateofbirth"
-            placeholder="Input Field"
+            placeholder="yyyy-mm-dd"
             type="text"
+            readonly
           />
+          <img src="/assets/images/calendar.svg" class="date-icon" />
         </div>
-        <div class="input-box">
-          <label class="input-label" for="mobilenumber">+66</label>
+        <div class="input-box require readonly">
+          <label class="input-label" for="mobilenumber">Mobile number</label>
           <input
             class="input-field"
             id="mobilenumber"
             name="mobilenumber"
             placeholder="Input Field"
             type="text"
+            readonly
           />
         </div>
         <div class="input-box">
-          <label class="input-label" for="email">+66</label>
+          <label class="input-label" for="email">Email</label>
           <input
             class="input-field"
             id="email"
@@ -92,17 +90,7 @@
           />
         </div>
         <div class="input-box">
-          <label class="input-label" for="lineID">+66</label>
-          <input
-            class="input-field"
-            id="lineID"
-            name="lineID"
-            placeholder="Input Field"
-            type="text"
-          />
-        </div>
-        <div class="input-box">
-          <label class="input-label" for="occupation">+66</label>
+          <label class="input-label" for="occupation">Occupation</label>
           <input
             class="input-field"
             id="occupation"
@@ -112,7 +100,9 @@
           />
         </div>
         <div class="input-box">
-          <label class="input-label" for="howdidyouhearaboutus">+66</label>
+          <label class="input-label" for="howdidyouhearaboutus"
+            >How did you hear about us?</label
+          >
           <input
             class="input-field"
             id="howdidyouhearaboutus"
@@ -121,15 +111,25 @@
             type="text"
           />
         </div>
-        <div class="login-policy">
-          <input type="checkbox" id="policy" name="policy" value="true" />
-          <label for="policy" class="login-label">
-            Please verify your phone number then accept Privacy Policy and Term
-            &amp; Conditions
-          </label>
+        <div class="input-bottom">
+          <div class="input-policy">
+            <input type="checkbox" id="policy" name="policy" value="true" />
+            <label for="policy" class="input-label">
+              Please verify your phone number then accept Privacy Policy and
+              Term &amp; Conditions
+            </label>
+          </div>
+          <input class="input-button" type="submit" value="Submit" />
         </div>
-        <input type="submit" value="Submit" />
       </form>
+    </div>
+    <div class="calendar-container">
+      <div class="calendar-header">
+        <button id="prevMonth"></button>
+        <span id="monthYear"></span>
+        <button id="nextMonth"></button>
+      </div>
+      <div id="calendarBody" class="calendar-body"></div>
     </div>
   </body>
 </html>

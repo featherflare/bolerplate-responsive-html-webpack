@@ -15,10 +15,15 @@ class NetworkAPI {
     }
   }
 
+  //Auth
   static mobileLogin = '/api/v2/auth/mobilelogin'
   static mobileVerify = '/api/v2/auth/mobileverify'
   static lineLogin = '/api/v2/auth/linelogin'
   static lineVerify = '/api/v2/auth/lineverify'
+
+  //Member
+  static register = '/api/v2/member/register'
+  static profile = '/api/v2/member/profile'
 
   static queryStringFromJson = (json) => {
     const queryParts = []

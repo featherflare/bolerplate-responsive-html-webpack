@@ -196,4 +196,19 @@ body {
   width: calc(88 * var(--perwidth) + 0px);
   border-radius: calc(6 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
   height: calc(100dvh - 27 * var(--perwidth));
+}
+
+.back-btn {
+  aspect-ratio: 1;
+  background-image: url("/assets/images/arrowleft.svg");
+  background-position: 0% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: invert(13%) sepia(8%) saturate(8%) hue-rotate(320deg) brightness(101%) contrast(81%);
+  width: calc(4 * var(--perwidth) + 0%);
+  position: absolute;
+  top: calc(12 * var(--perwidth));
+  right: calc(0 * var(--perwidth));
+  bottom: calc(0 * var(--perwidth));
+  left: calc(6 * var(--perwidth));
 }/*# sourceMappingURL=global.css.map */

@@ -15,12 +15,14 @@ $background-color: #c7c7c7;
 $primary-color: #10183f;
 $secondary-color: #d0d80b;
 $noti-color: #9af221;
+$line-color: #53b535;
 $light-primary-color: #587ebf;
 $textread-color: #333333;
 $textread-medium-color: #c1c1c1;
 $textread-light-color: #f3f3f3;
 $box-color: #dadada;
 $border-color: #dddddd;
+$red-color: #ef1414;
 
 $perwidth: clamp(1dvw, calc((100dvh * 0.75) * 0.01), 100dvw);
 
@@ -360,4 +362,12 @@ body {
     @include border-radius4(6, 6, 0, 0);
     height: calc(100dvh - 27 * var(--perwidth));
   }
+}
+
+.back-btn {
+  @include backgroundimg(1, '/assets/images/arrowleft.svg', 0% 50%, contain);
+  filter: invert(13%) sepia(8%) saturate(8%) hue-rotate(320deg) brightness(101%)
+    contrast(81%);
+  @include width(4);
+  @include absolute(12, 0, 0, 6);
 }

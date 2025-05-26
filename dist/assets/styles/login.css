@@ -31,7 +31,9 @@
   font-style: normal;
 }
 
-.prompt-regular, #containerBG .login-bottom, #containerBG .login-top .input-login .input-box .login-input .input-field, #containerBG .login-top .input-login .input-desc {
+.prompt-regular, #containerBG .or-divider::before, #containerBG .login-bottom, #containerBG .login-top .input-login .input-box .otp-timer,
+#containerBG .login-top .input-login .input-box .otp-mobile,
+#containerBG .login-top .input-login .input-box .otp-code, #containerBG .login-top .input-login .input-box .otp-input .otp-field, #containerBG .login-top .input-login .input-box .login-input .input-field, #containerBG .login-top .input-login .input-desc {
   font-family: "Prompt", sans-serif;
   font-weight: 400;
   font-style: normal;
@@ -43,7 +45,7 @@
   font-style: normal;
 }
 
-.prompt-semibold, #containerBG .login-bottom .login-button, #containerBG .login-top .input-login .input-box .login-input, .containerBG .appbar .appbar-title {
+.prompt-semibold, #containerBG .login-change, #containerBG .login-button, #containerBG .login-top .input-login .input-box .otp-timer span, #containerBG .login-top .input-login .input-box .login-input, .containerBG .appbar .appbar-title {
   font-family: "Prompt", sans-serif;
   font-weight: 600;
   font-style: normal;
@@ -199,6 +201,21 @@ body {
   height: calc(100dvh - 27 * var(--perwidth));
 }
 
+.back-btn {
+  aspect-ratio: 1;
+  background-image: url("/assets/images/arrowleft.svg");
+  background-position: 0% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: invert(13%) sepia(8%) saturate(8%) hue-rotate(320deg) brightness(101%) contrast(81%);
+  width: calc(4 * var(--perwidth) + 0%);
+  position: absolute;
+  top: calc(12 * var(--perwidth));
+  right: calc(0 * var(--perwidth));
+  bottom: calc(0 * var(--perwidth));
+  left: calc(6 * var(--perwidth));
+}
+
 #containerBG {
   background-color: #fff;
   height: calc(-40 * var(--perwidth) + 100dvh);
@@ -209,8 +226,11 @@ body {
   gap: calc(0 * var(--perwidth));
   padding: calc(20 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%);
 }
+#containerBG .login-top {
+  width: calc(90 * var(--perwidth) + 0%);
+}
 #containerBG .login-top .app-icon {
-  margin: calc(0 * var(--perwidth) + 0%) calc(15 * var(--perwidth) + 0%) calc(20 * var(--perwidth) + 0%) calc(15 * var(--perwidth) + 0%);
+  margin: calc(0 * var(--perwidth) + 0%) calc(15 * var(--perwidth) + 0%) calc(30 * var(--perwidth) + 0%) calc(15 * var(--perwidth) + 0%);
   align-items: center;
   aspect-ratio: 2;
   background-image: url("/assets/images/appicon.svg");
@@ -222,17 +242,26 @@ body {
 #containerBG .login-top .input-login {
   color: #333333;
 }
+#containerBG .login-top .input-login.line {
+  display: block;
+  width: calc(90 * var(--perwidth) + 0%);
+  height: calc(20 * var(--perwidth) + 0%);
+}
+#containerBG .login-top .input-login.mobile {
+  display: none;
+}
 #containerBG .login-top .input-login .input-desc {
   font-size: calc(3.5 * var(--perwidth));
-  color: #10183f;
+  color: #333333;
   text-align: center;
   line-height: 1;
 }
 #containerBG .login-top .input-login .input-box {
-  margin: calc(5 * var(--perwidth) + 0%) calc(10 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(10 * var(--perwidth) + 0%);
-  padding: calc(3 * var(--perwidth) + 0%);
+  margin: calc(5 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
 }
 #containerBG .login-top .input-login .input-box .login-input {
+  margin: calc(0 * var(--perwidth) + 0%) calc(10 * var(--perwidth) + 0%);
+  padding: calc(3 * var(--perwidth) + 0%);
   border: calc(0.3 * var(--perwidth)) solid #dddddd;
   border-radius: calc(2.5 * var(--perwidth) + 0%);
   height: calc(13.5 * var(--perwidth) + 0%);
@@ -241,13 +270,13 @@ body {
   align-items: center;
   gap: calc(2.25 * var(--perwidth));
   font-size: calc(4.5 * var(--perwidth));
-  color: #10183f;
+  color: #333333;
   text-align: right;
   line-height: 1;
 }
 #containerBG .login-top .input-login .input-box .login-input .input-field {
   font-size: calc(3.5 * var(--perwidth));
-  color: #10183f;
+  color: #333333;
   text-align: left;
   line-height: 1;
   outline: none;
@@ -259,9 +288,53 @@ body {
 #containerBG .login-top .input-login .input-box .login-input .input-field::placeholder {
   color: #c1c1c1;
 }
-#containerBG .login-bottom {
+#containerBG .login-top .input-login .input-box .otp-input {
+  margin: calc(0 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(0 * var(--perwidth));
+  display: none;
+}
+#containerBG .login-top .input-login .input-box .otp-input .otp-field {
+  padding: calc(1 * var(--perwidth) + 0%) calc(3 * var(--perwidth) + 0%);
+  border: calc(0.3 * var(--perwidth)) solid #dddddd;
+  font-size: calc(6 * var(--perwidth));
+  color: #333333;
+  text-align: center;
+  line-height: 1;
+  border: calc(0.3 * var(--perwidth)) solid #dddddd;
+  outline: none;
+  border-radius: calc(2.5 * var(--perwidth) + 0%);
+  width: calc(5 * var(--perwidth) + 0%);
+}
+#containerBG .login-top .input-login .input-box .otp-input .otp-field:focus {
+  border: calc(0.3 * var(--perwidth)) solid #10183f;
+  outline: none;
+}
+#containerBG .login-top .input-login .input-box .otp-timer,
+#containerBG .login-top .input-login .input-box .otp-mobile,
+#containerBG .login-top .input-login .input-box .otp-code {
+  display: none;
+  margin: calc(5 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  font-size: calc(3.5 * var(--perwidth));
+  color: #333333;
+  text-align: center;
+  line-height: 1;
+}
+#containerBG .login-top .input-login .input-box .otp-mobile,
+#containerBG .login-top .input-login .input-box .otp-code {
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
+#containerBG .login-top .input-login .input-box .otp-timer span {
   font-size: calc(3.5 * var(--perwidth));
   color: #10183f;
+  text-align: center;
+  line-height: 1;
+}
+#containerBG .login-bottom {
+  font-size: calc(3.5 * var(--perwidth));
+  color: #333333;
   text-align: left;
   line-height: 1;
 }
@@ -298,7 +371,7 @@ body {
 #containerBG .login-bottom .login-policy .login-label {
   width: calc(80 * var(--perwidth) + 0%);
 }
-#containerBG .login-bottom .login-button {
+#containerBG .login-button {
   border-radius: calc(10 * var(--perwidth) + 0%);
   display: flex;
   justify-content: center;
@@ -319,4 +392,34 @@ body {
   background-color: #10183f;
   box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.1490196078);
   color: #fff;
+}
+#containerBG .login-button.line {
+  background-color: #53b535;
+}
+#containerBG .or-divider {
+  width: calc(90 * var(--perwidth) + 0%);
+  height: calc(0.25 * var(--perwidth) + 0%);
+  background-color: #dddddd;
+  margin: calc(8 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  position: relative;
+}
+#containerBG .or-divider::before {
+  content: "or";
+  position: absolute;
+  top: calc(-2.25 * var(--perwidth));
+  right: calc(35.5 * var(--perwidth));
+  bottom: auto;
+  left: auto;
+  font-size: calc(4.5 * var(--perwidth));
+  color: #333333;
+  text-align: right;
+  line-height: 1;
+  background-color: #fff;
+  padding: calc(0 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%);
+}
+#containerBG .login-change {
+  font-size: calc(4.5 * var(--perwidth));
+  color: #333333;
+  text-align: center;
+  line-height: 1;
 }/*# sourceMappingURL=login.css.map */
