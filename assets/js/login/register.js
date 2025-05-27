@@ -14,48 +14,70 @@ import NetworkAPI from '../api/networkapi.js'
 import NetworkService from '../api/networkservice.js'
 import Storage from '../util/storage.js'
 import { push } from '../util/router.js'
+import Cookie from '../util/cookie.js'
+import Alert from '../util/alert.js'
 
+// Locale & State
 const localeMap = { th, en: enUS }
-
 let currentDate = new Date()
 let selectedDate = new Date()
+let selectedOccupation = ''
+let selectedChannel = ''
 let currentLang = 'en'
 let mode = 'month'
 let yearBase = currentDate.getFullYear()
+let registerCon
 
+// DOM Elements
 const calendarBody = document.getElementById('calendarBody')
+const occupationBody = document.getElementById('occupationBody')
+const channelBody = document.getElementById('channelBody')
 const monthYear = document.getElementById('monthYear')
 
 function render() {
-  if (mode === 'month') renderMonth()
-  else renderYear()
+  mode === 'month' ? renderMonth() : renderYear()
 }
 
-function renderMonth(direction) {
-  mode = 'month'
+function renderChannel() {
+  const html = registerCon.channel
+    .map((channel) => `<div class="channel-text">${channel.chanValue}</div>`)
+    .join('')
+
+  channelBody.innerHTML = `<div class="channel-divider"></div>${html}`
+}
+
+function renderOccupation() {
+  const html = registerCon.occupation
+    .map(
+      (occupation) =>
+        `<div class="occupation-text">${occupation.ocptValue}</div>`
+    )
+    .join('')
+
+  occupationBody.innerHTML = `<div class="occupation-divider"></div>${html}`
+}
+
+function renderMonth() {
   const locale = localeMap[currentLang]
   monthYear.innerText = format(currentDate, 'MMMM yyyy', { locale })
 
   const start = startOfWeek(startOfMonth(currentDate), { weekStartsOn: 1 })
   const end = endOfWeek(endOfMonth(currentDate), { weekStartsOn: 1 })
+  let day = start
   const rows = []
 
-  let day = start
   while (day <= end) {
-    const cells = []
-    for (let i = 0; i < 7; i++) {
+    const cells = Array.from({ length: 7 }, () => {
       const out = !isSameMonth(day, currentDate)
       const isSelected = isSameDay(day, selectedDate)
-      cells.push(`
-        <td class="${out ? 'out' : ''} ${isSelected ? 'select' : ''}">
-          ${day.getDate()}
-        </td>`)
+      const cell = `<td class="${out ? 'out' : ''} ${isSelected ? 'select' : ''}">${day.getDate()}</td>`
       day = addDays(day, 1)
-    }
+      return cell
+    })
     rows.push(`<tr>${cells.join('')}</tr>`)
   }
 
-  const localeDays = [...Array(7)].map((_, i) =>
+  const localeDays = Array.from({ length: 7 }, (_, i) =>
     format(addDays(startOfWeek(new Date(), { weekStartsOn: 1 }), i), 'EEE', {
       locale,
     })
@@ -69,107 +91,156 @@ function renderMonth(direction) {
 }
 
 function renderYear() {
-  mode = 'year'
   const startYear = yearBase
   const endYear = startYear + 11
   monthYear.innerText = `${startYear} – ${endYear}`
 
-  const thisYear = new Date().getFullYear()
+  const html = Array.from({ length: 12 }, (_, i) => {
+    const y = startYear + i
+    const cls = [
+      y === currentDate.getFullYear() ? 'active' : '',
+      y === new Date().getFullYear() ? 'current-year' : '',
+    ].join(' ')
+    return `<div class="year-cell ${cls}" data-year="${y}">${y}</div>`
+  }).join('')
 
-  const html = `
-    <div class="year-grid">
-      ${Array.from({ length: 12 })
-        .map((_, i) => {
-          const y = startYear + i
-          const cls = [
-            y === currentDate.getFullYear() ? 'active' : '',
-            y === thisYear ? 'current-year' : '',
-          ].join(' ')
-          return `<div class="year-cell ${cls}" data-year="${y}">${y}</div>`
-        })
-        .join('')}
-    </div>`
-
-  calendarBody.innerHTML = html
+  calendarBody.innerHTML = `<div class="year-grid">${html}</div>`
 }
 
+// Calendar Controls
 document.getElementById('prevMonth').onclick = () => {
-  if (mode === 'month') {
-    currentDate = addMonths(currentDate, -1)
-    renderMonth('right')
-  } else {
-    yearBase -= 12
-    renderYear()
-  }
+  mode === 'month'
+    ? (currentDate = addMonths(currentDate, -1))
+    : (yearBase -= 12)
+  render()
 }
 
 document.getElementById('nextMonth').onclick = () => {
-  if (mode === 'month') {
-    currentDate = addMonths(currentDate, 1)
-    renderMonth('left')
-  } else {
-    yearBase += 12
-    renderYear()
-  }
+  mode === 'month'
+    ? (currentDate = addMonths(currentDate, 1))
+    : (yearBase += 12)
+  render()
 }
 
 monthYear.onclick = () => {
-  if (mode === 'month') {
-    yearBase = currentDate.getFullYear() - (currentDate.getFullYear() % 12)
-    renderYear()
-  } else {
-    renderMonth()
-  }
+  mode === 'month'
+    ? ((yearBase =
+        currentDate.getFullYear() - (currentDate.getFullYear() % 12)),
+      renderYear())
+    : renderMonth()
 }
 
+// Calendar Event
 calendarBody.addEventListener('click', (e) => {
-  if (mode === 'month') {
-    const cell = e.target.closest('td')
-    if (!cell || cell.classList.contains('out')) return
+  const cell = e.target.closest('td') || e.target.closest('.year-cell')
+  if (!cell) return
 
+  if (mode === 'month') {
+    if (cell.classList.contains('out')) return
     const selectedDay = parseInt(cell.textContent, 10)
     selectedDate = new Date(
       currentDate.getFullYear(),
       currentDate.getMonth(),
       selectedDay
     )
-
     renderMonth()
-    console.log('📅 Selected Date:', selectedDate)
-  } else if (mode === 'year') {
-    const target = e.target.closest('.year-cell')
-    if (!target) return
-    const selectedYear = parseInt(target.dataset.year, 10)
+  } else {
+    const selectedYear = parseInt(cell.dataset.year, 10)
     currentDate = new Date(selectedYear, currentDate.getMonth(), 1)
     renderMonth()
   }
 })
 
+// Occupation & Channel Selection
+document.getElementById('occupationBody').addEventListener('click', (e) => {
+  const val = e.target.closest('div')?.textContent
+  if (val) selectedOccupation = val
+  renderOccupation()
+})
+
+document.getElementById('channelBody').addEventListener('click', (e) => {
+  const val = e.target.closest('div')?.textContent
+  if (val) selectedChannel = val
+  renderChannel()
+})
+
 render()
 
-function initRegister() {
+async function initRegister() {
   const calendarContainer = document.querySelector('.calendar-container')
+  const occupationContainer = document.querySelector('.occupation-container')
+  const channelContainer = document.querySelector('.channel-container')
   const dateInput = document.getElementById('dateofbirth')
+  const occupationInput = document.getElementById('occupation')
+  const howdidyouhearaboutusInput = document.getElementById(
+    'howdidyouhearaboutus'
+  )
   const mobilenumberInput = document.getElementById('mobilenumber')
   const form = document.querySelector('form')
   const backBtn = document.querySelector('.back-btn')
 
   const loginData = Storage.getLogin()
 
+  const service = new NetworkService()
+
   console.log(loginData)
+
+  try {
+    const response = await service.getMethod({
+      api: NetworkAPI.registerCon,
+    })
+
+    if (!response.error) {
+      registerCon = response
+      console.log(registerCon)
+    } else {
+      const alert = new Alert()
+      alert.setError({ header: 'Error Topic', desc: response.message })
+    }
+
+    console.log('Response:', response)
+    renderChannel()
+    renderOccupation()
+  } catch (error) {
+    console.error('Login failed:', error)
+  }
 
   mobilenumberInput.value = loginData.mobile
 
   dateInput.addEventListener('focus', () => {
     calendarContainer.classList.add('show')
+    occupationContainer.classList.remove('show')
+    channelContainer.classList.remove('show')
+  })
+
+  occupationInput.addEventListener('focus', () => {
+    occupationContainer.classList.add('show')
+    calendarContainer.classList.remove('show')
+    channelContainer.classList.remove('show')
+  })
+
+  howdidyouhearaboutusInput.addEventListener('focus', () => {
+    channelContainer.classList.add('show')
+    occupationContainer.classList.remove('show')
+    calendarContainer.classList.remove('show')
   })
 
   document.addEventListener('click', (e) => {
     const isClickInside =
-      calendarContainer.contains(e.target) || dateInput.contains(e.target)
+      calendarContainer.contains(e.target) ||
+      dateInput.contains(e.target) ||
+      occupationInput.contains(e.target) ||
+      occupationContainer.contains(e.target) ||
+      howdidyouhearaboutusInput.contains(e.target) ||
+      channelContainer.contains(e.target)
     if (!isClickInside) {
       dateInput.value = format(selectedDate, 'yyyy-MM-dd')
+      occupationInput.value = selectedOccupation
+      howdidyouhearaboutusInput.value = selectedChannel
+
       calendarContainer.classList.remove('show')
+      occupationContainer.classList.remove('show')
+      channelContainer.classList.remove('show')
     }
   })
 
@@ -204,22 +275,28 @@ function initRegister() {
 
     console.log('🚀 Body to send:', body)
 
-    const service = new NetworkService()
+    const accessToken = Cookie.getCookie({ key: 'accessToken' })
 
-    try {
-      const response = await service.postMethod({
-        api: NetworkAPI.register,
-        body,
-      })
+    if (rawData.policy) {
+      try {
+        const response = await service.postMethod({
+          api: NetworkAPI.register,
+          header: { Authorization: `bearer ${accessToken}` },
+          body,
+        })
 
-      if (!response.error) {
-        console.log(response.data)
-        pushToHome()
+        if (!response.error) {
+          console.log(response.data)
+          pushToHome()
+        } else {
+          const alert = new Alert()
+          alert.setError({ header: 'Error Topic', desc: response.message })
+        }
+
+        console.log('Response:', response)
+      } catch (error) {
+        console.error('Login failed:', error)
       }
-
-      console.log('Response:', response)
-    } catch (error) {
-      console.error('Login failed:', error)
     }
   })
 }
@@ -233,7 +310,7 @@ function pushToLogin() {
   push({ route: '/login' })
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
   initRegister()
 })
 

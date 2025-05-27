@@ -180,7 +180,9 @@
   }
 }
 
-.calendar-container {
+.calendar-container,
+.occupation-container,
+.channel-container {
   position: fixed;
   @include width(88);
   @extend .prompt-semibold;
@@ -190,13 +192,15 @@
   @include border-radius4(10, 10, 0, 0);
   filter: drop-shadow(0px -4px 8px rgba(0, 0, 0, 0.15));
   backdrop-filter: blur(20.5px);
-  bottom: calc(-110 * var(--perwidth));
+  bottom: calc(-180 * var(--perwidth));
   transition: bottom 0.3s ease;
 
   &.show {
     bottom: 0;
   }
-  .calendar-header {
+  .calendar-header,
+  .occupation-header,
+  .channel-header {
     @include flex(space-between, center);
     @include fontstyle(4.5, $primary-color, center, 1);
     @include height(10);
@@ -221,6 +225,29 @@
       &#nextMonth {
         transform: rotate(180deg);
       }
+    }
+  }
+
+  .occupation-header,
+  .channel-header {
+    @include flex(center, center);
+  }
+
+  .occupation-body,
+  .channel-body {
+    @extend .prompt-light;
+    @include fontstyle(3.5, $primary-color, left, 1);
+    .occupation-text,
+    .channel-text {
+      @include padding2(4, 0);
+    }
+    .occupation-divider,
+    .channel-divider {
+      @include width(88);
+      @include height(0.25);
+      @include padding4(0.25, 0, 0, 0);
+      background-color: $border-color;
+      @include margin2(4, 0);
     }
   }
 

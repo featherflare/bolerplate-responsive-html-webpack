@@ -23,6 +23,7 @@ class NetworkAPI {
 
   //Member
   static register = '/api/v2/member/register'
+  static registerCon = '/api/v2/cons/register'
   static profile = '/api/v2/member/profile'
 
   static queryStringFromJson = (json) => {

@@ -1,5 +1,6 @@
 import NetworkAPI from '../api/networkapi.js'
 import NetworkService from '../api/networkservice.js'
+import Alert from '../util/alert.js'
 import Cookie from '../util/cookie.js'
 import { push } from '../util/router.js'
 import Storage from '../util/storage.js'
@@ -158,6 +159,11 @@ function setLogin() {
       otpMobile.style.display = 'block'
       loginBottom.style.display = 'none'
 
+      const otpFields = Array.from(document.querySelectorAll('.otp-field'))
+      otpFields.forEach((field, index) => {
+        field.value = ''
+        field.style.border = 'calc((0.3 * var(--perwidth))) solid #dddddd'
+      })
       setOTP()
     }
   })
@@ -199,6 +205,7 @@ function setOTP() {
   const backBtn = document.querySelector('.back-btn')
   const otpTimer = document.querySelector('.otp-timer')
   const otpCode = document.querySelector('.otp-code')
+  const otpFields = Array.from(document.querySelectorAll('.otp-field'))
   backBtn.style.display = 'block'
   otpTimer.style.display = 'block'
   otpCode.style.display = 'block'
@@ -235,8 +242,6 @@ function setOTP() {
   backBtn.addEventListener('click', () => {
     setLogin()
   })
-
-  const otpFields = Array.from(document.querySelectorAll('.otp-field'))
 
   otpFields.forEach((field, index) => {
     field.removeEventListener
@@ -294,6 +299,9 @@ async function handleOtpSubmit(otpValue) {
       otpFields.forEach((field, index) => {
         field.style.border = 'calc((0.3 * var(--perwidth))) solid #ef1414'
       })
+
+      const alert = new Alert()
+      alert.setError({ header: 'Error Topic', desc: response.message })
     } else {
       Cookie.setCookie({ key: 'accessToken', value: response.data.accessToken })
       pushToHome()

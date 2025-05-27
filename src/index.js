@@ -9,16 +9,17 @@ async function init() {
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   const service = new NetworkService()
 
-  try {
-    const response = await service.getMethod({
-      api: NetworkAPI.profile,
-      header: { Authorization: `bearer ${accessToken}` },
-    })
-    console.log('Response:', response)
-  } catch (error) {
-    console.error('Login failed:', error)
-    push({ route: '/login' })
-  }
+  // try {
+  //   const response = await service.getMethod({
+  //     api: NetworkAPI.profile,
+  //     header: { Authorization: `bearer ${accessToken}` },
+  //   })
+  //   console.log('Response:', response)
+  // } catch (error) {
+  //   console.error('Login failed:', error)
+  //   push({ route: '/login' })
+  // }
+  push({ route: '/login' })
 }
 
 init()
