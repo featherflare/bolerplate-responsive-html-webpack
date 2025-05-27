@@ -31,7 +31,7 @@
     .input-field {
       @include fontstyle(3.5, $textread-color, left, 1);
       outline: none;
-      border: calc((0.3 * var(--perwidth))) solid $border-color;
+      @include border(0.3, $border-color);
       @include padding1(3);
       @include width(84);
       @include border-radius(2.5);
@@ -146,7 +146,7 @@
         appearance: none;
         @include height(6);
         @include width(6);
-        border: calc((0.3 * var(--perwidth))) solid $border-color;
+        @include border(0.3, $border-color);
         @include border-radius(1);
         position: relative;
       }

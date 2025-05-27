@@ -310,7 +310,7 @@
 
   .select-team {
     @include flex(space-between, center);
-    border: 1px solid $border-color;
+    @include border(0.3, $border-color);
     @include border-radius(100);
     overflow: hidden;
     width: fit-content;
