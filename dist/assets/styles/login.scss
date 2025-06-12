@@ -11,9 +11,10 @@
     @include width(90);
     .app-icon {
       @include margin4(0, 15, 30, 15);
-      @include width(60);
       align-items: center;
-      @include load-app-icon;
+      @include backgroundimg(2, '/assets/images/appicon.svg', 0% 50%, contain);
+      filter: invert(100%) sepia(0%) saturate(7500%) hue-rotate(184deg)
+        brightness(109%) contrast(105%);
     }
     .input-login {
       &.line {
@@ -34,7 +35,7 @@
         .login-input {
           @include margin2(0, 10);
           @include padding1(3);
-          border: calc((0.3 * var(--perwidth))) solid $border-color;
+          @include border(0.3, $border-color);
           @include border-radius(2.5);
           @include height(13.5);
           @include flex(center, center, 2.25);
@@ -56,15 +57,14 @@
           display: none;
           .otp-field {
             @include padding2(1, 3);
-            border: calc((0.3 * var(--perwidth))) solid $border-color;
+            @include border(0.3, $border-color);
             @extend .prompt-regular;
             @include fontstyle(6, $textread-color, center, 1);
-            border: calc((0.3 * var(--perwidth))) solid $border-color;
             outline: none;
             @include border-radius(2.5);
             @include width(5);
             &:focus {
-              border: calc((0.3 * var(--perwidth))) solid $primary-color;
+              @include border(0.3, $primary-color);
               outline: none;
             }
           }
@@ -102,7 +102,7 @@
         appearance: none;
         @include height(6);
         @include width(6);
-        border: calc((0.3 * var(--perwidth))) solid $border-color;
+        @include border(0.3, $border-color);
         @include border-radius(1);
         position: relative;
       }

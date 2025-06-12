@@ -228,6 +228,10 @@ body {
     calc(($bottomleft * var(--perwidth)) + $offsetbottomleft);
 }
 
+@mixin border($border-size, $color-border, $type: solid) {
+  border: calc(($border-size * var(--perwidth))) $type $color-border;
+}
+
 @mixin padding1($padding, $offset: 0%) {
   padding: calc(($padding * var(--perwidth)) + $offset);
 }
@@ -293,23 +297,39 @@ body {
   @if $top == auto {
     top: $top;
   } @else {
-    top: calc($top * var(--perwidth));
+    @include top($top);
   }
   @if $right == auto {
     right: $right;
   } @else {
-    right: calc($right * var(--perwidth));
+    @include right($right);
   }
   @if $bottom == auto {
     bottom: $bottom;
   } @else {
-    bottom: calc($bottom * var(--perwidth));
+    @include bottom($bottom);
   }
   @if $left == auto {
     left: $left;
   } @else {
-    left: calc($left * var(--perwidth));
+    @include left($left);
   }
+}
+
+@mixin top($top) {
+  top: calc($top * var(--perwidth));
+}
+
+@mixin right($right) {
+  right: calc($right * var(--perwidth));
+}
+
+@mixin bottom($bottom) {
+  bottom: calc($bottom * var(--perwidth));
+}
+
+@mixin left($left) {
+  left: calc($left * var(--perwidth));
 }
 
 @mixin flex($justify-content: center, $align-items: center, $gap: 0) {
@@ -370,4 +390,10 @@ body {
     contrast(81%);
   @include width(4);
   @include absolute(12, 0, 0, 6);
+}
+
+@mixin load-app-icon {
+  @include backgroundimg(2, '/assets/images/appicon.svg', 0% 50%, contain);
+  filter: invert(100%) sepia(0%) saturate(7500%) hue-rotate(184deg)
+    brightness(109%) contrast(105%);
 }

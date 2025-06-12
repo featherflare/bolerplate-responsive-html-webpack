@@ -12,6 +12,7 @@
   <link rel="icon" href="../../favicon.ico"><script defer src="../../assets/js/register.bundle.js"></script></head>
   <body>
     <div id="containerBG">
+      <div class="back-btn"></div>
       <div class="app-icon"></div>
       <form>
         <div class="input-box require">
@@ -47,28 +48,25 @@
         <div class="input-box require">
           <p>Gender</p>
           <label class="input-text" for="male">
-            <input type="radio" id="male" name="fav_language" value="Male" />
+            <input type="radio" id="male" name="gender" value="Male" />
             <span class="radio-custom"></span>Male</label
           >
           <label class="input-text last" for="female"
-            ><input
-              type="radio"
-              id="female"
-              name="fav_language"
-              value="Female"
-            />
+            ><input type="radio" id="female" name="gender" value="Female" />
             <span class="radio-custom"></span>Female</label
           >
         </div>
-        <div class="input-box require">
+        <div class="input-box require date">
           <label class="input-label" for="dateofbirth">Date of Birth</label>
           <input
             class="input-field"
             id="dateofbirth"
             name="dateofbirth"
-            placeholder="Input Field"
-            type="date"
+            placeholder="yyyy-mm-dd"
+            type="text"
+            readonly
           />
+          <img src="/assets/images/calendar.svg" class="date-icon" />
         </div>
         <div class="input-box require readonly">
           <label class="input-label" for="mobilenumber">Mobile number</label>
@@ -99,6 +97,7 @@
             name="occupation"
             placeholder="Input Field"
             type="text"
+            readonly
           />
         </div>
         <div class="input-box">
@@ -111,6 +110,7 @@
             name="howdidyouhearaboutus"
             placeholder="Input Field"
             type="text"
+            readonly
           />
         </div>
         <div class="input-bottom">
@@ -124,6 +124,22 @@
           <input class="input-button" type="submit" value="Submit" />
         </div>
       </form>
+    </div>
+    <div class="calendar-container">
+      <div class="calendar-header">
+        <button id="prevMonth"></button>
+        <span id="monthYear"></span>
+        <button id="nextMonth"></button>
+      </div>
+      <div id="calendarBody" class="calendar-body"></div>
+    </div>
+    <div class="occupation-container">
+      <div class="occupation-header">Select Occupation</div>
+      <div id="occupationBody" class="occupation-body"></div>
+    </div>
+    <div class="channel-container">
+      <div class="channel-header">Select Your hear about us</div>
+      <div id="channelBody" class="channel-body"></div>
     </div>
   </body>
 </html>

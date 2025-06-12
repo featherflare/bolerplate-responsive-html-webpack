@@ -123,11 +123,14 @@ document.getElementById('nextMonth').onclick = () => {
 }
 
 monthYear.onclick = () => {
-  mode === 'month'
-    ? ((yearBase =
-        currentDate.getFullYear() - (currentDate.getFullYear() % 12)),
-      renderYear())
-    : renderMonth()
+  if (mode === 'month') {
+    mode = 'year'
+    yearBase = currentDate.getFullYear() - (currentDate.getFullYear() % 12)
+    render()
+  } else {
+    mode = 'month'
+    render()
+  }
 }
 
 // Calendar Event
@@ -145,9 +148,11 @@ calendarBody.addEventListener('click', (e) => {
     )
     renderMonth()
   } else {
+    e.stopPropagation()
     const selectedYear = parseInt(cell.dataset.year, 10)
     currentDate = new Date(selectedYear, currentDate.getMonth(), 1)
-    renderMonth()
+    mode = 'month'
+    render()
   }
 })
 
@@ -178,6 +183,14 @@ async function initRegister() {
   const mobilenumberInput = document.getElementById('mobilenumber')
   const form = document.querySelector('form')
   const backBtn = document.querySelector('.back-btn')
+
+  const urlParams = new URLSearchParams(window.location.search)
+  const logintype = urlParams.get('login')
+  console.log(logintype)
+
+  if (logintype) {
+    window.history.replaceState({}, document.title, window.location.pathname)
+  }
 
   const loginData = Storage.getLogin()
 

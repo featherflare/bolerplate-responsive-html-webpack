@@ -20,11 +20,13 @@ class NetworkAPI {
   static mobileVerify = '/api/v2/auth/mobileverify'
   static lineLogin = '/api/v2/auth/linelogin'
   static lineVerify = '/api/v2/auth/lineverify'
+  static lineConnect = '/api/v2/auth/lineconnect'
 
   //Member
   static register = '/api/v2/member/register'
   static registerCon = '/api/v2/cons/register'
   static profile = '/api/v2/member/profile'
+  static updateprofile = '/api/v2/member/updateprofile'
 
   static queryStringFromJson = (json) => {
     const queryParts = []

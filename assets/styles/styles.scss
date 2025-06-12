@@ -14,7 +14,7 @@
     .header-icon {
       @include height(9);
       @include backgroundimg(
-        3,
+        2.4,
         '/assets/images/appicon.svg',
         0% calc(1 * var(--perwidth)),
         contain

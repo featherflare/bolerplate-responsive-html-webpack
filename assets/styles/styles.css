@@ -238,7 +238,7 @@ body {
 }
 .header .background-header .header-icon {
   height: calc(9 * var(--perwidth) + 0%);
-  aspect-ratio: 3;
+  aspect-ratio: 2.4;
   background-image: url("/assets/images/appicon.svg");
   background-position: 0% calc(1 * var(--perwidth));
   background-repeat: no-repeat;

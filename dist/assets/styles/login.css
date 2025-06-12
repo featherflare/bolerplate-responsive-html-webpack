@@ -303,7 +303,6 @@ body {
   color: #333333;
   text-align: center;
   line-height: 1;
-  border: calc(0.3 * var(--perwidth)) solid #dddddd;
   outline: none;
   border-radius: calc(2.5 * var(--perwidth) + 0%);
   width: calc(5 * var(--perwidth) + 0%);

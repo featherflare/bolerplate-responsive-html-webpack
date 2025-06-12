@@ -6,6 +6,7 @@ const routes = {
   '/booking/select-coach': 'screen/booking/booking-select-coach.html',
   '/login': 'screen/login/login.html',
   '/register': 'screen/login/register.html',
+  '/updateprofile': 'screen/login/updateprofile.html',
   '/payment': 'screen/payment/payment.html',
   '/proclass': 'screen/proclass/proclass.html',
   '/propack': 'screen/propack/propack.html',
@@ -19,22 +20,24 @@ function router() {
     fetch(route)
       .then((res) => res.text())
       .then((html) => {
-        document.body.innerHTML = html 
+        document.body.innerHTML = html
         // window.history.pushState({}, '', path)
         const scriptName = path.split('/').filter(Boolean).pop() || 'main'
-        loadPageScript(scriptName)
+        setTimeout(() => loadPageScript(scriptName), 0)
       })
   } else {
     document.body.innerHTML = `<h1>404 Not Found</h1>`
   }
 }
 const pages = {
+  main: () => import('/src/index.js'),
   booking: () => import('/assets/js/booking/booking.js'),
   'booking-confirm': () => import('/assets/js/booking/confirm.js'),
   'booking-select': () => import('/assets/js/booking/select.js'),
   'booking-select-coach': () => import('/assets/js/booking/select-coach.js'),
   login: () => import('/assets/js/login/login.js'),
   register: () => import('/assets/js/login/register.js'),
+  updateprofile: () => import('/assets/js/login/updateprofile.js'),
   payment: () => import('/assets/js/payment/payment.js'),
   proclass: () => import('/assets/js/proclass/proclass.js'),
   propack: () => import('/assets/js/propack/propack.js'),
@@ -70,6 +73,7 @@ function push({ route, event, replace = false }) {
 }
 
 function pop({ steps, event }) {
+  console.log('pop')
   if (event) event.preventDefault()
   history.go(-steps)
 }

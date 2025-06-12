@@ -4,6 +4,32 @@ export default class Storage {
     code: '',
     token: '',
   }
+
+  static profileData = {
+    name: '',
+    surname: '',
+    nickName: '',
+    gender: null,
+    birthday: '',
+    memberNo: null,
+    email: '',
+    occupations: '',
+    channel: '',
+    lineId: '',
+    lineuuid: null,
+    maxBookdate: '',
+    memberId: '',
+    memberTypeId: '',
+    mobile: '',
+    role: '',
+    topupDays: '',
+    totalbooking: null,
+    totalcoach: null,
+    totalcourse: null,
+    totalcourt: null,
+    walletBalance: '',
+    zipcode: '',
+  }
   static setLogin({ mobile, code, token }) {
     Storage.loginData = {
       mobile: mobile,
@@ -14,5 +40,60 @@ export default class Storage {
 
   static getLogin() {
     return Storage.loginData
+  }
+  static setProfile({
+    birthday,
+    channel,
+    email,
+    gender,
+    lineId,
+    lineuuid,
+    maxBookdate,
+    memberId,
+    memberNo,
+    memberTypeId,
+    mobile,
+    name,
+    nickName,
+    occupations,
+    role,
+    surname,
+    topupDays,
+    totalbooking,
+    totalcoach,
+    totalcourse,
+    totalcourt,
+    walletBalance,
+    zipcode,
+  }) {
+    Storage.profileData = {
+      birthday: birthday,
+      channel: channel,
+      email: email,
+      gender: gender,
+      lineId: lineId,
+      lineuuid: lineuuid,
+      maxBookdate: maxBookdate,
+      memberId: memberId,
+      memberNo: memberNo,
+      memberTypeId: memberTypeId,
+      mobile: mobile,
+      name: name,
+      nickName: nickName,
+      occupations: occupations,
+      role: role,
+      surname: surname,
+      topupDays: topupDays,
+      totalbooking: totalbooking,
+      totalcoach: totalcoach,
+      totalcourse: totalcourse,
+      totalcourt: totalcourt,
+      walletBalance: walletBalance,
+      zipcode: zipcode,
+    }
+  }
+
+  static getProfile() {
+    return Storage.profileData
   }
 }

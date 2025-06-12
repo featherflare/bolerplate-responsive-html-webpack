@@ -13,6 +13,7 @@ module.exports = {
     'booking-select-coach': './assets/js/booking/select-coach.js',
     login: './assets/js/login/login.js',
     register: './assets/js/login/register.js',
+    updateprofile: './assets/js/login/updateprofile.js',
     payment: './assets/js/payment/payment.js',
     proclass: './assets/js/proclass/proclass.js',
     propack: './assets/js/propack/propack.js',
@@ -33,6 +34,7 @@ module.exports = {
         { from: /^\/$/, to: '/index.html' },
         { from: /^\/login$/, to: '/screen/login/login.html' },
         { from: /^\/register$/, to: '/screen/login/register.html' },
+        { from: /^\/updateprofile$/, to: '/screen/login/updateprofile.html' },
         { from: /^\/booking$/, to: '/screen/booking/booking.html' },
         {
           from: /^\/booking\/confirm$/,
@@ -131,6 +133,12 @@ module.exports = {
       template: 'src/screen/login/register.html',
       favicon: 'src/favicon.ico',
       chunks: ['register'],
+    }),
+    new HtmlWebpackPlugin({
+      filename: 'screen/login/updateprofile.html',
+      template: 'src/screen/login/updateprofile.html',
+      favicon: 'src/favicon.ico',
+      chunks: ['updateprofile'],
     }),
     new HtmlWebpackPlugin({
       filename: 'screen/payment/payment.html',

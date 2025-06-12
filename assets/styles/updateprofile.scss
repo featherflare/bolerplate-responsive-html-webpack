@@ -1,0 +1,413 @@
+@import 'global';
+#containerBG {
+  position: relative;
+  background-color: #fff;
+  height: fit-content;
+  @include padding2(15, 5);
+  @extend .prompt-regular;
+  @include fontstyle(3.5, $textread-color, left, 1);
+  .app-icon {
+    @include height(18);
+    @include width(40);
+    @include margin4(0, 25, 8, 25);
+    align-items: center;
+    @include load-app-icon;
+  }
+
+  .edit-profile {
+    cursor: pointer;
+    @extend .prompt-semibold;
+    @include fontstyle(2.5, $textread-medium-color, right, 1);
+    @include margin4(0, 0, 6, 0);
+    margin-left: auto;
+    &::before {
+      content: '';
+      @include height(3);
+      @include width(3);
+      @include padding2(0, 1.5);
+      @include margin4(0, 2, 0, 0);
+      @include backgroundimg(
+        1,
+        '/assets/images/editprofile.svg',
+        0% 50%,
+        contain
+      );
+    }
+  }
+
+  .text-header-update {
+    display: none;
+    @extend .prompt-light;
+    @include fontstyle(3.5, $textread-color, center, 1);
+    @include margin4(0, 0, 6, 0);
+  }
+
+  .input-box {
+    flex-direction: column;
+    @include flex(space-between, start);
+    @include margin4(0, 0, 4, 0);
+    &.require {
+      .input-label::after {
+        content: '*';
+        @include fontstyle(3.5, $red-color, left, 1);
+        @include padding4(0, 0, 0, 2);
+      }
+    }
+    .input-label {
+      @extend .prompt-semibold;
+      @include margin4(0, 0, 2, 0);
+    }
+    .input-field {
+      @include fontstyle(3.5, $textread-color, left, 1);
+      outline: none;
+      @include border(0.3, $border-color);
+      @include padding1(3);
+      @include width(84);
+      @include border-radius(2.5);
+      &::placeholder {
+        color: $textread-medium-color;
+      }
+    }
+
+    &.readonly {
+      .input-field:read-only {
+        background-color: $border-color;
+        cursor: not-allowed;
+      }
+    }
+
+    &.date {
+      position: relative;
+
+      .date-icon {
+        @include absolute(auto, 3, -0.5);
+        transform: translateY(-50%);
+        @include height(6);
+        @include width(6);
+        pointer-events: none;
+      }
+
+      input[type='date'] {
+        -webkit-appearance: none;
+        appearance: none;
+        &::-webkit-calendar-picker-indicator {
+          opacity: 0;
+          display: none;
+          -webkit-appearance: none;
+        }
+
+        &::-webkit-inner-spin-button,
+        &::-webkit-clear-button {
+          display: none;
+        }
+
+        &::-moz-calendar-picker-indicator {
+          display: none;
+        }
+        &::placeholder {
+          color: $textread-medium-color;
+        }
+      }
+    }
+    &.require {
+      p::after {
+        content: '*';
+        @include fontstyle(3.5, $red-color, left, 1);
+        @include padding4(0, 0, 0, 2);
+      }
+    }
+    p {
+      @extend .prompt-semibold;
+      @include margin4(0, 0, 4, 0);
+    }
+    .input-text {
+      @include flex(start, start);
+      @include width(84);
+      @include height(6);
+      line-height: 1.75;
+      @include margin4(0, 0, 2, 0);
+      &.last {
+        @include margin4(0, 0, 0, 0);
+      }
+      input[type='radio' i] {
+        display: none;
+      }
+
+      .radio-custom {
+        @include width(0);
+        @include height(6);
+        @include border-radius(3);
+        border: calc((0.3 * var(--perwidth))) solid $border-color;
+        position: relative;
+        @include margin4(0, 2, 0, 0);
+        @include padding1(3);
+        display: block;
+
+        &::after {
+          content: '';
+          @include absolute(0.75, 0.7);
+          @include width(4.5);
+          @include height(4.5);
+          background: $background-color;
+          border-radius: 50%;
+          opacity: 0;
+          transition: opacity 0.2s ease-in-out;
+        }
+      }
+
+      input[type='radio']:checked ~ .radio-custom::after {
+        opacity: 1;
+      }
+    }
+  }
+  .input-bottom {
+    @extend .prompt-regular;
+    @include fontstyle(3.5, $textread-color, left, 1);
+    .input-policy {
+      @include margin4(0, 0, 6.5, 0);
+      @include flex(space-between, flex-start);
+      @include height(8);
+
+      input[type='checkbox'] {
+        @include padding2(2.75, 0);
+        display: inline-block;
+        -webkit-appearance: none;
+        appearance: none;
+        @include height(6);
+        @include width(6);
+        @include border(0.3, $border-color);
+        @include border-radius(1);
+        position: relative;
+      }
+
+      input[type='checkbox']:checked::after {
+        content: '✔';
+        @include absolute(0.75, 0.75, 0.75, 0.75);
+        @include fontstyle(4.5, $primary-color, left, 1);
+      }
+      .input-label {
+        @include width(80);
+      }
+    }
+  }
+
+  .input-button {
+    @include border-radius(10);
+    @include flex(space-between, center, 2.5);
+    @extend .prompt-semibold;
+    @include fontstyle(4.5, $primary-color, center, 1);
+    margin-top: calc(4 * var(--perwidth));
+    margin-left: auto;
+    margin-right: auto;
+    width: min-content;
+    word-wrap: normal;
+    white-space: nowrap;
+    @include padding2(3.5, 9);
+    background-color: $primary-color;
+    box-shadow: $button-shadow;
+    color: #fff;
+    @include border(0.3, $primary-color);
+
+    &.line {
+      margin-top: calc(12 * var(--perwidth));
+      background-color: $line-color;
+      @include border(0.3, $line-color);
+    }
+    &.gray {
+      background-color: $textread-medium-color;
+      @include border(0.3, $textread-medium-color);
+    }
+    &.layout {
+      background-color: transparent;
+      @include border(0.3, $border-color);
+      @include fontstyle(4.5, $border-color, center, 1);
+      margin-bottom: calc(24 * var(--perwidth));
+      box-shadow: none;
+    }
+    &.width41 {
+      @include width(43);
+      margin-left: 0;
+      margin-right: 0;
+      margin-bottom: calc(4 * var(--perwidth));
+    }
+  }
+
+  .or-divider {
+    @include width(90);
+    @include height(0.25);
+    background-color: $border-color;
+    @include margin2(8, 0);
+    position: relative;
+    @include padding4(0.25, 0, 0, 0);
+    &::before {
+      content: 'or';
+      @extend .prompt-regular;
+      @include absolute(-2.25, 35.5);
+      @include fontstyle(4.5, $textread-color, right, 1);
+      background-color: #fff;
+      @include padding2(0, 6);
+    }
+  }
+
+  .connect-text,
+  .padding-box {
+    display: none;
+    @extend .prompt-light;
+    @include fontstyle(3.5, $textread-color, center, 1);
+  }
+
+  .padding-box {
+    @include padding2(12, 0);
+    @include height(16);
+    @include width(90);
+  }
+
+  .btn-row {
+    @include flex(space-between, flex-start);
+    display: none;
+  }
+}
+
+.calendar-container,
+.occupation-container,
+.channel-container {
+  position: fixed;
+  @include width(88);
+  @extend .prompt-semibold;
+  margin: auto;
+  background: #fff;
+  @include padding4(10, 6, 20, 6);
+  @include border-radius4(10, 10, 0, 0);
+  filter: drop-shadow(0px -4px 8px rgba(0, 0, 0, 0.15));
+  backdrop-filter: blur(20.5px);
+  bottom: calc(-180 * var(--perwidth));
+  transition: bottom 0.3s ease;
+
+  &.show {
+    bottom: 0;
+  }
+  .calendar-header,
+  .occupation-header,
+  .channel-header {
+    @include flex(space-between, center);
+    @include fontstyle(4.5, $primary-color, center, 1);
+    @include height(10);
+    @include padding2(2.75, 0);
+
+    button {
+      background: none;
+      @include backgroundimg(
+        1,
+        '/assets/images/arrowleft.svg',
+        0% 50%,
+        contain
+      );
+      filter: invert(13%) sepia(8%) saturate(8%) hue-rotate(320deg)
+        brightness(101%) contrast(81%);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      @include height(6);
+      @include width(6);
+
+      &#nextMonth {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  .occupation-header,
+  .channel-header {
+    @include flex(center, center);
+  }
+
+  .occupation-body,
+  .channel-body {
+    @extend .prompt-light;
+    @include fontstyle(3.5, $primary-color, left, 1);
+    .occupation-text,
+    .channel-text {
+      @include padding2(4, 0);
+    }
+    .occupation-divider,
+    .channel-divider {
+      @include width(88);
+      @include height(0.25);
+      @include padding4(0.25, 0, 0, 0);
+      background-color: $border-color;
+      @include margin2(4, 0);
+    }
+  }
+
+  .calendar-body {
+    .calendar-table {
+      @include width(88);
+      @extend .prompt-light;
+      @include fontstyle(4.5, $primary-color, center, 1);
+      border-collapse: separate;
+      border-spacing: 0px calc(2 * var(--perwidth));
+
+      thead {
+        @extend .prompt-light;
+        background-color: $border-color;
+        .calendar-table-header {
+          @extend .prompt-light;
+
+          th,
+          td {
+            @include padding2(3, 2);
+            @include fontstyle(3.375, $primary-color, center, 1);
+            text-transform: uppercase;
+          }
+        }
+      }
+
+      th,
+      td {
+        @include padding2(2, 2);
+        @extend .prompt-light;
+      }
+
+      td {
+        &.out {
+          opacity: 0.5;
+        }
+
+        &.select {
+          @extend .prompt-light;
+          @include fontstyle(4.5, #fff, center, 1);
+          @include border-radius(20);
+          background: $primary-color;
+        }
+      }
+    }
+
+    .year-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+
+      .year-cell {
+        @include padding2(3, 2);
+        @extend .prompt-light;
+        @include fontstyle(4.5, $primary-color, center, 1);
+        cursor: pointer;
+        transition: background 0.2s;
+
+        &.active {
+          @extend .prompt-light;
+          @include margin2(1, 0);
+          @include padding2(2, 2);
+          @include fontstyle(4.5, #fff, center, 1);
+          @include border-radius(20);
+          background: $primary-color;
+        }
+        &.current-year {
+          border-color: $primary-color;
+        }
+        &:hover:not(.active) {
+          background: #f0f0f0;
+        }
+      }
+    }
+  }
+}

@@ -202,6 +202,21 @@ body {
   height: calc(100dvh - 27 * var(--perwidth));
 }
 
+.back-btn {
+  aspect-ratio: 1;
+  background-image: url("/assets/images/arrowleft.svg");
+  background-position: 0% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: invert(13%) sepia(8%) saturate(8%) hue-rotate(320deg) brightness(101%) contrast(81%);
+  width: calc(4 * var(--perwidth) + 0%);
+  position: absolute;
+  top: calc(12 * var(--perwidth));
+  right: calc(0 * var(--perwidth));
+  bottom: calc(0 * var(--perwidth));
+  left: calc(6 * var(--perwidth));
+}
+
 .header {
   display: block;
   position: relative;
@@ -544,7 +559,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: calc(0 * var(--perwidth));
-  border: 1px solid #dddddd;
+  border: calc(0.3 * var(--perwidth)) solid #dddddd;
   border-radius: calc(100 * var(--perwidth) + 0%);
   overflow: hidden;
   width: -moz-fit-content;

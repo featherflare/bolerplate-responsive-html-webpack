@@ -70,8 +70,13 @@ async function fetchAccessToken(sessionid) {
     const response = await service.postMethod({
       api: NetworkAPI.lineVerify + param,
     })
-
-    Cookie.setCookie({ key: 'accessToken', value: response.data.accessToken })
+    if (response.code == 'USR001') {
+      Cookie.setCookie({ key: 'accessToken', value: response.data.accessToken })
+      push({ route: '/register?login=mobile' })
+    } else {
+      Cookie.setCookie({ key: 'accessToken', value: response.data.accessToken })
+      pushToHome()
+    }
     pushToHome()
     console.log('Response:', response)
   } catch (error) {
@@ -294,7 +299,7 @@ async function handleOtpSubmit(otpValue) {
         field.value = ''
       })
       Cookie.setCookie({ key: 'accessToken', value: response.data.accessToken })
-      push({ route: '/register' })
+      push({ route: '/register?login=mobile' })
     } else if (response.code == 'OTP002') {
       otpFields.forEach((field, index) => {
         field.style.border = 'calc((0.3 * var(--perwidth))) solid #ef1414'

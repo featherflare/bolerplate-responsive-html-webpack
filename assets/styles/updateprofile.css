@@ -1,0 +1,777 @@
+@charset "UTF-8";
+:root {
+  --perwidth: 1dvw;
+}
+@media (max-aspect-ratio: 9/16) {
+  :root {
+    --perwidth: 1dvw;
+  }
+}
+@media (min-aspect-ratio: 9/16) {
+  :root {
+    --perwidth: calc((100dvh * 9 / 16) / 100);
+  }
+}
+
+.prompt-thin {
+  font-family: "Prompt", sans-serif;
+  font-weight: 100;
+  font-style: normal;
+}
+
+.prompt-extralight {
+  font-family: "Prompt", sans-serif;
+  font-weight: 200;
+  font-style: normal;
+}
+
+.prompt-light, .calendar-container .calendar-body .year-grid .year-cell.active,
+.occupation-container .calendar-body .year-grid .year-cell.active,
+.channel-container .calendar-body .year-grid .year-cell.active, .calendar-container .calendar-body .year-grid .year-cell,
+.occupation-container .calendar-body .year-grid .year-cell,
+.channel-container .calendar-body .year-grid .year-cell, .calendar-container .calendar-body .calendar-table td.select,
+.occupation-container .calendar-body .calendar-table td.select,
+.channel-container .calendar-body .calendar-table td.select, .calendar-container .calendar-body .calendar-table th,
+.calendar-container .calendar-body .calendar-table td,
+.occupation-container .calendar-body .calendar-table th,
+.occupation-container .calendar-body .calendar-table td,
+.channel-container .calendar-body .calendar-table th,
+.channel-container .calendar-body .calendar-table td, .calendar-container .calendar-body .calendar-table thead .calendar-table-header,
+.occupation-container .calendar-body .calendar-table thead .calendar-table-header,
+.channel-container .calendar-body .calendar-table thead .calendar-table-header, .calendar-container .calendar-body .calendar-table thead,
+.occupation-container .calendar-body .calendar-table thead,
+.channel-container .calendar-body .calendar-table thead, .calendar-container .calendar-body .calendar-table,
+.occupation-container .calendar-body .calendar-table,
+.channel-container .calendar-body .calendar-table, .calendar-container .occupation-body,
+.calendar-container .channel-body,
+.occupation-container .occupation-body,
+.occupation-container .channel-body,
+.channel-container .occupation-body,
+.channel-container .channel-body, #containerBG .connect-text,
+#containerBG .padding-box, #containerBG .text-header-update {
+  font-family: "Prompt", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.prompt-regular, #containerBG .or-divider::before, #containerBG .input-bottom, #containerBG {
+  font-family: "Prompt", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.prompt-medium {
+  font-family: "Prompt", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.prompt-semibold, .calendar-container,
+.occupation-container,
+.channel-container, #containerBG .input-button, #containerBG .input-box p, #containerBG .input-box .input-label, #containerBG .edit-profile, .containerBG .appbar .appbar-title {
+  font-family: "Prompt", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.prompt-bold {
+  font-family: "Prompt", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.prompt-extrabold {
+  font-family: "Prompt", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+}
+
+.prompt-black {
+  font-family: "Prompt", sans-serif;
+  font-weight: 900;
+  font-style: normal;
+}
+
+.prompt-thin-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 100;
+  font-style: italic;
+}
+
+.prompt-extralight-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 200;
+  font-style: italic;
+}
+
+.prompt-light-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.prompt-regular-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.prompt-medium-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.prompt-semibold-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.prompt-bold-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.prompt-extrabold-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.prompt-black-italic {
+  font-family: "Prompt", sans-serif;
+  font-weight: 900;
+  font-style: italic;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100dvh;
+  width: 100dvw;
+  background-color: #9d9d9d;
+}
+
+body {
+  background-color: #c7c7c7;
+  box-shadow: 0px 11px 23px 0px rgba(0, 0, 0, 0.1019607843), 0px 42px 42px 0px rgba(0, 0, 0, 0.0901960784), 0px 95px 57px 0px rgba(0, 0, 0, 0.0509803922), 0px 168px 67px 0px rgba(0, 0, 0, 0.0117647059), 0px 263px 74px 0px rgba(0, 0, 0, 0);
+  min-height: 100%;
+}
+@media (max-aspect-ratio: 9/16) {
+  body {
+    width: 100dvw;
+  }
+}
+@media (min-aspect-ratio: 9/16) {
+  body {
+    width: 56.25dvh;
+    margin: 0 auto;
+  }
+}
+
+.containerBG {
+  height: 100%;
+  background-color: #10183f;
+}
+.containerBG .appbar {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: calc(0 * var(--perwidth));
+  height: calc(6 * var(--perwidth) + 0px);
+  padding: calc(16 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
+.containerBG .appbar .appbar-back {
+  padding: calc(1 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  position: absolute;
+  top: calc(16 * var(--perwidth));
+  right: auto;
+  bottom: calc(5 * var(--perwidth));
+  left: calc(6 * var(--perwidth));
+  height: calc(4 * var(--perwidth) + 0px);
+  aspect-ratio: 1;
+  background-image: url("/assets/images/back.svg");
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.containerBG .appbar .appbar-title {
+  font-size: calc(4 * var(--perwidth));
+  color: #f3f3f3;
+  text-align: center;
+  line-height: normal;
+}
+.containerBG .appbar .appbar-action {
+  padding: calc(1 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  position: absolute;
+  top: calc(16 * var(--perwidth));
+  right: calc(6 * var(--perwidth));
+  bottom: calc(5 * var(--perwidth));
+  left: auto;
+  height: calc(5 * var(--perwidth) + 0%);
+}
+.containerBG .container {
+  background-color: #fff;
+  padding: calc(0 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%);
+  width: calc(88 * var(--perwidth) + 0px);
+  border-radius: calc(6 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  height: calc(100dvh - 27 * var(--perwidth));
+}
+
+.back-btn {
+  aspect-ratio: 1;
+  background-image: url("/assets/images/arrowleft.svg");
+  background-position: 0% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: invert(13%) sepia(8%) saturate(8%) hue-rotate(320deg) brightness(101%) contrast(81%);
+  width: calc(4 * var(--perwidth) + 0%);
+  position: absolute;
+  top: calc(12 * var(--perwidth));
+  right: calc(0 * var(--perwidth));
+  bottom: calc(0 * var(--perwidth));
+  left: calc(6 * var(--perwidth));
+}
+
+#containerBG {
+  position: relative;
+  background-color: #fff;
+  height: -moz-fit-content;
+  height: fit-content;
+  padding: calc(15 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%);
+  font-size: calc(3.5 * var(--perwidth));
+  color: #333333;
+  text-align: left;
+  line-height: 1;
+}
+#containerBG .app-icon {
+  height: calc(18 * var(--perwidth) + 0%);
+  width: calc(40 * var(--perwidth) + 0%);
+  margin: calc(0 * var(--perwidth) + 0%) calc(25 * var(--perwidth) + 0%) calc(8 * var(--perwidth) + 0%) calc(25 * var(--perwidth) + 0%);
+  align-items: center;
+  aspect-ratio: 2;
+  background-image: url("/assets/images/appicon.svg");
+  background-position: 0% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: invert(100%) sepia(0%) saturate(7500%) hue-rotate(184deg) brightness(109%) contrast(105%);
+}
+#containerBG .edit-profile {
+  cursor: pointer;
+  font-size: calc(2.5 * var(--perwidth));
+  color: #c1c1c1;
+  text-align: right;
+  line-height: 1;
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  margin-left: auto;
+}
+#containerBG .edit-profile::before {
+  content: "";
+  height: calc(3 * var(--perwidth) + 0%);
+  width: calc(3 * var(--perwidth) + 0%);
+  padding: calc(0 * var(--perwidth) + 0%) calc(1.5 * var(--perwidth) + 0%);
+  margin: calc(0 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  aspect-ratio: 1;
+  background-image: url("/assets/images/editprofile.svg");
+  background-position: 0% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+#containerBG .text-header-update {
+  display: none;
+  font-size: calc(3.5 * var(--perwidth));
+  color: #333333;
+  text-align: center;
+  line-height: 1;
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
+#containerBG .input-box {
+  flex-direction: column;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: calc(0 * var(--perwidth));
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(4 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
+#containerBG .input-box.require .input-label::after {
+  content: "*";
+  font-size: calc(3.5 * var(--perwidth));
+  color: #ef1414;
+  text-align: left;
+  line-height: 1;
+  padding: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%);
+}
+#containerBG .input-box .input-label {
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
+#containerBG .input-box .input-field {
+  font-size: calc(3.5 * var(--perwidth));
+  color: #333333;
+  text-align: left;
+  line-height: 1;
+  outline: none;
+  border: calc(0.3 * var(--perwidth)) solid #dddddd;
+  padding: calc(3 * var(--perwidth) + 0%);
+  width: calc(84 * var(--perwidth) + 0%);
+  border-radius: calc(2.5 * var(--perwidth) + 0%);
+}
+#containerBG .input-box .input-field::-moz-placeholder {
+  color: #c1c1c1;
+}
+#containerBG .input-box .input-field::placeholder {
+  color: #c1c1c1;
+}
+#containerBG .input-box.readonly .input-field:-moz-read-only {
+  background-color: #dddddd;
+  cursor: not-allowed;
+}
+#containerBG .input-box.readonly .input-field:read-only {
+  background-color: #dddddd;
+  cursor: not-allowed;
+}
+#containerBG .input-box.date {
+  position: relative;
+}
+#containerBG .input-box.date .date-icon {
+  position: absolute;
+  top: auto;
+  right: calc(3 * var(--perwidth));
+  bottom: calc(-0.5 * var(--perwidth));
+  left: auto;
+  transform: translateY(-50%);
+  height: calc(6 * var(--perwidth) + 0%);
+  width: calc(6 * var(--perwidth) + 0%);
+  pointer-events: none;
+}
+#containerBG .input-box.date input[type=date] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+       appearance: none;
+}
+#containerBG .input-box.date input[type=date]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  display: none;
+  -webkit-appearance: none;
+}
+#containerBG .input-box.date input[type=date]::-webkit-inner-spin-button, #containerBG .input-box.date input[type=date]::-webkit-clear-button {
+  display: none;
+}
+#containerBG .input-box.date input[type=date]::-moz-calendar-picker-indicator {
+  display: none;
+}
+#containerBG .input-box.date input[type=date]::-moz-placeholder {
+  color: #c1c1c1;
+}
+#containerBG .input-box.date input[type=date]::placeholder {
+  color: #c1c1c1;
+}
+#containerBG .input-box.require p::after {
+  content: "*";
+  font-size: calc(3.5 * var(--perwidth));
+  color: #ef1414;
+  text-align: left;
+  line-height: 1;
+  padding: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%);
+}
+#containerBG .input-box p {
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(4 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
+#containerBG .input-box .input-text {
+  display: flex;
+  justify-content: start;
+  align-items: start;
+  gap: calc(0 * var(--perwidth));
+  width: calc(84 * var(--perwidth) + 0%);
+  height: calc(6 * var(--perwidth) + 0%);
+  line-height: 1.75;
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
+#containerBG .input-box .input-text.last {
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
+#containerBG .input-box .input-text input[type=radio i] {
+  display: none;
+}
+#containerBG .input-box .input-text .radio-custom {
+  width: calc(0 * var(--perwidth) + 0%);
+  height: calc(6 * var(--perwidth) + 0%);
+  border-radius: calc(3 * var(--perwidth) + 0%);
+  border: calc(0.3 * var(--perwidth)) solid #dddddd;
+  position: relative;
+  margin: calc(0 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  padding: calc(3 * var(--perwidth) + 0%);
+  display: block;
+}
+#containerBG .input-box .input-text .radio-custom::after {
+  content: "";
+  position: absolute;
+  top: calc(0.75 * var(--perwidth));
+  right: calc(0.7 * var(--perwidth));
+  bottom: auto;
+  left: auto;
+  width: calc(4.5 * var(--perwidth) + 0%);
+  height: calc(4.5 * var(--perwidth) + 0%);
+  background: #c7c7c7;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+#containerBG .input-box .input-text input[type=radio]:checked ~ .radio-custom::after {
+  opacity: 1;
+}
+#containerBG .input-bottom {
+  font-size: calc(3.5 * var(--perwidth));
+  color: #333333;
+  text-align: left;
+  line-height: 1;
+}
+#containerBG .input-bottom .input-policy {
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(6.5 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: calc(0 * var(--perwidth));
+  height: calc(8 * var(--perwidth) + 0%);
+}
+#containerBG .input-bottom .input-policy input[type=checkbox] {
+  padding: calc(2.75 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  display: inline-block;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+       appearance: none;
+  height: calc(6 * var(--perwidth) + 0%);
+  width: calc(6 * var(--perwidth) + 0%);
+  border: calc(0.3 * var(--perwidth)) solid #dddddd;
+  border-radius: calc(1 * var(--perwidth) + 0%);
+  position: relative;
+}
+#containerBG .input-bottom .input-policy input[type=checkbox]:checked::after {
+  content: "✔";
+  position: absolute;
+  top: calc(0.75 * var(--perwidth));
+  right: calc(0.75 * var(--perwidth));
+  bottom: calc(0.75 * var(--perwidth));
+  left: calc(0.75 * var(--perwidth));
+  font-size: calc(4.5 * var(--perwidth));
+  color: #10183f;
+  text-align: left;
+  line-height: 1;
+}
+#containerBG .input-bottom .input-policy .input-label {
+  width: calc(80 * var(--perwidth) + 0%);
+}
+#containerBG .input-button {
+  border-radius: calc(10 * var(--perwidth) + 0%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(2.5 * var(--perwidth));
+  font-size: calc(4.5 * var(--perwidth));
+  color: #10183f;
+  text-align: center;
+  line-height: 1;
+  margin-top: calc(4 * var(--perwidth));
+  margin-left: auto;
+  margin-right: auto;
+  width: -moz-min-content;
+  width: min-content;
+  word-wrap: normal;
+  white-space: nowrap;
+  padding: calc(3.5 * var(--perwidth) + 0%) calc(9 * var(--perwidth) + 0%);
+  background-color: #10183f;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.1490196078);
+  color: #fff;
+  border: calc(0.3 * var(--perwidth)) solid #10183f;
+}
+#containerBG .input-button.line {
+  margin-top: calc(12 * var(--perwidth));
+  background-color: #53b535;
+  border: calc(0.3 * var(--perwidth)) solid #53b535;
+}
+#containerBG .input-button.gray {
+  background-color: #c1c1c1;
+  border: calc(0.3 * var(--perwidth)) solid #c1c1c1;
+}
+#containerBG .input-button.layout {
+  background-color: transparent;
+  border: calc(0.3 * var(--perwidth)) solid #dddddd;
+  font-size: calc(4.5 * var(--perwidth));
+  color: #dddddd;
+  text-align: center;
+  line-height: 1;
+  margin-bottom: calc(24 * var(--perwidth));
+  box-shadow: none;
+}
+#containerBG .input-button.width41 {
+  width: calc(43 * var(--perwidth) + 0%);
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: calc(4 * var(--perwidth));
+}
+#containerBG .or-divider {
+  width: calc(90 * var(--perwidth) + 0%);
+  height: calc(0.25 * var(--perwidth) + 0%);
+  background-color: #dddddd;
+  margin: calc(8 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  position: relative;
+  padding: calc(0.25 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
+#containerBG .or-divider::before {
+  content: "or";
+  position: absolute;
+  top: calc(-2.25 * var(--perwidth));
+  right: calc(35.5 * var(--perwidth));
+  bottom: auto;
+  left: auto;
+  font-size: calc(4.5 * var(--perwidth));
+  color: #333333;
+  text-align: right;
+  line-height: 1;
+  background-color: #fff;
+  padding: calc(0 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%);
+}
+#containerBG .connect-text,
+#containerBG .padding-box {
+  display: none;
+  font-size: calc(3.5 * var(--perwidth));
+  color: #333333;
+  text-align: center;
+  line-height: 1;
+}
+#containerBG .padding-box {
+  padding: calc(12 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  height: calc(16 * var(--perwidth) + 0%);
+  width: calc(90 * var(--perwidth) + 0%);
+}
+#containerBG .btn-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: calc(0 * var(--perwidth));
+  display: none;
+}
+
+.calendar-container,
+.occupation-container,
+.channel-container {
+  position: fixed;
+  width: calc(88 * var(--perwidth) + 0%);
+  margin: auto;
+  background: #fff;
+  padding: calc(10 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(20 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%);
+  border-radius: calc(10 * var(--perwidth) + 0%) calc(10 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  filter: drop-shadow(0px -4px 8px rgba(0, 0, 0, 0.15));
+  -webkit-backdrop-filter: blur(20.5px);
+          backdrop-filter: blur(20.5px);
+  bottom: calc(-180 * var(--perwidth));
+  transition: bottom 0.3s ease;
+}
+.calendar-container.show,
+.occupation-container.show,
+.channel-container.show {
+  bottom: 0;
+}
+.calendar-container .calendar-header,
+.calendar-container .occupation-header,
+.calendar-container .channel-header,
+.occupation-container .calendar-header,
+.occupation-container .occupation-header,
+.occupation-container .channel-header,
+.channel-container .calendar-header,
+.channel-container .occupation-header,
+.channel-container .channel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(0 * var(--perwidth));
+  font-size: calc(4.5 * var(--perwidth));
+  color: #10183f;
+  text-align: center;
+  line-height: 1;
+  height: calc(10 * var(--perwidth) + 0%);
+  padding: calc(2.75 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
+.calendar-container .calendar-header button,
+.calendar-container .occupation-header button,
+.calendar-container .channel-header button,
+.occupation-container .calendar-header button,
+.occupation-container .occupation-header button,
+.occupation-container .channel-header button,
+.channel-container .calendar-header button,
+.channel-container .occupation-header button,
+.channel-container .channel-header button {
+  background: none;
+  aspect-ratio: 1;
+  background-image: url("/assets/images/arrowleft.svg");
+  background-position: 0% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: invert(13%) sepia(8%) saturate(8%) hue-rotate(320deg) brightness(101%) contrast(81%);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  height: calc(6 * var(--perwidth) + 0%);
+  width: calc(6 * var(--perwidth) + 0%);
+}
+.calendar-container .calendar-header button#nextMonth,
+.calendar-container .occupation-header button#nextMonth,
+.calendar-container .channel-header button#nextMonth,
+.occupation-container .calendar-header button#nextMonth,
+.occupation-container .occupation-header button#nextMonth,
+.occupation-container .channel-header button#nextMonth,
+.channel-container .calendar-header button#nextMonth,
+.channel-container .occupation-header button#nextMonth,
+.channel-container .channel-header button#nextMonth {
+  transform: rotate(180deg);
+}
+.calendar-container .occupation-header,
+.calendar-container .channel-header,
+.occupation-container .occupation-header,
+.occupation-container .channel-header,
+.channel-container .occupation-header,
+.channel-container .channel-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: calc(0 * var(--perwidth));
+}
+.calendar-container .occupation-body,
+.calendar-container .channel-body,
+.occupation-container .occupation-body,
+.occupation-container .channel-body,
+.channel-container .occupation-body,
+.channel-container .channel-body {
+  font-size: calc(3.5 * var(--perwidth));
+  color: #10183f;
+  text-align: left;
+  line-height: 1;
+}
+.calendar-container .occupation-body .occupation-text,
+.calendar-container .occupation-body .channel-text,
+.calendar-container .channel-body .occupation-text,
+.calendar-container .channel-body .channel-text,
+.occupation-container .occupation-body .occupation-text,
+.occupation-container .occupation-body .channel-text,
+.occupation-container .channel-body .occupation-text,
+.occupation-container .channel-body .channel-text,
+.channel-container .occupation-body .occupation-text,
+.channel-container .occupation-body .channel-text,
+.channel-container .channel-body .occupation-text,
+.channel-container .channel-body .channel-text {
+  padding: calc(4 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
+.calendar-container .occupation-body .occupation-divider,
+.calendar-container .occupation-body .channel-divider,
+.calendar-container .channel-body .occupation-divider,
+.calendar-container .channel-body .channel-divider,
+.occupation-container .occupation-body .occupation-divider,
+.occupation-container .occupation-body .channel-divider,
+.occupation-container .channel-body .occupation-divider,
+.occupation-container .channel-body .channel-divider,
+.channel-container .occupation-body .occupation-divider,
+.channel-container .occupation-body .channel-divider,
+.channel-container .channel-body .occupation-divider,
+.channel-container .channel-body .channel-divider {
+  width: calc(88 * var(--perwidth) + 0%);
+  height: calc(0.25 * var(--perwidth) + 0%);
+  padding: calc(0.25 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  background-color: #dddddd;
+  margin: calc(4 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
+.calendar-container .calendar-body .calendar-table,
+.occupation-container .calendar-body .calendar-table,
+.channel-container .calendar-body .calendar-table {
+  width: calc(88 * var(--perwidth) + 0%);
+  font-size: calc(4.5 * var(--perwidth));
+  color: #10183f;
+  text-align: center;
+  line-height: 1;
+  border-collapse: separate;
+  border-spacing: 0px calc(2 * var(--perwidth));
+}
+.calendar-container .calendar-body .calendar-table thead,
+.occupation-container .calendar-body .calendar-table thead,
+.channel-container .calendar-body .calendar-table thead {
+  background-color: #dddddd;
+}
+.calendar-container .calendar-body .calendar-table thead .calendar-table-header th,
+.calendar-container .calendar-body .calendar-table thead .calendar-table-header td,
+.occupation-container .calendar-body .calendar-table thead .calendar-table-header th,
+.occupation-container .calendar-body .calendar-table thead .calendar-table-header td,
+.channel-container .calendar-body .calendar-table thead .calendar-table-header th,
+.channel-container .calendar-body .calendar-table thead .calendar-table-header td {
+  padding: calc(3 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%);
+  font-size: calc(3.375 * var(--perwidth));
+  color: #10183f;
+  text-align: center;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.calendar-container .calendar-body .calendar-table th,
+.calendar-container .calendar-body .calendar-table td,
+.occupation-container .calendar-body .calendar-table th,
+.occupation-container .calendar-body .calendar-table td,
+.channel-container .calendar-body .calendar-table th,
+.channel-container .calendar-body .calendar-table td {
+  padding: calc(2 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%);
+}
+.calendar-container .calendar-body .calendar-table td.out,
+.occupation-container .calendar-body .calendar-table td.out,
+.channel-container .calendar-body .calendar-table td.out {
+  opacity: 0.5;
+}
+.calendar-container .calendar-body .calendar-table td.select,
+.occupation-container .calendar-body .calendar-table td.select,
+.channel-container .calendar-body .calendar-table td.select {
+  font-size: calc(4.5 * var(--perwidth));
+  color: #fff;
+  text-align: center;
+  line-height: 1;
+  border-radius: calc(20 * var(--perwidth) + 0%);
+  background: #10183f;
+}
+.calendar-container .calendar-body .year-grid,
+.occupation-container .calendar-body .year-grid,
+.channel-container .calendar-body .year-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.calendar-container .calendar-body .year-grid .year-cell,
+.occupation-container .calendar-body .year-grid .year-cell,
+.channel-container .calendar-body .year-grid .year-cell {
+  padding: calc(3 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%);
+  font-size: calc(4.5 * var(--perwidth));
+  color: #10183f;
+  text-align: center;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.calendar-container .calendar-body .year-grid .year-cell.active,
+.occupation-container .calendar-body .year-grid .year-cell.active,
+.channel-container .calendar-body .year-grid .year-cell.active {
+  margin: calc(1 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  padding: calc(2 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%);
+  font-size: calc(4.5 * var(--perwidth));
+  color: #fff;
+  text-align: center;
+  line-height: 1;
+  border-radius: calc(20 * var(--perwidth) + 0%);
+  background: #10183f;
+}
+.calendar-container .calendar-body .year-grid .year-cell.current-year,
+.occupation-container .calendar-body .year-grid .year-cell.current-year,
+.channel-container .calendar-body .year-grid .year-cell.current-year {
+  border-color: #10183f;
+}
+.calendar-container .calendar-body .year-grid .year-cell:hover:not(.active),
+.occupation-container .calendar-body .year-grid .year-cell:hover:not(.active),
+.channel-container .calendar-body .year-grid .year-cell:hover:not(.active) {
+  background: #f0f0f0;
+}/*# sourceMappingURL=updateprofile.css.map */
