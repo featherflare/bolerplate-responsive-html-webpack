@@ -55,9 +55,19 @@ export default async function init() {
 
 function initHome() {
   const headerProfile = document.querySelector('.header-profile')
+  const walletTotalBtn = document.querySelector('.wallet-total-btn')
+  const bookingCourt = document.querySelector('.booking-court')
 
   headerProfile.addEventListener('click', () => {
     push({ route: '/updateprofile' })
+  })
+
+  walletTotalBtn.addEventListener('click', () => {
+    push({ route: '/topup' })
+  })
+
+  bookingCourt.addEventListener('click', () => {
+    push({ route: '/booking' })
   })
 }
 

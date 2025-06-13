@@ -1,0 +1,191 @@
+@import 'global';
+.container {
+  overflow: hidden;
+  .topup-select {
+    @include height(-14, 100%);
+    @include flex(space-between, center);
+    flex-direction: column;
+    @include padding4(6, 0, 8, 0);
+    .topup-select-top {
+      width: 100%;
+      .topup-select-header {
+        @extend .prompt-medium;
+        @include fontstyle(4.5, $textread-color, center, 1.5);
+        @include padding4(0, 0, 3, 0);
+        border-bottom: calc((0.25 * var(--perwidth))) dashed $border-color;
+      }
+      .topup-select-type {
+        @include flex(space-between, center);
+        @include padding4(6, 0, 9, 0);
+        @include height(21);
+        .topup-select-type-box {
+          position: relative;
+          @include border(0.25, transparent);
+          @include border-radius(4);
+          background: $border-color;
+          box-shadow: $button-shadow;
+          &::before {
+            content: '';
+            z-index: 1;
+            inset: 0;
+            @include absolute(-0, -0);
+            @include margin1(-0.25);
+            @include border-radius(4);
+            @include border(0.25, transparent);
+            background:
+              linear-gradient(45deg, #fff, #ffffff00) border-box,
+              linear-gradient($border-color, $border-color) padding-box;
+            -webkit-mask:
+              linear-gradient(#fff 0 0) content-box,
+              linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            pointer-events: none;
+            @include height(0, 100%);
+            @include width(0, 100%);
+          }
+          @include width(-10, 50%);
+          @include padding2(3, 4);
+          @include flex(space-between, flex-start);
+          @include height(-6, 100%);
+          flex-direction: column;
+          .topup-select-type-box-row {
+            @include flex(space-between, stretch);
+            @include width(0, 100%);
+            .topup-select-type-box-title {
+              @extend .prompt-medium;
+              @include fontstyle(4.5, $textread-color, left, 1);
+              @include width(-15, 100%);
+              @include height(11);
+              white-space: normal;
+            }
+            .topup-select-type-box-icon {
+              @include width(7);
+              @include backgroundimg(
+                1,
+                '/assets/images/wallet.svg',
+                50% 50%,
+                contain
+              );
+            }
+          }
+          .topup-select-type-box-amount {
+            @extend .prompt-regular;
+            @include fontstyle(3.25, $textread-color, left, 1);
+          }
+        }
+      }
+      .topup-select-input-box {
+        display: block;
+        @extend .prompt-medium;
+        @include fontstyle(4.5, $textread-medium-color, center, 1.5);
+        input {
+          @include margin2(1.5, 0);
+          @include width(0, 100%);
+          @extend .prompt-semibold;
+          @include fontstyle(6.5, $primary-color, center, 1.5);
+          @include border(0.25, $border-color);
+          @include border-radius(4);
+          @include padding2(1.5, 0);
+          color: $primary-color;
+          &::placeholder {
+            color: $primary-color;
+          }
+        }
+      }
+      .topup-select-add {
+        @include margin4(5, 0, 0, 0);
+        @include flex(center, center, 3);
+        flex-wrap: wrap;
+        .topup-select-add-box {
+          position: relative;
+          @include border(0.25, transparent);
+          @include border-radius(4);
+          background: $light-primary-color;
+          box-shadow: $button-shadow;
+          &::before {
+            content: '';
+            z-index: 1;
+            inset: 0;
+            @include absolute(-0, -0);
+            @include margin1(-0.25);
+            @include border-radius(4);
+            @include border(0.25, transparent);
+            background:
+              linear-gradient(45deg, #fff, #ffffff00) border-box,
+              linear-gradient($border-color, $border-color) padding-box;
+            -webkit-mask:
+              linear-gradient(#fff 0 0) content-box,
+              linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            pointer-events: none;
+            @include height(0, 100%);
+            @include width(0, 100%);
+          }
+          @include width(-12, calc(100% / 3));
+          @include padding2(3, 4);
+          @include height(-6, 100%);
+          @extend .prompt-semibold;
+          @include fontstyle(4.5, $textread-light-color, center, 1.5);
+        }
+      }
+    }
+    .topup-select-bottom {
+      position: relative;
+      @include width(0, 100%);
+      .topup-select-card {
+        @include width(-10, 100%);
+        background-color: $textread-light-color;
+        @include border(0.25, $border-color);
+        @include border-radius(4);
+        @include padding2(3, 5);
+        box-shadow: $button-shadow;
+        @extend .prompt-medium;
+        @include fontstyle(4.5, $textread-medium-color, left, 1.5);
+        .topup-select-card-row {
+          @include fontstyle(4.5, $textread-color, left, 1.5);
+          @include flex(space-between, flex-start);
+          .topup-select-card-col {
+            .topup-select-card-tol {
+              @include fontstyle(4.5, $textread-color, left, 2.5);
+            }
+            .topup-select-card-amount {
+              @extend .prompt-semibold;
+              @include fontstyle(6.5, $primary-color, right, 1.5);
+            }
+            .topup-select-card-bath {
+              @extend .prompt-light;
+              @include fontstyle(4, $textread-color, right, 1.5);
+            }
+            .topup-select-card-icon {
+              @include width(10);
+              @include backgroundimg(
+                1,
+                '/assets/images/wallet.svg',
+                50% 50%,
+                contain
+              );
+            }
+          }
+        }
+      }
+      .topup-select-btn {
+        @include border-radius(10);
+        @include flex(center, center, 2.5);
+        @extend .prompt-semibold;
+        @include fontstyle(4.5, $primary-color, right, 1);
+        margin-top: calc(4 * var(--perwidth));
+        margin-left: auto;
+        margin-right: auto;
+        width: min-content;
+        word-wrap: normal;
+        white-space: nowrap;
+        @include padding2(3.5, 9);
+        background-color: $primary-color;
+        box-shadow: $button-shadow;
+        color: #fff;
+      }
+    }
+  }
+}
