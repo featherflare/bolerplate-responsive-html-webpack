@@ -24,7 +24,8 @@
   font-style: normal;
 }
 
-.prompt-light, .container .topup-select .topup-select-bottom .topup-select-card .topup-select-card-row .topup-select-card-col .topup-select-card-bath {
+.prompt-light, .container .topup-sum .topup-sum-body .topup-sum-body-remark .topup-sum-body-remark-detail, .container .topup-sum .topup-sum-body .topup-sum-body-wallet .topup-sum-body-wallet-row .topup-sum-body-wallet-col .topup-sum-body-wallet-bath, .container .topup-sum .topup-sum-body .topup-sum-body-pack .topup-sum-body-row,
+.container .topup-sum .topup-sum-body .topup-sum-body-wallet .topup-sum-body-row, .container .topup-select .topup-select-bottom .topup-select-card .topup-select-card-row .topup-select-card-col .topup-select-card-bath {
   font-family: "Prompt", sans-serif;
   font-weight: 300;
   font-style: normal;
@@ -36,13 +37,15 @@
   font-style: normal;
 }
 
-.prompt-medium, .container .topup-select .topup-select-bottom .topup-select-card, .container .topup-select .topup-select-top .topup-select-input-box, .container .topup-select .topup-select-top .topup-select-type .topup-select-type-box .topup-select-type-box-row .topup-select-type-box-title, .container .topup-select .topup-select-top .topup-select-header {
+.prompt-medium, .container .topup-sum .topup-sum-body .topup-sum-body-wallet, .container .topup-sum .topup-sum-body .topup-sum-body-pack .topup-sum-body-row .topup-sum-body-amount,
+.container .topup-sum .topup-sum-body .topup-sum-body-wallet .topup-sum-body-row .topup-sum-body-amount, .container .topup-select .topup-select-bottom .topup-select-card, .container .topup-select .topup-select-top .topup-select-input-box, .container .topup-select .topup-select-top .topup-select-type .topup-select-type-box .topup-select-type-box-row .topup-select-type-box-title, .container .topup-select .topup-select-top .topup-select-header {
   font-family: "Prompt", sans-serif;
   font-weight: 500;
   font-style: normal;
 }
 
-.prompt-semibold, .container .topup-select .topup-select-bottom .topup-select-btn, .container .topup-select .topup-select-bottom .topup-select-card .topup-select-card-row .topup-select-card-col .topup-select-card-amount, .container .topup-select .topup-select-top .topup-select-add .topup-select-add-box, .container .topup-select .topup-select-top .topup-select-input-box input, .containerBG .appbar .appbar-title {
+.prompt-semibold, .container .topup-sum .topup-sum-btn, .container .topup-sum .topup-sum-body .topup-sum-body-remark, .container .topup-sum .topup-sum-body .topup-sum-body-wallet .topup-sum-body-wallet-row .topup-sum-body-wallet-col .topup-sum-body-wallet-amount, .container .topup-sum .topup-sum-body .topup-sum-body-pack .topup-sum-body-pack-header,
+.container .topup-sum .topup-sum-body .topup-sum-body-wallet .topup-sum-body-pack-header, .container .topup-sum .topup-sum-body .topup-sum-body-header, .container .topup-select .topup-select-bottom .topup-select-btn, .container .topup-select .topup-select-bottom .topup-select-card .topup-select-card-row .topup-select-card-col .topup-select-card-amount, .container .topup-select .topup-select-top .topup-select-add .topup-select-add-box, .container .topup-select .topup-select-top .topup-select-input-box input, .containerBG .appbar .appbar-title {
   font-family: "Prompt", sans-serif;
   font-weight: 600;
   font-style: normal;
@@ -275,6 +278,7 @@ body {
   overflow: hidden;
 }
 .container .topup-select {
+  position: relative;
   height: calc(-14 * var(--perwidth) + 100%);
   display: flex;
   justify-content: space-between;
@@ -282,6 +286,7 @@ body {
   gap: calc(0 * var(--perwidth));
   flex-direction: column;
   padding: calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(8 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  display: none;
 }
 .container .topup-select .topup-select-top {
   width: 100%;
@@ -357,7 +362,7 @@ body {
   width: calc(7 * var(--perwidth) + 0%);
   aspect-ratio: 1;
   background-image: url("/assets/images/wallet.svg");
-  background-position: 50% 50%;
+  background-position: 0% 0%;
   background-repeat: no-repeat;
   background-size: contain;
 }
@@ -366,6 +371,20 @@ body {
   color: #333333;
   text-align: left;
   line-height: 1;
+}
+.container .topup-select .topup-select-top .topup-select-type .topup-select-type-box.selected {
+  background: #10183f;
+  font-size: calc(4.5 * var(--perwidth));
+  color: #fff;
+  text-align: left;
+  line-height: 1;
+}
+.container .topup-select .topup-select-top .topup-select-type .topup-select-type-box.selected .topup-select-type-box-title,
+.container .topup-select .topup-select-top .topup-select-type .topup-select-type-box.selected .topup-select-type-box-amount {
+  color: #fff;
+}
+.container .topup-select .topup-select-top .topup-select-type .topup-select-type-box.selected .topup-select-type-box-icon {
+  filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(319deg) brightness(102%) contrast(101%);
 }
 .container .topup-select .topup-select-top .topup-select-input-box {
   display: block;
@@ -487,6 +506,156 @@ body {
   background-size: contain;
 }
 .container .topup-select .topup-select-bottom .topup-select-btn {
+  border-radius: calc(10 * var(--perwidth) + 0%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: calc(2.5 * var(--perwidth));
+  font-size: calc(4.5 * var(--perwidth));
+  color: #10183f;
+  text-align: right;
+  line-height: 1;
+  margin-top: calc(4 * var(--perwidth));
+  margin-left: auto;
+  margin-right: auto;
+  width: -moz-min-content;
+  width: min-content;
+  word-wrap: normal;
+  white-space: nowrap;
+  padding: calc(3.5 * var(--perwidth) + 0%) calc(9 * var(--perwidth) + 0%);
+  background-color: #10183f;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.1490196078);
+  color: #fff;
+}
+.container .topup-sum {
+  width: calc(12 * var(--perwidth) + 100%);
+  height: calc(-10 * var(--perwidth) + 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(0 * var(--perwidth));
+  flex-direction: column;
+  margin: calc(0 * var(--perwidth) + 0%) calc(-6 * var(--perwidth) + 0%);
+  display: none;
+}
+.container .topup-sum .topup-sum-body {
+  position: relative;
+  width: calc(0 * var(--perwidth) + 100%);
+}
+.container .topup-sum .topup-sum-body .topup-sum-body-header {
+  font-size: calc(4.5 * var(--perwidth));
+  color: #333333;
+  text-align: center;
+  line-height: 1.5;
+  width: calc(0 * var(--perwidth) + 100%);
+  padding: calc(8 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  border-bottom: calc(0.25 * var(--perwidth)) solid #dddddd;
+}
+.container .topup-sum .topup-sum-body .topup-sum-body-pack,
+.container .topup-sum .topup-sum-body .topup-sum-body-wallet {
+  padding: calc(6 * var(--perwidth) + 0%) calc(11 * var(--perwidth) + 0%);
+  border-bottom: calc(0.25 * var(--perwidth)) solid #dddddd;
+}
+.container .topup-sum .topup-sum-body .topup-sum-body-pack .topup-sum-body-pack-header,
+.container .topup-sum .topup-sum-body .topup-sum-body-wallet .topup-sum-body-pack-header {
+  font-size: calc(4 * var(--perwidth));
+  color: #333333;
+  text-align: left;
+  line-height: 1.5;
+}
+.container .topup-sum .topup-sum-body .topup-sum-body-pack .topup-sum-body-row,
+.container .topup-sum .topup-sum-body .topup-sum-body-wallet .topup-sum-body-row {
+  font-size: calc(4 * var(--perwidth));
+  color: #333333;
+  text-align: left;
+  line-height: 1.5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(0 * var(--perwidth));
+}
+.container .topup-sum .topup-sum-body .topup-sum-body-pack .topup-sum-body-row .topup-sum-body-date-time,
+.container .topup-sum .topup-sum-body .topup-sum-body-wallet .topup-sum-body-row .topup-sum-body-date-time {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: calc(2 * var(--perwidth));
+}
+.container .topup-sum .topup-sum-body .topup-sum-body-pack .topup-sum-body-row .topup-sum-body-date-time .topup-sum-body-divider,
+.container .topup-sum .topup-sum-body .topup-sum-body-wallet .topup-sum-body-row .topup-sum-body-date-time .topup-sum-body-divider {
+  font-size: calc(4 * var(--perwidth));
+  color: #c1c1c1;
+  text-align: left;
+  line-height: 1.5;
+}
+.container .topup-sum .topup-sum-body .topup-sum-body-wallet {
+  font-size: calc(4.5 * var(--perwidth));
+  color: #c1c1c1;
+  text-align: left;
+  line-height: 1.5;
+}
+.container .topup-sum .topup-sum-body .topup-sum-body-wallet .topup-sum-body-wallet-row {
+  font-size: calc(4.5 * var(--perwidth));
+  color: #333333;
+  text-align: left;
+  line-height: 1.5;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: calc(0 * var(--perwidth));
+}
+.container .topup-sum .topup-sum-body .topup-sum-body-wallet .topup-sum-body-wallet-row .topup-sum-body-wallet-col .topup-sum-body-wallet-tol {
+  font-size: calc(4.5 * var(--perwidth));
+  color: #333333;
+  text-align: left;
+  line-height: 2.5;
+}
+.container .topup-sum .topup-sum-body .topup-sum-body-wallet .topup-sum-body-wallet-row .topup-sum-body-wallet-col .topup-sum-body-wallet-amount {
+  font-size: calc(6.5 * var(--perwidth));
+  color: #10183f;
+  text-align: right;
+  line-height: 1.5;
+}
+.container .topup-sum .topup-sum-body .topup-sum-body-wallet .topup-sum-body-wallet-row .topup-sum-body-wallet-col .topup-sum-body-wallet-bath {
+  font-size: calc(4 * var(--perwidth));
+  color: #333333;
+  text-align: right;
+  line-height: 1.5;
+}
+.container .topup-sum .topup-sum-body .topup-sum-body-wallet .topup-sum-body-wallet-row .topup-sum-body-wallet-col .topup-sum-body-wallet-icon {
+  width: calc(10 * var(--perwidth) + 0%);
+  aspect-ratio: 1;
+  background-image: url("/assets/images/wallet.svg");
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.container .topup-sum .topup-sum-body .topup-sum-body-remark {
+  padding: calc(7 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%);
+  font-size: calc(4 * var(--perwidth));
+  color: #333333;
+  text-align: left;
+  line-height: 1.5;
+}
+.container .topup-sum .topup-sum-body .topup-sum-body-remark .topup-sum-body-remark-detail {
+  list-style: none;
+  position: relative;
+  padding: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(4 * var(--perwidth) + 0%);
+}
+.container .topup-sum .topup-sum-body .topup-sum-body-remark .topup-sum-body-remark-detail::before {
+  content: "";
+  position: absolute;
+  top: calc(2.5 * var(--perwidth));
+  right: auto;
+  bottom: auto;
+  left: calc(1.75 * var(--perwidth));
+  width: calc(0.5 * var(--perwidth) + 0%);
+  height: calc(0.5 * var(--perwidth) + 0%);
+  background-color: black;
+  border-radius: 50%;
+}
+.container .topup-sum .topup-sum-btn {
+  position: relative;
   border-radius: calc(10 * var(--perwidth) + 0%);
   display: flex;
   justify-content: center;

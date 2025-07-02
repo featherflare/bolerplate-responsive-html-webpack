@@ -545,6 +545,7 @@ async function loadProfile() {
     Storage.setProfile({
       birthday: response.birthday,
       channel: response.channel,
+      currentLocation: response.currentLocation,
       email: response.email,
       gender: response.gender,
       lineId: response.lineId,

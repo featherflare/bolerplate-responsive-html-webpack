@@ -21,6 +21,7 @@ export default async function init() {
     Storage.setProfile({
       birthday: response.birthday,
       channel: response.channel,
+      currentLocation: response.currentLocation,
       email: response.email,
       gender: response.gender,
       lineId: response.lineId,
@@ -57,6 +58,7 @@ function initHome() {
   const headerProfile = document.querySelector('.header-profile')
   const walletTotalBtn = document.querySelector('.wallet-total-btn')
   const bookingCourt = document.querySelector('.booking-court')
+  const dashboardHeader = document.querySelector('.dashboard-header')
 
   headerProfile.addEventListener('click', () => {
     push({ route: '/updateprofile' })
@@ -69,8 +71,36 @@ function initHome() {
   bookingCourt.addEventListener('click', () => {
     push({ route: '/booking' })
   })
+
+  if (
+    Storage.profileData.currentLocation != null &&
+    Storage.profileData.currentLocation != ''
+  ) {
+    dashboardHeader.innerHTML = `<div><span class="location-icon"></span>  ${Storage.profileData.currentLocation}</div>`
+  }
+
+  dashboardHeader.addEventListener('click', () => {
+    getLocation()
+  })
+}
+
+async function getLocation() {
+  const accessToken = Cookie.getCookie({ key: 'accessToken' })
+  const service = new NetworkService()
+
+  try {
+    const response = await service.getMethod({
+      api: NetworkAPI.getLocation,
+      header: { Authorization: `bearer ${accessToken}` },
+    })
+    console.log('Response:', response)
+    setTimeout(async () => {}, 0)
+  } catch (error) {
+    console.error('Login failed:', error)
+    push({ route: '/login' })
+  }
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
-  init()
+  // init()
 })

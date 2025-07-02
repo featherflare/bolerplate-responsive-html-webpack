@@ -22,6 +22,7 @@ export default class Storage {
     memberTypeId: '',
     mobile: '',
     role: '',
+    currentLocation: '',
     topupDays: '',
     totalbooking: null,
     totalcoach: null,
@@ -44,6 +45,7 @@ export default class Storage {
   static setProfile({
     birthday,
     channel,
+    currentLocation,
     email,
     gender,
     lineId,
@@ -69,6 +71,7 @@ export default class Storage {
     Storage.profileData = {
       birthday: birthday,
       channel: channel,
+      currentLocation: currentLocation,
       email: email,
       gender: gender,
       lineId: lineId,

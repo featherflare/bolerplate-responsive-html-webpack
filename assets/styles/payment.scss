@@ -1,0 +1,169 @@
+@import 'global';
+.container {
+  overflow: hidden;
+
+  .payment-method {
+    position: relative;
+    @include height(-14, 100%);
+    @include flex(space-between, center);
+    flex-direction: column;
+    @include padding4(6, 0, 8, 0);
+    .payment-method-top {
+      width: 100%;
+      .payment-method-header {
+        @extend .prompt-medium;
+        @include fontstyle(4.5, $textread-color, center, 1.5);
+        @include padding4(0, 0, 3, 0);
+        border-bottom: calc((0.25 * var(--perwidth))) dashed $border-color;
+      }
+      .payment-method-type {
+        @include flex(space-between, center);
+        @include padding4(6, 0, 9, 0);
+        @include height(21);
+        .payment-method-type-box {
+          position: relative;
+          @include border(0.25, transparent);
+          @include border-radius(4);
+          background: $border-color;
+          box-shadow: $button-shadow;
+          &::before {
+            content: '';
+            z-index: 1;
+            inset: 0;
+            @include absolute(-0, -0);
+            @include margin1(-0.25);
+            @include border-radius(4);
+            @include border(0.25, transparent);
+            background:
+              linear-gradient(45deg, #fff, #ffffff00) border-box,
+              linear-gradient($border-color, $border-color) padding-box;
+            -webkit-mask:
+              linear-gradient(#fff 0 0) content-box,
+              linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            pointer-events: none;
+            @include height(0, 100%);
+            @include width(0, 100%);
+          }
+          @include width(-10, 50%);
+          @include padding2(3, 4);
+          @include flex(space-between, flex-start);
+          @include height(-6, 100%);
+          flex-direction: column;
+          .payment-method-type-box-row {
+            @include flex(space-between, stretch);
+            @include width(0, 100%);
+            .payment-method-type-box-title {
+              @extend .prompt-medium;
+              @include fontstyle(4.5, $textread-color, left, 1);
+              @include width(-15, 100%);
+              @include height(11);
+              white-space: normal;
+            }
+            .payment-method-type-box-icon {
+              @include width(7);
+              @include backgroundimg(
+                1,
+                '/assets/images/wallet.svg',
+                0% 0%,
+                contain
+              );
+            }
+          }
+          .payment-method-type-box-amount {
+            @extend .prompt-regular;
+            @include fontstyle(3.25, $textread-color, left, 1);
+          }
+          &.selected {
+            background: $primary-color;
+            @include fontstyle(4.5, #fff, left, 1);
+            .payment-method-type-box-title,
+            .payment-method-type-box-amount {
+              color: #fff;
+            }
+            .payment-method-type-box-icon {
+              filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(319deg)
+                brightness(102%) contrast(101%);
+            }
+          }
+        }
+      }
+      .payment-method-remark {
+        @include padding2(7, 6);
+        @extend .prompt-semibold;
+        @include fontstyle(4, $textread-color, left, 1.5);
+        .payment-method-remark-detail {
+          list-style: none;
+          position: relative;
+          @include padding4(0, 0, 0, 4);
+          @extend .prompt-light;
+          &::before {
+            content: '';
+            @include absolute(2.5, auto, auto, 1.75);
+            @include width(0.5);
+            @include height(0.5);
+            background-color: black;
+            border-radius: 50%;
+          }
+        }
+      }
+    }
+    .payment-method-bottom {
+      position: relative;
+      @include width(0, 100%);
+      .payment-method-card {
+        @include width(-10, 100%);
+        background-color: $textread-light-color;
+        @include border(0.25, $border-color);
+        @include border-radius(4);
+        @include padding2(3, 5);
+        box-shadow: $button-shadow;
+        @extend .prompt-medium;
+        @include fontstyle(4.5, $textread-medium-color, left, 1.5);
+        .payment-method-card-row {
+          @include fontstyle(4.5, $textread-color, left, 1.5);
+          @include flex(space-between, flex-start);
+          .payment-method-card-col {
+            .payment-method-card-tol {
+              @include fontstyle(4.5, $textread-color, left, 2.5);
+            }
+            .payment-method-card-amount {
+              @extend .prompt-semibold;
+              @include fontstyle(6.5, $primary-color, right, 1.5);
+            }
+            .payment-method-card-bath {
+              @extend .prompt-light;
+              @include fontstyle(4, $textread-color, right, 1.5);
+            }
+            .payment-method-card-icon {
+              @include width(10);
+              @include backgroundimg(
+                1,
+                '/assets/images/wallet.svg',
+                50% 50%,
+                contain
+              );
+            }
+          }
+        }
+      }
+      .payment-method-btn {
+        @include border-radius(10);
+        @include flex(center, center, 2.5);
+        @extend .prompt-semibold;
+        @include fontstyle(4.5, $primary-color, right, 1);
+        margin-top: calc(4 * var(--perwidth));
+        margin-left: auto;
+        margin-right: auto;
+        width: min-content;
+        word-wrap: normal;
+        white-space: nowrap;
+        @include padding2(3.5, 9);
+        background-color: $primary-color;
+        box-shadow: $button-shadow;
+        color: #fff;
+      }
+    }
+  }
+}

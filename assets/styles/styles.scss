@@ -56,6 +56,20 @@
       span {
         @extend .prompt-semibold;
       }
+      div {
+        @include flex(center, center, 1);
+        .location-icon {
+          display: inline-block;
+          @include height(6);
+          @include width(6);
+          @include backgroundimg(
+            1,
+            '/assets/images/location.svg',
+            0% -50%,
+            contain
+          );
+        }
+      }
     }
     .booking-row {
       @include flex(space-between, flex-start);

@@ -28,6 +28,14 @@ class NetworkAPI {
   static profile = '/api/v2/member/profile'
   static updateprofile = '/api/v2/member/updateprofile'
 
+  //Booking
+  static getLocation = '/api/v2/booking/location'
+
+  //Topup
+  static getPackage = '/api/v2/topup/packages'
+  static setTopup = '/api/v2/topup'
+  static getQRPayment = '/api/v2/topup/paymentmethod'
+
   static queryStringFromJson = (json) => {
     const queryParts = []
 
