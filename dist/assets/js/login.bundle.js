@@ -42,10 +42,22 @@ _defineProperty(NetworkAPI, "mobileLogin", '/api/v2/auth/mobilelogin');
 _defineProperty(NetworkAPI, "mobileVerify", '/api/v2/auth/mobileverify');
 _defineProperty(NetworkAPI, "lineLogin", '/api/v2/auth/linelogin');
 _defineProperty(NetworkAPI, "lineVerify", '/api/v2/auth/lineverify');
+_defineProperty(NetworkAPI, "lineConnect", '/api/v2/auth/lineconnect');
 //Member
 _defineProperty(NetworkAPI, "register", '/api/v2/member/register');
 _defineProperty(NetworkAPI, "registerCon", '/api/v2/cons/register');
 _defineProperty(NetworkAPI, "profile", '/api/v2/member/profile');
+_defineProperty(NetworkAPI, "updateprofile", '/api/v2/member/updateprofile');
+//Booking
+_defineProperty(NetworkAPI, "getLocation", '/api/v2/booking/location');
+//Topup
+_defineProperty(NetworkAPI, "getPackage", '/api/v2/topup/packages');
+_defineProperty(NetworkAPI, "setTopup", '/api/v2/topup');
+//Payment
+_defineProperty(NetworkAPI, "getPaymentMethod", '/api/v2/payment/method');
+_defineProperty(NetworkAPI, "getPaymentDetail", '/api/v2/payment/detail');
+_defineProperty(NetworkAPI, "getPaymentGenerate", '/api/v2/payment/generate');
+_defineProperty(NetworkAPI, "getPaymentCheckstatus", '/api/v2/payment/checkstatus');
 _defineProperty(NetworkAPI, "queryStringFromJson", function (json) {
   var queryParts = [];
   var _loop = function _loop(key) {
@@ -325,10 +337,21 @@ function _fetchAccessToken() {
           });
         case 5:
           response = _context5.sent;
-          _util_cookie_js__WEBPACK_IMPORTED_MODULE_3__["default"].setCookie({
-            key: 'accessToken',
-            value: response.data.accessToken
-          });
+          if (response.code == 'USR001') {
+            _util_cookie_js__WEBPACK_IMPORTED_MODULE_3__["default"].setCookie({
+              key: 'accessToken',
+              value: response.data.accessToken
+            });
+            (0,_util_router_js__WEBPACK_IMPORTED_MODULE_4__.push)({
+              route: '/register?login=mobile'
+            });
+          } else {
+            _util_cookie_js__WEBPACK_IMPORTED_MODULE_3__["default"].setCookie({
+              key: 'accessToken',
+              value: response.data.accessToken
+            });
+            pushToHome();
+          }
           pushToHome();
           console.log('Response:', response);
           _context5.next = 14;
@@ -589,7 +612,7 @@ function _handleOtpSubmit() {
               value: response.data.accessToken
             });
             (0,_util_router_js__WEBPACK_IMPORTED_MODULE_4__.push)({
-              route: '/register'
+              route: '/register?login=mobile'
             });
           } else if (response.code == 'OTP002') {
             otpFields.forEach(function (field, index) {
@@ -795,6 +818,7 @@ var routes = {
   '/booking/select-coach': 'screen/booking/booking-select-coach.html',
   '/login': 'screen/login/login.html',
   '/register': 'screen/login/register.html',
+  '/updateprofile': 'screen/login/updateprofile.html',
   '/payment': 'screen/payment/payment.html',
   '/proclass': 'screen/proclass/proclass.html',
   '/propack': 'screen/propack/propack.html',
@@ -810,13 +834,18 @@ function router() {
       document.body.innerHTML = html;
       // window.history.pushState({}, '', path)
       var scriptName = path.split('/').filter(Boolean).pop() || 'main';
-      loadPageScript(scriptName);
+      setTimeout(function () {
+        return loadPageScript(scriptName);
+      }, 0);
     });
   } else {
     document.body.innerHTML = "<h1>404 Not Found</h1>";
   }
 }
 var pages = {
+  main: function main() {
+    return __webpack_require__.e(/*! import() */ "src_index_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../src/index.js */ "./src/index.js"));
+  },
   booking: function booking() {
     return __webpack_require__.e(/*! import() */ "assets_js_booking_booking_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/booking/booking.js */ "./assets/js/booking/booking.js"));
   },
@@ -833,7 +862,10 @@ var pages = {
     return __webpack_require__.e(/*! import() */ "assets_js_login_login_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/login/login.js */ "./assets/js/login/login.js"));
   },
   register: function register() {
-    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_addDays_js-node_modules_date-fns_addMonths_js-node_modules_date-7cba3c"), __webpack_require__.e("assets_js_login_register_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/login/register.js */ "./assets/js/login/register.js"));
+    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js"), __webpack_require__.e("vendors-node_modules_date-fns_addDays_js-node_modules_date-fns_addMonths_js-node_modules_date-244db3"), __webpack_require__.e("assets_js_login_register_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/login/register.js */ "./assets/js/login/register.js"));
+  },
+  updateprofile: function updateprofile() {
+    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js"), __webpack_require__.e("vendors-node_modules_date-fns_addDays_js-node_modules_date-fns_addMonths_js-node_modules_date-244db3"), __webpack_require__.e("assets_js_login_updateprofile_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/login/updateprofile.js */ "./assets/js/login/updateprofile.js"));
   },
   payment: function payment() {
     return __webpack_require__.e(/*! import() */ "assets_js_payment_payment_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/payment/payment.js */ "./assets/js/payment/payment.js"));
@@ -845,7 +877,7 @@ var pages = {
     return __webpack_require__.e(/*! import() */ "assets_js_propack_propack_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/propack/propack.js */ "./assets/js/propack/propack.js"));
   },
   topup: function topup() {
-    return __webpack_require__.e(/*! import() */ "assets_js_topup_topup_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/topup/topup.js */ "./assets/js/topup/topup.js"));
+    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js"), __webpack_require__.e("assets_js_topup_topup_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/topup/topup.js */ "./assets/js/topup/topup.js"));
   }
 };
 function loadPageScript(scriptName) {
@@ -878,6 +910,7 @@ function push(_ref) {
 function pop(_ref2) {
   var steps = _ref2.steps,
     event = _ref2.event;
+  console.log('pop');
   if (event) event.preventDefault();
   history.go(-steps);
 }
@@ -923,12 +956,97 @@ var Storage = /*#__PURE__*/function () {
     value: function getLogin() {
       return Storage.loginData;
     }
+  }, {
+    key: "setProfile",
+    value: function setProfile(_ref2) {
+      var birthday = _ref2.birthday,
+        channel = _ref2.channel,
+        currentLocation = _ref2.currentLocation,
+        email = _ref2.email,
+        gender = _ref2.gender,
+        lineId = _ref2.lineId,
+        lineuuid = _ref2.lineuuid,
+        maxBookdate = _ref2.maxBookdate,
+        memberId = _ref2.memberId,
+        memberNo = _ref2.memberNo,
+        memberTypeId = _ref2.memberTypeId,
+        mobile = _ref2.mobile,
+        name = _ref2.name,
+        nickName = _ref2.nickName,
+        occupations = _ref2.occupations,
+        role = _ref2.role,
+        surname = _ref2.surname,
+        topupDays = _ref2.topupDays,
+        totalbooking = _ref2.totalbooking,
+        totalcoach = _ref2.totalcoach,
+        totalcourse = _ref2.totalcourse,
+        totalcourt = _ref2.totalcourt,
+        walletBalance = _ref2.walletBalance,
+        zipcode = _ref2.zipcode;
+      Storage.profileData = {
+        birthday: birthday,
+        channel: channel,
+        currentLocation: currentLocation,
+        email: email,
+        gender: gender,
+        lineId: lineId,
+        lineuuid: lineuuid,
+        maxBookdate: maxBookdate,
+        memberId: memberId,
+        memberNo: memberNo,
+        memberTypeId: memberTypeId,
+        mobile: mobile,
+        name: name,
+        nickName: nickName,
+        occupations: occupations,
+        role: role,
+        surname: surname,
+        topupDays: topupDays,
+        totalbooking: totalbooking,
+        totalcoach: totalcoach,
+        totalcourse: totalcourse,
+        totalcourt: totalcourt,
+        walletBalance: walletBalance,
+        zipcode: zipcode
+      };
+    }
+  }, {
+    key: "getProfile",
+    value: function getProfile() {
+      return Storage.profileData;
+    }
   }]);
 }();
 _defineProperty(Storage, "loginData", {
   mobile: '',
   code: '',
   token: ''
+});
+_defineProperty(Storage, "profileData", {
+  name: '',
+  surname: '',
+  nickName: '',
+  gender: null,
+  birthday: '',
+  memberNo: null,
+  email: '',
+  occupations: '',
+  channel: '',
+  lineId: '',
+  lineuuid: null,
+  maxBookdate: '',
+  memberId: '',
+  memberTypeId: '',
+  mobile: '',
+  role: '',
+  currentLocation: '',
+  topupDays: '',
+  totalbooking: null,
+  totalcoach: null,
+  totalcourse: null,
+  totalcourt: null,
+  walletBalance: '',
+  zipcode: ''
 });
 
 

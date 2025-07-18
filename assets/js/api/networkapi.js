@@ -34,7 +34,13 @@ class NetworkAPI {
   //Topup
   static getPackage = '/api/v2/topup/packages'
   static setTopup = '/api/v2/topup'
-  static getQRPayment = '/api/v2/topup/paymentmethod'
+
+  //Payment
+  static getPaymentMethod = '/api/v2/payment/method'
+  static getPaymentDetail = '/api/v2/payment/detail'
+  static getPaymentGenerate = '/api/v2/payment/generate'
+  static getPaymentCheckstatus = '/api/v2/payment/checkstatus'
+  static testupdatepayment = '/api/v2/payment/testupdatepayment'
 
   static queryStringFromJson = (json) => {
     const queryParts = []

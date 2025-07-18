@@ -13,6 +13,35 @@
     align-items: center;
     @include load-app-icon;
   }
+
+  .edit-profile {
+    cursor: pointer;
+    @extend .prompt-semibold;
+    @include fontstyle(2.5, $textread-medium-color, right, 1);
+    @include margin4(0, 0, 6, 0);
+    margin-left: auto;
+    &::before {
+      content: '';
+      @include height(3);
+      @include width(3);
+      @include padding2(0, 1.5);
+      @include margin4(0, 2, 0, 0);
+      @include backgroundimg(
+        1,
+        '/assets/images/editprofile.svg',
+        0% 50%,
+        contain
+      );
+    }
+  }
+
+  .text-header-update {
+    display: none;
+    @extend .prompt-light;
+    @include fontstyle(3.5, $textread-color, center, 1);
+    @include margin4(0, 0, 6, 0);
+  }
+
   .input-box {
     flex-direction: column;
     @include flex(space-between, start);
@@ -164,9 +193,9 @@
 
   .input-button {
     @include border-radius(10);
-    @include flex(center, center, 2.5);
+    @include flex(space-between, center, 2.5);
     @extend .prompt-semibold;
-    @include fontstyle(4.5, $primary-color, right, 1);
+    @include fontstyle(4.5, $primary-color, center, 1);
     margin-top: calc(4 * var(--perwidth));
     margin-left: auto;
     margin-right: auto;
@@ -177,6 +206,65 @@
     background-color: $primary-color;
     box-shadow: $button-shadow;
     color: #fff;
+    @include border(0.3, $primary-color);
+
+    &.line {
+      margin-top: calc(12 * var(--perwidth));
+      background-color: $line-color;
+      @include border(0.3, $line-color);
+    }
+    &.gray {
+      background-color: $textread-medium-color;
+      @include border(0.3, $textread-medium-color);
+    }
+    &.layout {
+      background-color: transparent;
+      @include border(0.3, $border-color);
+      @include fontstyle(4.5, $border-color, center, 1);
+      margin-bottom: calc(24 * var(--perwidth));
+      box-shadow: none;
+    }
+    &.width41 {
+      @include width(43);
+      margin-left: 0;
+      margin-right: 0;
+      margin-bottom: calc(4 * var(--perwidth));
+    }
+  }
+
+  .or-divider {
+    @include width(90);
+    @include height(0.25);
+    background-color: $border-color;
+    @include margin2(8, 0);
+    position: relative;
+    @include padding4(0.25, 0, 0, 0);
+    &::before {
+      content: 'or';
+      @extend .prompt-regular;
+      @include absolute(-2.25, 35.5);
+      @include fontstyle(4.5, $textread-color, right, 1);
+      background-color: #fff;
+      @include padding2(0, 6);
+    }
+  }
+
+  .connect-text,
+  .padding-box {
+    display: none;
+    @extend .prompt-light;
+    @include fontstyle(3.5, $textread-color, center, 1);
+  }
+
+  .padding-box {
+    @include padding2(12, 0);
+    @include height(16);
+    @include width(90);
+  }
+
+  .btn-row {
+    @include flex(space-between, flex-start);
+    display: none;
   }
 }
 

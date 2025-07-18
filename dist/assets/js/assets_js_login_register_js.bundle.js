@@ -144,7 +144,14 @@ document.getElementById('nextMonth').onclick = function () {
   render();
 };
 monthYear.onclick = function () {
-  mode === 'month' ? (yearBase = currentDate.getFullYear() - currentDate.getFullYear() % 12, renderYear()) : renderMonth();
+  if (mode === 'month') {
+    mode = 'year';
+    yearBase = currentDate.getFullYear() - currentDate.getFullYear() % 12;
+    render();
+  } else {
+    mode = 'month';
+    render();
+  }
 };
 
 // Calendar Event
@@ -157,9 +164,11 @@ calendarBody.addEventListener('click', function (e) {
     selectedDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), selectedDay);
     renderMonth();
   } else {
+    e.stopPropagation();
     var selectedYear = parseInt(cell.dataset.year, 10);
     currentDate = new Date(selectedYear, currentDate.getMonth(), 1);
-    renderMonth();
+    mode = 'month';
+    render();
   }
 });
 
@@ -182,7 +191,7 @@ function initRegister() {
 }
 function _initRegister() {
   _initRegister = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-    var calendarContainer, occupationContainer, channelContainer, dateInput, occupationInput, howdidyouhearaboutusInput, mobilenumberInput, form, backBtn, loginData, service, response, alert;
+    var calendarContainer, occupationContainer, channelContainer, dateInput, occupationInput, howdidyouhearaboutusInput, mobilenumberInput, form, backBtn, urlParams, logintype, loginData, service, response, alert;
     return _regeneratorRuntime().wrap(function _callee3$(_context3) {
       while (1) switch (_context3.prev = _context3.next) {
         case 0:
@@ -195,15 +204,21 @@ function _initRegister() {
           mobilenumberInput = document.getElementById('mobilenumber');
           form = document.querySelector('form');
           backBtn = document.querySelector('.back-btn');
+          urlParams = new URLSearchParams(window.location.search);
+          logintype = urlParams.get('login');
+          console.log(logintype);
+          if (logintype) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
           loginData = _util_storage_js__WEBPACK_IMPORTED_MODULE_2__["default"].getLogin();
           service = new _api_networkservice_js__WEBPACK_IMPORTED_MODULE_1__["default"]();
           console.log(loginData);
-          _context3.prev = 12;
-          _context3.next = 15;
+          _context3.prev = 16;
+          _context3.next = 19;
           return service.getMethod({
             api: _api_networkapi_js__WEBPACK_IMPORTED_MODULE_0__["default"].registerCon
           });
-        case 15:
+        case 19:
           response = _context3.sent;
           if (!response.error) {
             registerCon = response;
@@ -218,13 +233,13 @@ function _initRegister() {
           console.log('Response:', response);
           renderChannel();
           renderOccupation();
-          _context3.next = 25;
+          _context3.next = 29;
           break;
-        case 22:
-          _context3.prev = 22;
-          _context3.t0 = _context3["catch"](12);
+        case 26:
+          _context3.prev = 26;
+          _context3.t0 = _context3["catch"](16);
           console.error('Login failed:', _context3.t0);
-        case 25:
+        case 29:
           mobilenumberInput.value = loginData.mobile;
           dateInput.addEventListener('focus', function () {
             calendarContainer.classList.add('show');
@@ -334,11 +349,11 @@ function _initRegister() {
               return _ref2.apply(this, arguments);
             };
           }());
-        case 32:
+        case 36:
         case "end":
           return _context3.stop();
       }
-    }, _callee3, null, [[12, 22]]);
+    }, _callee3, null, [[16, 26]]);
   }));
   return _initRegister.apply(this, arguments);
 }
@@ -436,55 +451,6 @@ var Alert = /*#__PURE__*/function () {
     }
   }]);
 }();
-
-
-/***/ }),
-
-/***/ "./assets/js/util/storage.js":
-/*!***********************************!*\
-  !*** ./assets/js/util/storage.js ***!
-  \***********************************/
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* binding */ Storage)
-/* harmony export */ });
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-var Storage = /*#__PURE__*/function () {
-  function Storage() {
-    _classCallCheck(this, Storage);
-  }
-  return _createClass(Storage, null, [{
-    key: "setLogin",
-    value: function setLogin(_ref) {
-      var mobile = _ref.mobile,
-        code = _ref.code,
-        token = _ref.token;
-      Storage.loginData = {
-        mobile: mobile,
-        code: code,
-        token: token
-      };
-    }
-  }, {
-    key: "getLogin",
-    value: function getLogin() {
-      return Storage.loginData;
-    }
-  }]);
-}();
-_defineProperty(Storage, "loginData", {
-  mobile: '',
-  code: '',
-  token: ''
-});
 
 
 /***/ })

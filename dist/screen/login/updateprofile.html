@@ -14,6 +14,10 @@
     <div id="containerBG">
       <div class="back-btn"></div>
       <div class="app-icon"></div>
+      <div class="edit-profile">Profile</div>
+      <div class="text-header-update">
+        ท่านสามารถตรวจสอบข้อมูลของท่าน เเละเเก้ให้ถูกต้อง
+      </div>
       <form>
         <div class="input-box require">
           <label class="input-label" for="firstname">Firstname</label>
@@ -115,13 +119,36 @@
         </div>
         <div class="input-bottom">
           <div class="input-policy">
-            <input type="checkbox" id="policy" name="policy" value="true" />
             <label for="policy" class="input-label">
-              Please verify your phone number then accept Privacy Policy and
-              Term &amp; Conditions
+              You have read and accept the Privacy Policy which contains the
+              details of the protection of my personal data. You may read them
+              at Privacy Policy and Term & Conditions
             </label>
           </div>
-          <input class="input-button" type="submit" value="Submit" />
+          <input
+            class="input-button line"
+            type="button"
+            value="Connect with Line"
+          />
+          <div class="connect-text">
+            LINE account @xxxxxxxxx <br />
+            has been connected
+          </div>
+          <div class="padding-box"></div>
+          <div class="or-divider"></div>
+          <input class="input-button layout" type="button" value="Sign Out" />
+          <div class="btn-row">
+            <input
+              class="input-button width41 gray"
+              type="button"
+              value="Cancle"
+            />
+            <input
+              class="input-button width41 submit"
+              type="submit"
+              value="Save"
+            />
+          </div>
         </div>
       </form>
     </div>
@@ -131,15 +158,15 @@
         <span id="monthYear"></span>
         <button id="nextMonth"></button>
       </div>
-      <div id="calendarBody" class="calendar-body"></div>
+      <div id="calendar-body" class="calendar-body"></div>
     </div>
     <div class="occupation-container">
       <div class="occupation-header">Select Occupation</div>
-      <div id="occupationBody" class="occupation-body"></div>
+      <div id="occupation-body" class="occupation-body"></div>
     </div>
     <div class="channel-container">
       <div class="channel-header">Select Your hear about us</div>
-      <div id="channelBody" class="channel-body"></div>
+      <div id="channel-body" class="channel-body"></div>
     </div>
   </body>
 </html>

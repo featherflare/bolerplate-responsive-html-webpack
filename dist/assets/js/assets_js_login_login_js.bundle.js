@@ -120,10 +120,21 @@ function _fetchAccessToken() {
           });
         case 5:
           response = _context5.sent;
-          _util_cookie_js__WEBPACK_IMPORTED_MODULE_3__["default"].setCookie({
-            key: 'accessToken',
-            value: response.data.accessToken
-          });
+          if (response.code == 'USR001') {
+            _util_cookie_js__WEBPACK_IMPORTED_MODULE_3__["default"].setCookie({
+              key: 'accessToken',
+              value: response.data.accessToken
+            });
+            (0,_util_router_js__WEBPACK_IMPORTED_MODULE_4__.push)({
+              route: '/register?login=mobile'
+            });
+          } else {
+            _util_cookie_js__WEBPACK_IMPORTED_MODULE_3__["default"].setCookie({
+              key: 'accessToken',
+              value: response.data.accessToken
+            });
+            pushToHome();
+          }
           pushToHome();
           console.log('Response:', response);
           _context5.next = 14;
@@ -384,7 +395,7 @@ function _handleOtpSubmit() {
               value: response.data.accessToken
             });
             (0,_util_router_js__WEBPACK_IMPORTED_MODULE_4__.push)({
-              route: '/register'
+              route: '/register?login=mobile'
             });
           } else if (response.code == 'OTP002') {
             otpFields.forEach(function (field, index) {
@@ -498,55 +509,6 @@ var Alert = /*#__PURE__*/function () {
     }
   }]);
 }();
-
-
-/***/ }),
-
-/***/ "./assets/js/util/storage.js":
-/*!***********************************!*\
-  !*** ./assets/js/util/storage.js ***!
-  \***********************************/
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* binding */ Storage)
-/* harmony export */ });
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-var Storage = /*#__PURE__*/function () {
-  function Storage() {
-    _classCallCheck(this, Storage);
-  }
-  return _createClass(Storage, null, [{
-    key: "setLogin",
-    value: function setLogin(_ref) {
-      var mobile = _ref.mobile,
-        code = _ref.code,
-        token = _ref.token;
-      Storage.loginData = {
-        mobile: mobile,
-        code: code,
-        token: token
-      };
-    }
-  }, {
-    key: "getLogin",
-    value: function getLogin() {
-      return Storage.loginData;
-    }
-  }]);
-}();
-_defineProperty(Storage, "loginData", {
-  mobile: '',
-  code: '',
-  token: ''
-});
 
 
 /***/ })

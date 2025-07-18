@@ -18,8 +18,9 @@
       }
       .payment-method-type {
         @include flex(space-between, center);
-        @include padding4(6, 0, 9, 0);
-        @include height(21);
+        row-gap: calc((4 * var(--perwidth)));
+        flex-wrap: wrap;
+        @include padding4(6, 0, 4, 0);
         .payment-method-type-box {
           position: relative;
           @include border(0.25, transparent);
@@ -47,8 +48,8 @@
             @include width(0, 100%);
           }
           @include width(-10, 50%);
-          @include padding2(3, 4);
-          @include flex(space-between, flex-start);
+          @include padding2(4, 4);
+          @include flex(space-between, flex-start, 6);
           @include height(-6, 100%);
           flex-direction: column;
           .payment-method-type-box-row {
@@ -63,12 +64,10 @@
             }
             .payment-method-type-box-icon {
               @include width(7);
-              @include backgroundimg(
-                1,
-                '/assets/images/wallet.svg',
-                0% 0%,
-                contain
-              );
+              svg {
+                @include width(7);
+                @include height(7);
+              }
             }
           }
           .payment-method-type-box-amount {
@@ -90,7 +89,7 @@
         }
       }
       .payment-method-remark {
-        @include padding2(7, 6);
+        @include padding2(2, 6);
         @extend .prompt-semibold;
         @include fontstyle(4, $textread-color, left, 1.5);
         .payment-method-remark-detail {
@@ -117,38 +116,90 @@
         background-color: $textread-light-color;
         @include border(0.25, $border-color);
         @include border-radius(4);
-        @include padding2(3, 5);
+        @include padding4(3, 5, 10, 5);
+        @include margin4(0, 0, 5, 0);
         box-shadow: $button-shadow;
-        @extend .prompt-medium;
+        @extend .prompt-light;
         @include fontstyle(4.5, $textread-medium-color, left, 1.5);
         .payment-method-card-row {
           @include fontstyle(4.5, $textread-color, left, 1.5);
           @include flex(space-between, flex-start);
           .payment-method-card-col {
+            @include fontstyle(4, $textread-color, left, 1.5);
             .payment-method-card-tol {
-              @include fontstyle(4.5, $textread-color, left, 2.5);
+              @extend .prompt-medium;
+              @include fontstyle(4.5, $textread-color, left, 2);
             }
             .payment-method-card-amount {
               @extend .prompt-semibold;
               @include fontstyle(6.5, $primary-color, right, 1.5);
             }
             .payment-method-card-bath {
-              @extend .prompt-light;
               @include fontstyle(4, $textread-color, right, 1.5);
-            }
-            .payment-method-card-icon {
-              @include width(10);
-              @include backgroundimg(
-                1,
-                '/assets/images/wallet.svg',
-                50% 50%,
-                contain
-              );
             }
           }
         }
       }
       .payment-method-btn {
+        @include absolute(auto, auto, 0);
+        @include border-radius(10);
+        @include flex(center, center, 2.5);
+        @extend .prompt-semibold;
+        @include fontstyle(4.5, $primary-color, right, 1);
+        margin-top: calc(4 * var(--perwidth));
+        @include width(70.5);
+        margin-left: auto;
+        margin-right: auto;
+        word-wrap: normal;
+        white-space: nowrap;
+        @include padding2(3.5, 9);
+        background-color: $primary-color;
+        box-shadow: $button-shadow;
+        color: #fff;
+      }
+    }
+  }
+
+  .payment-QR {
+    position: relative;
+    @include height(-6, 100%);
+    @include flex(space-between, center);
+    flex-direction: column;
+    @include padding4(0, 0, 6, 0);
+    .payment-QR-top {
+      width: 100%;
+      .payment-QR-img {
+        margin-left: auto;
+        margin-right: auto;
+        @include width(80);
+        @include backgroundimg(
+          1,
+          '/assets/images/arrowleft.svg',
+          0% 50%,
+          cover
+        );
+      }
+      .payment-QR-header {
+        @extend .prompt-medium;
+        @include fontstyle(4.5, $textread-color, center, 1.5);
+        @include padding4(0, 0, 0, 0);
+      }
+      .payment-QR-text {
+        @extend .prompt-medium;
+        @include fontstyle(4, $textread-color, center, 1);
+        @include padding4(0, 0, 3, 0);
+      }
+      .payment-QR-amount {
+        @extend .prompt-medium;
+        @include fontstyle(6.5, $textread-color, center, 1);
+        @include padding4(0, 0, 3, 0);
+      }
+      .payment-QR-expire {
+        @extend .prompt-light;
+        @include fontstyle(4, $textread-color, center, 1);
+        @include padding4(0, 0, 3, 0);
+      }
+      .payment-QR-btn {
         @include border-radius(10);
         @include flex(center, center, 2.5);
         @extend .prompt-semibold;
@@ -163,6 +214,71 @@
         background-color: $primary-color;
         box-shadow: $button-shadow;
         color: #fff;
+      }
+    }
+    .payment-QR-bottom {
+      position: relative;
+      @include width(0, 100%);
+      .payment-QR-card {
+        @include width(-20, 100%);
+        background-color: $textread-light-color;
+        @include border(0.25, $border-color);
+        @include border-radius(4);
+        @include padding4(3, 10, 7, 10);
+        @include margin4(0, 0, 5, 0);
+        box-shadow: $button-shadow;
+        @extend .prompt-light;
+        @include fontstyle(4.5, $textread-medium-color, left, 1.5);
+        .payment-QR-card-row {
+          @include fontstyle(4.5, $textread-color, left, 1.5);
+          @include flex(space-between, flex-start, 4);
+        }
+        .payment-QR-card-col {
+          @include fontstyle(4.5, $textread-color, left, 2.5);
+          @extend .prompt-medium;
+          white-space: wrap;
+          word-wrap: normal;
+          .payment-QR-card-icon {
+            @include width(2.5);
+            @include backgroundimg(
+              1/8,
+              '/assets/images/arrowscan.svg',
+              0% 0%,
+              contain
+            );
+          }
+          .payment-QR-card-step-text {
+            @include fontstyle(3.5, $textread-color, center, 1.5);
+          }
+          .payment-QR-card-step-icon {
+            @include fontstyle(4, $textread-color, right, 1.5);
+            margin-left: auto;
+            margin-right: auto;
+            @include width(7.5);
+            @include backgroundimg(
+              1,
+              '/assets/images/mobile.svg',
+              0% 50%,
+              contain
+            );
+            &.img-2 {
+              @include backgroundimg(
+                1,
+                '/assets/images/scan.svg',
+                0% 50%,
+                contain
+              );
+            }
+            &.img-3 {
+              @include backgroundimg(
+                1,
+                '/assets/images/qrimg.svg',
+                0% 50%,
+                contain
+              );
+            }
+          }
+        }
       }
     }
   }

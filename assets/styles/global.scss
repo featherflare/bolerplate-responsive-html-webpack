@@ -1,12 +1,12 @@
 :root {
   --perwidth: 1dvw;
 
-  @media (max-aspect-ratio: 9/16) {
+  @media (max-aspect-ratio: 1/2.1) {
     --perwidth: 1dvw;
   }
 
-  @media (min-aspect-ratio: 9/16) {
-    --perwidth: calc((100dvh * 9 / 16) / 100);
+  @media (min-aspect-ratio: 1/2.1) {
+    --perwidth: calc((100dvh * 1 / 2.1) / 100);
   }
 }
 
@@ -174,19 +174,20 @@ $screen-shadow:
 html {
   height: 100dvh;
   width: 100dvw;
-  background-color: #9d9d9d;
+  // background-color: #9d9d9d;
+  background-color: $primary-color;
 }
 
 body {
   background-color: $background-color;
   box-shadow: $screen-shadow;
   min-height: 100%;
-  @media (max-aspect-ratio: 9/16) {
+  @media (max-aspect-ratio: 1/2.1) {
     width: 100dvw;
   }
 
-  @media (min-aspect-ratio: 9/16) {
-    width: calc(100dvh * 9 / 16);
+  @media (min-aspect-ratio: 1/2.1) {
+    width: calc(100dvh * 1 / 2.1);
     margin: 0 auto;
   }
 }

@@ -381,6 +381,52 @@ body {
     @include width(88, 0px);
     @include border-radius4(6, 6, 0, 0);
     height: calc(100dvh - 27 * var(--perwidth));
+    overflow: hidden;
+    position: relative;
+
+    .BG-img {
+      z-index: 0;
+      @include absolute(auto, 0, -48, 0);
+      @include width(100);
+      aspect-ratio: 3/4;
+      .BG-img-1 {
+        z-index: 0;
+        @include absolute(-28, 0);
+        @include margin4(0, 0, 20, 10);
+        @include width(65);
+        @include backgroundimg(
+          0.75,
+          '/assets/images/bg-1.png',
+          50% 50%,
+          contain
+        );
+        mix-blend-mode: luminosity;
+      }
+      .BG-img-2 {
+        z-index: 0;
+        @include absolute(0, auto, auto, 0);
+        @include margin4(0, 0, 0, 16);
+        @include width(80, calc(8 * var(--perwidth)));
+        @include backgroundimg(
+          0.75,
+          '/assets/images/footer-bg-2.png',
+          50% 50%,
+          contain
+        );
+      }
+      .BG-img-3 {
+        z-index: 0;
+        @include absolute(-8, auto, auto, -6);
+        @include margin4(0, 0, 20, 0);
+        @include width(35);
+        @include backgroundimg(
+          0.75,
+          '/assets/images/bg-3.png',
+          50% 50%,
+          contain
+        );
+      }
+    }
   }
 }
 

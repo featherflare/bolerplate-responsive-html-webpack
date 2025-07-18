@@ -118,7 +118,7 @@ async function sendTopup() {
       },
     })
     console.log('Response:', response)
-    push({ route: `/payment?transection=${response.data.transRef}` })
+    push({ route: `/payment?transaction=${response.data.transRef}` })
   } catch (error) {
     console.error('Login failed:', error)
     // pushToLogin()
