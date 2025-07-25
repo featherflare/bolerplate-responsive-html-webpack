@@ -283,11 +283,41 @@ function pushToLogin() {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   currencyConvert: () => (/* binding */ currencyConvert)
+/* harmony export */   currencyConvert: () => (/* binding */ currencyConvert),
+/* harmony export */   formatThaiDateTime: () => (/* binding */ formatThaiDateTime)
 /* harmony export */ });
+/* harmony import */ var date_fns__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! date-fns */ "./node_modules/date-fns/format.js");
+/* harmony import */ var date_fns_locale__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! date-fns/locale */ "./node_modules/date-fns/locale/th.js");
+
+
 function currencyConvert(val) {
   var currency = Number(val).toLocaleString('en-US');
   return currency;
+}
+function formatThaiDateTime(_ref) {
+  var input = _ref.input,
+    _ref$lo = _ref.lo,
+    lo = _ref$lo === void 0 ? date_fns_locale__WEBPACK_IMPORTED_MODULE_0__.th : _ref$lo,
+    _ref$dateFormat = _ref.dateFormat,
+    dateFormat = _ref$dateFormat === void 0 ? 'd MMM' : _ref$dateFormat,
+    _ref$timeFormat = _ref.timeFormat,
+    timeFormat = _ref$timeFormat === void 0 ? 'HH:mm' : _ref$timeFormat,
+    _ref$betweenFormat = _ref.betweenFormat,
+    betweenFormat = _ref$betweenFormat === void 0 ? '|' : _ref$betweenFormat;
+  var date = new Date(input);
+
+  // แปลงปีเป็น พ.ศ.
+  var buddhistYear = date.getFullYear() + 543;
+
+  // แปลงวัน/เดือน/เวลา
+  var dayMonth = (0,date_fns__WEBPACK_IMPORTED_MODULE_1__.format)(date, dateFormat, {
+    locale: lo
+  }); // 28 ก.พ.
+  var time = (0,date_fns__WEBPACK_IMPORTED_MODULE_1__.format)(date, timeFormat, {
+    locale: lo
+  }); // 23:59
+
+  return lo === date_fns_locale__WEBPACK_IMPORTED_MODULE_0__.th ? "".concat(dayMonth, " ").concat(buddhistYear, " ").concat(betweenFormat, " ").concat(time, " \u0E19.") : "".concat(dayMonth, " ").concat(buddhistYear, " ").concat(betweenFormat, " ").concat(time);
 }
 
 

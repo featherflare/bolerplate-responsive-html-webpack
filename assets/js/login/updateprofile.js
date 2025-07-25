@@ -238,6 +238,10 @@ async function initUpdateProfile() {
     e.preventDefault() // ป้องกันการ reload หน้า
     updateprofile()
   })
+
+  inputButtonLayout.addEventListener('click', () => {
+    popToLogin()
+  })
 }
 
 async function updateprofile() {
@@ -456,6 +460,14 @@ async function initProfile() {
   inputButtonLine.addEventListener('click', async () => {
     lineLogin()
   })
+
+  console.log(inputButtonLayout)
+
+  inputButtonLayout.disabled = false
+
+  inputButtonLayout.addEventListener('click', () => {
+    popToLogin()
+  })
 }
 async function lineLogin() {
   const form = document.querySelector('form')
@@ -574,7 +586,7 @@ async function loadProfile() {
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    push({ route: '/login' })
+    popToLogin()
   }
 }
 
@@ -585,6 +597,10 @@ function pushToHome() {
 
 function popToHome() {
   push({ route: '/', replace: true })
+}
+
+function popToLogin() {
+  push({ route: '/login' })
 }
 
 window.addEventListener('DOMContentLoaded', async () => {

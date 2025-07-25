@@ -27,9 +27,14 @@ class NetworkAPI {
   static registerCon = '/api/v2/cons/register'
   static profile = '/api/v2/member/profile'
   static updateprofile = '/api/v2/member/updateprofile'
+  static changelocation = '/api/v2/member/changelocation'
 
   //Booking
+  static getCourt = '/api/v2/booking/court'
+  static getTime = '/api/v2/booking/time'
   static getLocation = '/api/v2/booking/location'
+  static getSearch = '/api/v2/booking/search'
+  static getBooking = '/api/v2/booking'
 
   //Topup
   static getPackage = '/api/v2/topup/packages'

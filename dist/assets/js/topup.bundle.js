@@ -48,8 +48,13 @@ _defineProperty(NetworkAPI, "register", '/api/v2/member/register');
 _defineProperty(NetworkAPI, "registerCon", '/api/v2/cons/register');
 _defineProperty(NetworkAPI, "profile", '/api/v2/member/profile');
 _defineProperty(NetworkAPI, "updateprofile", '/api/v2/member/updateprofile');
+_defineProperty(NetworkAPI, "changelocation", '/api/v2/member/changelocation');
 //Booking
+_defineProperty(NetworkAPI, "getCourt", '/api/v2/booking/court');
+_defineProperty(NetworkAPI, "getTime", '/api/v2/booking/time');
 _defineProperty(NetworkAPI, "getLocation", '/api/v2/booking/location');
+_defineProperty(NetworkAPI, "getSearch", '/api/v2/booking/search');
+_defineProperty(NetworkAPI, "getBooking", '/api/v2/booking');
 //Topup
 _defineProperty(NetworkAPI, "getPackage", '/api/v2/topup/packages');
 _defineProperty(NetworkAPI, "setTopup", '/api/v2/topup');
@@ -58,6 +63,7 @@ _defineProperty(NetworkAPI, "getPaymentMethod", '/api/v2/payment/method');
 _defineProperty(NetworkAPI, "getPaymentDetail", '/api/v2/payment/detail');
 _defineProperty(NetworkAPI, "getPaymentGenerate", '/api/v2/payment/generate');
 _defineProperty(NetworkAPI, "getPaymentCheckstatus", '/api/v2/payment/checkstatus');
+_defineProperty(NetworkAPI, "testupdatepayment", '/api/v2/payment/testupdatepayment');
 _defineProperty(NetworkAPI, "queryStringFromJson", function (json) {
   var queryParts = [];
   var _loop = function _loop(key) {
@@ -117,7 +123,7 @@ var NetworkService = /*#__PURE__*/function () {
     key: "postMethod",
     value: function () {
       var _postMethod = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee(_ref) {
-        var api, _ref$header, header, _ref$body, body, response;
+        var api, _ref$header, header, _ref$body, body, response, text;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
@@ -145,19 +151,27 @@ var NetworkService = /*#__PURE__*/function () {
               throw new Error("HTTP error! Status: ".concat(response.status));
             case 11:
               _context.next = 13;
-              return response.json();
+              return response.text();
             case 13:
-              return _context.abrupt("return", _context.sent);
-            case 16:
-              _context.prev = 16;
+              text = _context.sent;
+              if (text) {
+                _context.next = 17;
+                break;
+              }
+              console.warn('Response body is empty');
+              return _context.abrupt("return", null);
+            case 17:
+              return _context.abrupt("return", JSON.parse(text));
+            case 20:
+              _context.prev = 20;
               _context.t0 = _context["catch"](4);
               console.error('POST request failed:', _context.t0);
               throw _context.t0;
-            case 20:
+            case 24:
             case "end":
               return _context.stop();
           }
-        }, _callee, this, [[4, 16]]);
+        }, _callee, this, [[4, 20]]);
       }));
       function postMethod(_x) {
         return _postMethod.apply(this, arguments);
@@ -568,11 +582,41 @@ var Cookie = /*#__PURE__*/function () {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   currencyConvert: () => (/* binding */ currencyConvert)
+/* harmony export */   currencyConvert: () => (/* binding */ currencyConvert),
+/* harmony export */   formatThaiDateTime: () => (/* binding */ formatThaiDateTime)
 /* harmony export */ });
+/* harmony import */ var date_fns__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! date-fns */ "./node_modules/date-fns/format.js");
+/* harmony import */ var date_fns_locale__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! date-fns/locale */ "./node_modules/date-fns/locale/th.js");
+
+
 function currencyConvert(val) {
   var currency = Number(val).toLocaleString('en-US');
   return currency;
+}
+function formatThaiDateTime(_ref) {
+  var input = _ref.input,
+    _ref$lo = _ref.lo,
+    lo = _ref$lo === void 0 ? date_fns_locale__WEBPACK_IMPORTED_MODULE_0__.th : _ref$lo,
+    _ref$dateFormat = _ref.dateFormat,
+    dateFormat = _ref$dateFormat === void 0 ? 'd MMM' : _ref$dateFormat,
+    _ref$timeFormat = _ref.timeFormat,
+    timeFormat = _ref$timeFormat === void 0 ? 'HH:mm' : _ref$timeFormat,
+    _ref$betweenFormat = _ref.betweenFormat,
+    betweenFormat = _ref$betweenFormat === void 0 ? '|' : _ref$betweenFormat;
+  var date = new Date(input);
+
+  // แปลงปีเป็น พ.ศ.
+  var buddhistYear = date.getFullYear() + 543;
+
+  // แปลงวัน/เดือน/เวลา
+  var dayMonth = (0,date_fns__WEBPACK_IMPORTED_MODULE_1__.format)(date, dateFormat, {
+    locale: lo
+  }); // 28 ก.พ.
+  var time = (0,date_fns__WEBPACK_IMPORTED_MODULE_1__.format)(date, timeFormat, {
+    locale: lo
+  }); // 23:59
+
+  return lo === date_fns_locale__WEBPACK_IMPORTED_MODULE_0__.th ? "".concat(dayMonth, " ").concat(buddhistYear, " ").concat(betweenFormat, " ").concat(time, " \u0E19.") : "".concat(dayMonth, " ").concat(buddhistYear, " ").concat(betweenFormat, " ").concat(time);
 }
 
 
@@ -593,9 +637,9 @@ __webpack_require__.r(__webpack_exports__);
 var routes = {
   '/': 'index.html',
   '/booking': 'screen/booking/booking.html',
-  '/booking/confirm': 'screen/booking/booking-confirm.html',
-  '/booking/select': 'screen/booking/booking-select.html',
-  '/booking/select-coach': 'screen/booking/booking-select-coach.html',
+  '/coach/booking': 'screen/coach/coach-booking.html',
+  '/coach/check-in': 'screen/coach/coach-check-in.html',
+  '/coach/review': 'screen/coach/coach-review.html',
   '/login': 'screen/login/login.html',
   '/register': 'screen/login/register.html',
   '/updateprofile': 'screen/login/updateprofile.html',
@@ -627,28 +671,28 @@ var pages = {
     return __webpack_require__.e(/*! import() */ "src_index_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../src/index.js */ "./src/index.js"));
   },
   booking: function booking() {
-    return __webpack_require__.e(/*! import() */ "assets_js_booking_booking_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/booking/booking.js */ "./assets/js/booking/booking.js"));
+    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js-node_modules_date-fns_locale_th_js"), __webpack_require__.e("vendors-node_modules_date-fns_addDays_js-node_modules_date-fns_addMonths_js-node_modules_date-4cb93f"), __webpack_require__.e("assets_js_booking_booking_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/booking/booking.js */ "./assets/js/booking/booking.js"));
   },
-  'booking-confirm': function bookingConfirm() {
-    return __webpack_require__.e(/*! import() */ "assets_js_booking_confirm_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/booking/confirm.js */ "./assets/js/booking/confirm.js"));
+  'coach-booking': function coachBooking() {
+    return __webpack_require__.e(/*! import() */ "assets_js_coach_coach-booking_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/coach/coach-booking.js */ "./assets/js/coach/coach-booking.js"));
   },
-  'booking-select': function bookingSelect() {
-    return __webpack_require__.e(/*! import() */ "assets_js_booking_select_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/booking/select.js */ "./assets/js/booking/select.js"));
+  'coach-check-in': function coachCheckIn() {
+    return __webpack_require__.e(/*! import() */ "assets_js_coach_coach-check-in_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/coach/coach-check-in.js */ "./assets/js/coach/coach-check-in.js"));
   },
-  'booking-select-coach': function bookingSelectCoach() {
-    return __webpack_require__.e(/*! import() */ "assets_js_booking_select-coach_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/booking/select-coach.js */ "./assets/js/booking/select-coach.js"));
+  'coach-review': function coachReview() {
+    return __webpack_require__.e(/*! import() */ "assets_js_coach_coach-review_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/coach/coach-review.js */ "./assets/js/coach/coach-review.js"));
   },
   login: function login() {
     return __webpack_require__.e(/*! import() */ "assets_js_login_login_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/login/login.js */ "./assets/js/login/login.js"));
   },
   register: function register() {
-    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js"), __webpack_require__.e("vendors-node_modules_date-fns_addDays_js-node_modules_date-fns_addMonths_js-node_modules_date-244db3"), __webpack_require__.e("assets_js_login_register_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/login/register.js */ "./assets/js/login/register.js"));
+    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js-node_modules_date-fns_locale_th_js"), __webpack_require__.e("vendors-node_modules_date-fns_addDays_js-node_modules_date-fns_addMonths_js-node_modules_date-4cb93f"), __webpack_require__.e("assets_js_login_register_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/login/register.js */ "./assets/js/login/register.js"));
   },
   updateprofile: function updateprofile() {
-    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js"), __webpack_require__.e("vendors-node_modules_date-fns_addDays_js-node_modules_date-fns_addMonths_js-node_modules_date-244db3"), __webpack_require__.e("assets_js_login_updateprofile_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/login/updateprofile.js */ "./assets/js/login/updateprofile.js"));
+    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js-node_modules_date-fns_locale_th_js"), __webpack_require__.e("vendors-node_modules_date-fns_addDays_js-node_modules_date-fns_addMonths_js-node_modules_date-4cb93f"), __webpack_require__.e("assets_js_login_updateprofile_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/login/updateprofile.js */ "./assets/js/login/updateprofile.js"));
   },
   payment: function payment() {
-    return __webpack_require__.e(/*! import() */ "assets_js_payment_payment_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/payment/payment.js */ "./assets/js/payment/payment.js"));
+    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js-node_modules_date-fns_locale_th_js"), __webpack_require__.e("assets_js_payment_payment_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/payment/payment.js */ "./assets/js/payment/payment.js"));
   },
   proclass: function proclass() {
     return __webpack_require__.e(/*! import() */ "assets_js_proclass_proclass_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/proclass/proclass.js */ "./assets/js/proclass/proclass.js"));
@@ -657,7 +701,7 @@ var pages = {
     return __webpack_require__.e(/*! import() */ "assets_js_propack_propack_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/propack/propack.js */ "./assets/js/propack/propack.js"));
   },
   topup: function topup() {
-    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js"), __webpack_require__.e("assets_js_topup_topup_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/topup/topup.js */ "./assets/js/topup/topup.js"));
+    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js-node_modules_date-fns_locale_th_js"), __webpack_require__.e("assets_js_topup_topup_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/topup/topup.js */ "./assets/js/topup/topup.js"));
   }
 };
 function loadPageScript(scriptName) {
@@ -4033,6 +4077,588 @@ const parseDayPeriodPatterns = {
     afternoon: /afternoon/i,
     evening: /evening/i,
     night: /night/i,
+  },
+};
+
+const match = {
+  ordinalNumber: (0,_lib_buildMatchPatternFn_js__WEBPACK_IMPORTED_MODULE_0__.buildMatchPatternFn)({
+    matchPattern: matchOrdinalNumberPattern,
+    parsePattern: parseOrdinalNumberPattern,
+    valueCallback: (value) => parseInt(value, 10),
+  }),
+
+  era: (0,_lib_buildMatchFn_js__WEBPACK_IMPORTED_MODULE_1__.buildMatchFn)({
+    matchPatterns: matchEraPatterns,
+    defaultMatchWidth: "wide",
+    parsePatterns: parseEraPatterns,
+    defaultParseWidth: "any",
+  }),
+
+  quarter: (0,_lib_buildMatchFn_js__WEBPACK_IMPORTED_MODULE_1__.buildMatchFn)({
+    matchPatterns: matchQuarterPatterns,
+    defaultMatchWidth: "wide",
+    parsePatterns: parseQuarterPatterns,
+    defaultParseWidth: "any",
+    valueCallback: (index) => index + 1,
+  }),
+
+  month: (0,_lib_buildMatchFn_js__WEBPACK_IMPORTED_MODULE_1__.buildMatchFn)({
+    matchPatterns: matchMonthPatterns,
+    defaultMatchWidth: "wide",
+    parsePatterns: parseMonthPatterns,
+    defaultParseWidth: "any",
+  }),
+
+  day: (0,_lib_buildMatchFn_js__WEBPACK_IMPORTED_MODULE_1__.buildMatchFn)({
+    matchPatterns: matchDayPatterns,
+    defaultMatchWidth: "wide",
+    parsePatterns: parseDayPatterns,
+    defaultParseWidth: "any",
+  }),
+
+  dayPeriod: (0,_lib_buildMatchFn_js__WEBPACK_IMPORTED_MODULE_1__.buildMatchFn)({
+    matchPatterns: matchDayPeriodPatterns,
+    defaultMatchWidth: "any",
+    parsePatterns: parseDayPeriodPatterns,
+    defaultParseWidth: "any",
+  }),
+};
+
+
+/***/ }),
+
+/***/ "./node_modules/date-fns/locale/th.js":
+/*!********************************************!*\
+  !*** ./node_modules/date-fns/locale/th.js ***!
+  \********************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   th: () => (/* binding */ th)
+/* harmony export */ });
+/* harmony import */ var _th_lib_formatDistance_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./th/_lib/formatDistance.js */ "./node_modules/date-fns/locale/th/_lib/formatDistance.js");
+/* harmony import */ var _th_lib_formatLong_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./th/_lib/formatLong.js */ "./node_modules/date-fns/locale/th/_lib/formatLong.js");
+/* harmony import */ var _th_lib_formatRelative_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./th/_lib/formatRelative.js */ "./node_modules/date-fns/locale/th/_lib/formatRelative.js");
+/* harmony import */ var _th_lib_localize_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./th/_lib/localize.js */ "./node_modules/date-fns/locale/th/_lib/localize.js");
+/* harmony import */ var _th_lib_match_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./th/_lib/match.js */ "./node_modules/date-fns/locale/th/_lib/match.js");
+
+
+
+
+
+
+/**
+ * @category Locales
+ * @summary Thai locale.
+ * @language Thai
+ * @iso-639-2 tha
+ * @author Athiwat Hirunworawongkun [@athivvat](https://github.com/athivvat)
+ * @author [@hawkup](https://github.com/hawkup)
+ * @author  Jirawat I. [@nodtem66](https://github.com/nodtem66)
+ */
+const th = {
+  code: "th",
+  formatDistance: _th_lib_formatDistance_js__WEBPACK_IMPORTED_MODULE_0__.formatDistance,
+  formatLong: _th_lib_formatLong_js__WEBPACK_IMPORTED_MODULE_1__.formatLong,
+  formatRelative: _th_lib_formatRelative_js__WEBPACK_IMPORTED_MODULE_2__.formatRelative,
+  localize: _th_lib_localize_js__WEBPACK_IMPORTED_MODULE_3__.localize,
+  match: _th_lib_match_js__WEBPACK_IMPORTED_MODULE_4__.match,
+  options: {
+    weekStartsOn: 0 /* Sunday */,
+    firstWeekContainsDate: 1,
+  },
+};
+
+// Fallback for modularized imports:
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (th);
+
+
+/***/ }),
+
+/***/ "./node_modules/date-fns/locale/th/_lib/formatDistance.js":
+/*!****************************************************************!*\
+  !*** ./node_modules/date-fns/locale/th/_lib/formatDistance.js ***!
+  \****************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   formatDistance: () => (/* binding */ formatDistance)
+/* harmony export */ });
+const formatDistanceLocale = {
+  lessThanXSeconds: {
+    one: "น้อยกว่า 1 วินาที",
+    other: "น้อยกว่า {{count}} วินาที",
+  },
+
+  xSeconds: {
+    one: "1 วินาที",
+    other: "{{count}} วินาที",
+  },
+
+  halfAMinute: "ครึ่งนาที",
+
+  lessThanXMinutes: {
+    one: "น้อยกว่า 1 นาที",
+    other: "น้อยกว่า {{count}} นาที",
+  },
+
+  xMinutes: {
+    one: "1 นาที",
+    other: "{{count}} นาที",
+  },
+
+  aboutXHours: {
+    one: "ประมาณ 1 ชั่วโมง",
+    other: "ประมาณ {{count}} ชั่วโมง",
+  },
+
+  xHours: {
+    one: "1 ชั่วโมง",
+    other: "{{count}} ชั่วโมง",
+  },
+
+  xDays: {
+    one: "1 วัน",
+    other: "{{count}} วัน",
+  },
+
+  aboutXWeeks: {
+    one: "ประมาณ 1 สัปดาห์",
+    other: "ประมาณ {{count}} สัปดาห์",
+  },
+
+  xWeeks: {
+    one: "1 สัปดาห์",
+    other: "{{count}} สัปดาห์",
+  },
+
+  aboutXMonths: {
+    one: "ประมาณ 1 เดือน",
+    other: "ประมาณ {{count}} เดือน",
+  },
+
+  xMonths: {
+    one: "1 เดือน",
+    other: "{{count}} เดือน",
+  },
+
+  aboutXYears: {
+    one: "ประมาณ 1 ปี",
+    other: "ประมาณ {{count}} ปี",
+  },
+
+  xYears: {
+    one: "1 ปี",
+    other: "{{count}} ปี",
+  },
+
+  overXYears: {
+    one: "มากกว่า 1 ปี",
+    other: "มากกว่า {{count}} ปี",
+  },
+
+  almostXYears: {
+    one: "เกือบ 1 ปี",
+    other: "เกือบ {{count}} ปี",
+  },
+};
+
+const formatDistance = (token, count, options) => {
+  let result;
+
+  const tokenValue = formatDistanceLocale[token];
+  if (typeof tokenValue === "string") {
+    result = tokenValue;
+  } else if (count === 1) {
+    result = tokenValue.one;
+  } else {
+    result = tokenValue.other.replace("{{count}}", String(count));
+  }
+
+  if (options?.addSuffix) {
+    if (options.comparison && options.comparison > 0) {
+      if (token === "halfAMinute") {
+        return "ใน" + result;
+      } else {
+        return "ใน " + result;
+      }
+    } else {
+      return result + "ที่ผ่านมา";
+    }
+  }
+
+  return result;
+};
+
+
+/***/ }),
+
+/***/ "./node_modules/date-fns/locale/th/_lib/formatLong.js":
+/*!************************************************************!*\
+  !*** ./node_modules/date-fns/locale/th/_lib/formatLong.js ***!
+  \************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   formatLong: () => (/* binding */ formatLong)
+/* harmony export */ });
+/* harmony import */ var _lib_buildFormatLongFn_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../_lib/buildFormatLongFn.js */ "./node_modules/date-fns/locale/_lib/buildFormatLongFn.js");
+
+
+const dateFormats = {
+  full: "วันEEEEที่ do MMMM y",
+  long: "do MMMM y",
+  medium: "d MMM y",
+  short: "dd/MM/yyyy",
+};
+
+const timeFormats = {
+  full: "H:mm:ss น. zzzz",
+  long: "H:mm:ss น. z",
+  medium: "H:mm:ss น.",
+  short: "H:mm น.",
+};
+
+const dateTimeFormats = {
+  full: "{{date}} 'เวลา' {{time}}",
+  long: "{{date}} 'เวลา' {{time}}",
+  medium: "{{date}}, {{time}}",
+  short: "{{date}}, {{time}}",
+};
+
+const formatLong = {
+  date: (0,_lib_buildFormatLongFn_js__WEBPACK_IMPORTED_MODULE_0__.buildFormatLongFn)({
+    formats: dateFormats,
+    defaultWidth: "full",
+  }),
+
+  time: (0,_lib_buildFormatLongFn_js__WEBPACK_IMPORTED_MODULE_0__.buildFormatLongFn)({
+    formats: timeFormats,
+    defaultWidth: "medium",
+  }),
+
+  dateTime: (0,_lib_buildFormatLongFn_js__WEBPACK_IMPORTED_MODULE_0__.buildFormatLongFn)({
+    formats: dateTimeFormats,
+    defaultWidth: "full",
+  }),
+};
+
+
+/***/ }),
+
+/***/ "./node_modules/date-fns/locale/th/_lib/formatRelative.js":
+/*!****************************************************************!*\
+  !*** ./node_modules/date-fns/locale/th/_lib/formatRelative.js ***!
+  \****************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   formatRelative: () => (/* binding */ formatRelative)
+/* harmony export */ });
+const formatRelativeLocale = {
+  lastWeek: "eeee'ที่แล้วเวลา' p",
+  yesterday: "'เมื่อวานนี้เวลา' p",
+  today: "'วันนี้เวลา' p",
+  tomorrow: "'พรุ่งนี้เวลา' p",
+  nextWeek: "eeee 'เวลา' p",
+  other: "P",
+};
+
+const formatRelative = (token, _date, _baseDate, _options) =>
+  formatRelativeLocale[token];
+
+
+/***/ }),
+
+/***/ "./node_modules/date-fns/locale/th/_lib/localize.js":
+/*!**********************************************************!*\
+  !*** ./node_modules/date-fns/locale/th/_lib/localize.js ***!
+  \**********************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   localize: () => (/* binding */ localize)
+/* harmony export */ });
+/* harmony import */ var _lib_buildLocalizeFn_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../_lib/buildLocalizeFn.js */ "./node_modules/date-fns/locale/_lib/buildLocalizeFn.js");
+
+
+const eraValues = {
+  narrow: ["B", "คศ"],
+  abbreviated: ["BC", "ค.ศ."],
+  wide: ["ปีก่อนคริสตกาล", "คริสต์ศักราช"],
+};
+
+const quarterValues = {
+  narrow: ["1", "2", "3", "4"],
+  abbreviated: ["Q1", "Q2", "Q3", "Q4"],
+  wide: ["ไตรมาสแรก", "ไตรมาสที่สอง", "ไตรมาสที่สาม", "ไตรมาสที่สี่"],
+};
+
+const dayValues = {
+  narrow: ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."],
+  short: ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."],
+  abbreviated: ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."],
+  wide: ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"],
+};
+
+const monthValues = {
+  narrow: [
+    "ม.ค.",
+    "ก.พ.",
+    "มี.ค.",
+    "เม.ย.",
+    "พ.ค.",
+    "มิ.ย.",
+    "ก.ค.",
+    "ส.ค.",
+    "ก.ย.",
+    "ต.ค.",
+    "พ.ย.",
+    "ธ.ค.",
+  ],
+
+  abbreviated: [
+    "ม.ค.",
+    "ก.พ.",
+    "มี.ค.",
+    "เม.ย.",
+    "พ.ค.",
+    "มิ.ย.",
+    "ก.ค.",
+    "ส.ค.",
+    "ก.ย.",
+    "ต.ค.",
+    "พ.ย.",
+    "ธ.ค.",
+  ],
+
+  wide: [
+    "มกราคม",
+    "กุมภาพันธ์",
+    "มีนาคม",
+    "เมษายน",
+    "พฤษภาคม",
+    "มิถุนายน",
+    "กรกฎาคม",
+    "สิงหาคม",
+    "กันยายน",
+    "ตุลาคม",
+    "พฤศจิกายน",
+    "ธันวาคม",
+  ],
+};
+
+const dayPeriodValues = {
+  narrow: {
+    am: "ก่อนเที่ยง",
+    pm: "หลังเที่ยง",
+    midnight: "เที่ยงคืน",
+    noon: "เที่ยง",
+    morning: "เช้า",
+    afternoon: "บ่าย",
+    evening: "เย็น",
+    night: "กลางคืน",
+  },
+  abbreviated: {
+    am: "ก่อนเที่ยง",
+    pm: "หลังเที่ยง",
+    midnight: "เที่ยงคืน",
+    noon: "เที่ยง",
+    morning: "เช้า",
+    afternoon: "บ่าย",
+    evening: "เย็น",
+    night: "กลางคืน",
+  },
+  wide: {
+    am: "ก่อนเที่ยง",
+    pm: "หลังเที่ยง",
+    midnight: "เที่ยงคืน",
+    noon: "เที่ยง",
+    morning: "เช้า",
+    afternoon: "บ่าย",
+    evening: "เย็น",
+    night: "กลางคืน",
+  },
+};
+
+const formattingDayPeriodValues = {
+  narrow: {
+    am: "ก่อนเที่ยง",
+    pm: "หลังเที่ยง",
+    midnight: "เที่ยงคืน",
+    noon: "เที่ยง",
+    morning: "ตอนเช้า",
+    afternoon: "ตอนกลางวัน",
+    evening: "ตอนเย็น",
+    night: "ตอนกลางคืน",
+  },
+  abbreviated: {
+    am: "ก่อนเที่ยง",
+    pm: "หลังเที่ยง",
+    midnight: "เที่ยงคืน",
+    noon: "เที่ยง",
+    morning: "ตอนเช้า",
+    afternoon: "ตอนกลางวัน",
+    evening: "ตอนเย็น",
+    night: "ตอนกลางคืน",
+  },
+  wide: {
+    am: "ก่อนเที่ยง",
+    pm: "หลังเที่ยง",
+    midnight: "เที่ยงคืน",
+    noon: "เที่ยง",
+    morning: "ตอนเช้า",
+    afternoon: "ตอนกลางวัน",
+    evening: "ตอนเย็น",
+    night: "ตอนกลางคืน",
+  },
+};
+
+const ordinalNumber = (dirtyNumber, _options) => {
+  return String(dirtyNumber);
+};
+
+const localize = {
+  ordinalNumber,
+
+  era: (0,_lib_buildLocalizeFn_js__WEBPACK_IMPORTED_MODULE_0__.buildLocalizeFn)({
+    values: eraValues,
+    defaultWidth: "wide",
+  }),
+
+  quarter: (0,_lib_buildLocalizeFn_js__WEBPACK_IMPORTED_MODULE_0__.buildLocalizeFn)({
+    values: quarterValues,
+    defaultWidth: "wide",
+    argumentCallback: (quarter) => quarter - 1,
+  }),
+
+  month: (0,_lib_buildLocalizeFn_js__WEBPACK_IMPORTED_MODULE_0__.buildLocalizeFn)({
+    values: monthValues,
+    defaultWidth: "wide",
+  }),
+
+  day: (0,_lib_buildLocalizeFn_js__WEBPACK_IMPORTED_MODULE_0__.buildLocalizeFn)({
+    values: dayValues,
+    defaultWidth: "wide",
+  }),
+
+  dayPeriod: (0,_lib_buildLocalizeFn_js__WEBPACK_IMPORTED_MODULE_0__.buildLocalizeFn)({
+    values: dayPeriodValues,
+    defaultWidth: "wide",
+    formattingValues: formattingDayPeriodValues,
+    defaultFormattingWidth: "wide",
+  }),
+};
+
+
+/***/ }),
+
+/***/ "./node_modules/date-fns/locale/th/_lib/match.js":
+/*!*******************************************************!*\
+  !*** ./node_modules/date-fns/locale/th/_lib/match.js ***!
+  \*******************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   match: () => (/* binding */ match)
+/* harmony export */ });
+/* harmony import */ var _lib_buildMatchFn_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../_lib/buildMatchFn.js */ "./node_modules/date-fns/locale/_lib/buildMatchFn.js");
+/* harmony import */ var _lib_buildMatchPatternFn_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../_lib/buildMatchPatternFn.js */ "./node_modules/date-fns/locale/_lib/buildMatchPatternFn.js");
+
+
+
+const matchOrdinalNumberPattern = /^\d+/i;
+const parseOrdinalNumberPattern = /\d+/i;
+
+const matchEraPatterns = {
+  narrow: /^([bB]|[aA]|คศ)/i,
+  abbreviated:
+    /^([bB]\.?\s?[cC]\.?|b\.?\s?c\.?\s?e\.?|a\.?\s?d\.?|c\.?\s?e\.?|ค\.?ศ\.?)/i,
+  wide: /^(ก่อนคริสตกาล|คริสต์ศักราช|คริสตกาล)/i,
+};
+const parseEraPatterns = {
+  any: [/^[bB]/i, /^(^[aA]|ค\.?ศ\.?|คริสตกาล|คริสต์ศักราช|)/i],
+};
+
+const matchQuarterPatterns = {
+  narrow: /^[1234]/i,
+  abbreviated: /^q[1234]/i,
+  wide: /^ไตรมาส(ที่)? ?[1234]/i,
+};
+const parseQuarterPatterns = {
+  any: [/(1|แรก|หนึ่ง)/i, /(2|สอง)/i, /(3|สาม)/i, /(4|สี่)/i],
+};
+
+const matchMonthPatterns = {
+  narrow:
+    /^(ม\.?ค\.?|ก\.?พ\.?|มี\.?ค\.?|เม\.?ย\.?|พ\.?ค\.?|มิ\.?ย\.?|ก\.?ค\.?|ส\.?ค\.?|ก\.?ย\.?|ต\.?ค\.?|พ\.?ย\.?|ธ\.?ค\.?)/i,
+  abbreviated:
+    /^(ม\.?ค\.?|ก\.?พ\.?|มี\.?ค\.?|เม\.?ย\.?|พ\.?ค\.?|มิ\.?ย\.?|ก\.?ค\.?|ส\.?ค\.?|ก\.?ย\.?|ต\.?ค\.?|พ\.?ย\.?|ธ\.?ค\.?')/i,
+  wide: /^(มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม)/i,
+};
+const parseMonthPatterns = {
+  wide: [
+    /^มก/i,
+    /^กุม/i,
+    /^มี/i,
+    /^เม/i,
+    /^พฤษ/i,
+    /^มิ/i,
+    /^กรก/i,
+    /^ส/i,
+    /^กัน/i,
+    /^ต/i,
+    /^พฤศ/i,
+    /^ธ/i,
+  ],
+
+  any: [
+    /^ม\.?ค\.?/i,
+    /^ก\.?พ\.?/i,
+    /^มี\.?ค\.?/i,
+    /^เม\.?ย\.?/i,
+    /^พ\.?ค\.?/i,
+    /^มิ\.?ย\.?/i,
+    /^ก\.?ค\.?/i,
+    /^ส\.?ค\.?/i,
+    /^ก\.?ย\.?/i,
+    /^ต\.?ค\.?/i,
+    /^พ\.?ย\.?/i,
+    /^ธ\.?ค\.?/i,
+  ],
+};
+
+const matchDayPatterns = {
+  narrow: /^(อา\.?|จ\.?|อ\.?|พฤ\.?|พ\.?|ศ\.?|ส\.?)/i,
+  short: /^(อา\.?|จ\.?|อ\.?|พฤ\.?|พ\.?|ศ\.?|ส\.?)/i,
+  abbreviated: /^(อา\.?|จ\.?|อ\.?|พฤ\.?|พ\.?|ศ\.?|ส\.?)/i,
+  wide: /^(อาทิตย์|จันทร์|อังคาร|พุธ|พฤหัสบดี|ศุกร์|เสาร์)/i,
+};
+const parseDayPatterns = {
+  wide: [/^อา/i, /^จั/i, /^อั/i, /^พุธ/i, /^พฤ/i, /^ศ/i, /^เส/i],
+  any: [/^อา/i, /^จ/i, /^อ/i, /^พ(?!ฤ)/i, /^พฤ/i, /^ศ/i, /^ส/i],
+};
+
+const matchDayPeriodPatterns = {
+  any: /^(ก่อนเที่ยง|หลังเที่ยง|เที่ยงคืน|เที่ยง|(ตอน.*?)?.*(เที่ยง|เช้า|บ่าย|เย็น|กลางคืน))/i,
+};
+const parseDayPeriodPatterns = {
+  any: {
+    am: /^ก่อนเที่ยง/i,
+    pm: /^หลังเที่ยง/i,
+    midnight: /^เที่ยงคืน/i,
+    noon: /^เที่ยง/i,
+    morning: /เช้า/i,
+    afternoon: /บ่าย/i,
+    evening: /เย็น/i,
+    night: /กลางคืน/i,
   },
 };
 

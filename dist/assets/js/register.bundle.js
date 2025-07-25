@@ -48,8 +48,13 @@ _defineProperty(NetworkAPI, "register", '/api/v2/member/register');
 _defineProperty(NetworkAPI, "registerCon", '/api/v2/cons/register');
 _defineProperty(NetworkAPI, "profile", '/api/v2/member/profile');
 _defineProperty(NetworkAPI, "updateprofile", '/api/v2/member/updateprofile');
+_defineProperty(NetworkAPI, "changelocation", '/api/v2/member/changelocation');
 //Booking
+_defineProperty(NetworkAPI, "getCourt", '/api/v2/booking/court');
+_defineProperty(NetworkAPI, "getTime", '/api/v2/booking/time');
 _defineProperty(NetworkAPI, "getLocation", '/api/v2/booking/location');
+_defineProperty(NetworkAPI, "getSearch", '/api/v2/booking/search');
+_defineProperty(NetworkAPI, "getBooking", '/api/v2/booking');
 //Topup
 _defineProperty(NetworkAPI, "getPackage", '/api/v2/topup/packages');
 _defineProperty(NetworkAPI, "setTopup", '/api/v2/topup');
@@ -58,6 +63,7 @@ _defineProperty(NetworkAPI, "getPaymentMethod", '/api/v2/payment/method');
 _defineProperty(NetworkAPI, "getPaymentDetail", '/api/v2/payment/detail');
 _defineProperty(NetworkAPI, "getPaymentGenerate", '/api/v2/payment/generate');
 _defineProperty(NetworkAPI, "getPaymentCheckstatus", '/api/v2/payment/checkstatus');
+_defineProperty(NetworkAPI, "testupdatepayment", '/api/v2/payment/testupdatepayment');
 _defineProperty(NetworkAPI, "queryStringFromJson", function (json) {
   var queryParts = [];
   var _loop = function _loop(key) {
@@ -117,7 +123,7 @@ var NetworkService = /*#__PURE__*/function () {
     key: "postMethod",
     value: function () {
       var _postMethod = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee(_ref) {
-        var api, _ref$header, header, _ref$body, body, response;
+        var api, _ref$header, header, _ref$body, body, response, text;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
@@ -145,19 +151,27 @@ var NetworkService = /*#__PURE__*/function () {
               throw new Error("HTTP error! Status: ".concat(response.status));
             case 11:
               _context.next = 13;
-              return response.json();
+              return response.text();
             case 13:
-              return _context.abrupt("return", _context.sent);
-            case 16:
-              _context.prev = 16;
+              text = _context.sent;
+              if (text) {
+                _context.next = 17;
+                break;
+              }
+              console.warn('Response body is empty');
+              return _context.abrupt("return", null);
+            case 17:
+              return _context.abrupt("return", JSON.parse(text));
+            case 20:
+              _context.prev = 20;
               _context.t0 = _context["catch"](4);
               console.error('POST request failed:', _context.t0);
               throw _context.t0;
-            case 20:
+            case 24:
             case "end":
               return _context.stop();
           }
-        }, _callee, this, [[4, 16]]);
+        }, _callee, this, [[4, 20]]);
       }));
       function postMethod(_x) {
         return _postMethod.apply(this, arguments);
@@ -755,9 +769,9 @@ __webpack_require__.r(__webpack_exports__);
 var routes = {
   '/': 'index.html',
   '/booking': 'screen/booking/booking.html',
-  '/booking/confirm': 'screen/booking/booking-confirm.html',
-  '/booking/select': 'screen/booking/booking-select.html',
-  '/booking/select-coach': 'screen/booking/booking-select-coach.html',
+  '/coach/booking': 'screen/coach/coach-booking.html',
+  '/coach/check-in': 'screen/coach/coach-check-in.html',
+  '/coach/review': 'screen/coach/coach-review.html',
   '/login': 'screen/login/login.html',
   '/register': 'screen/login/register.html',
   '/updateprofile': 'screen/login/updateprofile.html',
@@ -789,28 +803,28 @@ var pages = {
     return __webpack_require__.e(/*! import() */ "src_index_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../src/index.js */ "./src/index.js"));
   },
   booking: function booking() {
-    return __webpack_require__.e(/*! import() */ "assets_js_booking_booking_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/booking/booking.js */ "./assets/js/booking/booking.js"));
+    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js-node_modules_date-fns_locale_th_js"), __webpack_require__.e("vendors-node_modules_date-fns_addDays_js-node_modules_date-fns_addMonths_js-node_modules_date-4cb93f"), __webpack_require__.e("assets_js_booking_booking_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/booking/booking.js */ "./assets/js/booking/booking.js"));
   },
-  'booking-confirm': function bookingConfirm() {
-    return __webpack_require__.e(/*! import() */ "assets_js_booking_confirm_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/booking/confirm.js */ "./assets/js/booking/confirm.js"));
+  'coach-booking': function coachBooking() {
+    return __webpack_require__.e(/*! import() */ "assets_js_coach_coach-booking_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/coach/coach-booking.js */ "./assets/js/coach/coach-booking.js"));
   },
-  'booking-select': function bookingSelect() {
-    return __webpack_require__.e(/*! import() */ "assets_js_booking_select_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/booking/select.js */ "./assets/js/booking/select.js"));
+  'coach-check-in': function coachCheckIn() {
+    return __webpack_require__.e(/*! import() */ "assets_js_coach_coach-check-in_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/coach/coach-check-in.js */ "./assets/js/coach/coach-check-in.js"));
   },
-  'booking-select-coach': function bookingSelectCoach() {
-    return __webpack_require__.e(/*! import() */ "assets_js_booking_select-coach_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/booking/select-coach.js */ "./assets/js/booking/select-coach.js"));
+  'coach-review': function coachReview() {
+    return __webpack_require__.e(/*! import() */ "assets_js_coach_coach-review_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/coach/coach-review.js */ "./assets/js/coach/coach-review.js"));
   },
   login: function login() {
     return __webpack_require__.e(/*! import() */ "assets_js_login_login_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/login/login.js */ "./assets/js/login/login.js"));
   },
   register: function register() {
-    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js"), __webpack_require__.e("vendors-node_modules_date-fns_addDays_js-node_modules_date-fns_addMonths_js-node_modules_date-244db3"), __webpack_require__.e("assets_js_login_register_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/login/register.js */ "./assets/js/login/register.js"));
+    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js-node_modules_date-fns_locale_th_js"), __webpack_require__.e("vendors-node_modules_date-fns_addDays_js-node_modules_date-fns_addMonths_js-node_modules_date-4cb93f"), __webpack_require__.e("assets_js_login_register_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/login/register.js */ "./assets/js/login/register.js"));
   },
   updateprofile: function updateprofile() {
-    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js"), __webpack_require__.e("vendors-node_modules_date-fns_addDays_js-node_modules_date-fns_addMonths_js-node_modules_date-244db3"), __webpack_require__.e("assets_js_login_updateprofile_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/login/updateprofile.js */ "./assets/js/login/updateprofile.js"));
+    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js-node_modules_date-fns_locale_th_js"), __webpack_require__.e("vendors-node_modules_date-fns_addDays_js-node_modules_date-fns_addMonths_js-node_modules_date-4cb93f"), __webpack_require__.e("assets_js_login_updateprofile_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/login/updateprofile.js */ "./assets/js/login/updateprofile.js"));
   },
   payment: function payment() {
-    return __webpack_require__.e(/*! import() */ "assets_js_payment_payment_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/payment/payment.js */ "./assets/js/payment/payment.js"));
+    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js-node_modules_date-fns_locale_th_js"), __webpack_require__.e("assets_js_payment_payment_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/payment/payment.js */ "./assets/js/payment/payment.js"));
   },
   proclass: function proclass() {
     return __webpack_require__.e(/*! import() */ "assets_js_proclass_proclass_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/proclass/proclass.js */ "./assets/js/proclass/proclass.js"));
@@ -819,7 +833,7 @@ var pages = {
     return __webpack_require__.e(/*! import() */ "assets_js_propack_propack_js").then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/propack/propack.js */ "./assets/js/propack/propack.js"));
   },
   topup: function topup() {
-    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js"), __webpack_require__.e("assets_js_topup_topup_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/topup/topup.js */ "./assets/js/topup/topup.js"));
+    return Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_date-fns_format_js-node_modules_date-fns_locale_th_js"), __webpack_require__.e("assets_js_topup_topup_js")]).then(__webpack_require__.bind(__webpack_require__, /*! ../../../assets/js/topup/topup.js */ "./assets/js/topup/topup.js"));
   }
 };
 function loadPageScript(scriptName) {

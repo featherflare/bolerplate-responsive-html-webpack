@@ -17,11 +17,11 @@
 /******/ 	
 /************************************************************************/
 var __webpack_exports__ = {};
-/*!*************************************!*\
-  !*** ./assets/js/booking/select.js ***!
-  \*************************************/
+/*!******************************************!*\
+  !*** ./assets/js/coach/coach-booking.js ***!
+  \******************************************/
 __webpack_require__.r(__webpack_exports__);
 
 /******/ })()
 ;
-//# sourceMappingURL=booking-select.bundle.js.map
+//# sourceMappingURL=coach-confirm.bundle.js.map

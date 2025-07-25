@@ -28,7 +28,13 @@ class NetworkService {
         throw new Error(`HTTP error! Status: ${response.status}`)
       }
 
-      return await response.json()
+      const text = await response.text()
+      if (!text) {
+        console.warn('Response body is empty')
+        return null
+      }
+
+      return JSON.parse(text)
     } catch (error) {
       console.error('POST request failed:', error)
       throw error

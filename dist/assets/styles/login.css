@@ -2,14 +2,14 @@
 :root {
   --perwidth: 1dvw;
 }
-@media (max-aspect-ratio: 9/16) {
+@media (max-aspect-ratio: 1/2.1) {
   :root {
     --perwidth: 1dvw;
   }
 }
-@media (min-aspect-ratio: 9/16) {
+@media (min-aspect-ratio: 1/2.1) {
   :root {
-    --perwidth: calc((100dvh * 9 / 16) / 100);
+    --perwidth: calc((100dvh * 1 / 2.1) / 100);
   }
 }
 
@@ -131,7 +131,7 @@
 html {
   height: 100dvh;
   width: 100dvw;
-  background-color: #9d9d9d;
+  background-color: #10183f;
 }
 
 body {
@@ -139,14 +139,14 @@ body {
   box-shadow: 0px 11px 23px 0px rgba(0, 0, 0, 0.1019607843), 0px 42px 42px 0px rgba(0, 0, 0, 0.0901960784), 0px 95px 57px 0px rgba(0, 0, 0, 0.0509803922), 0px 168px 67px 0px rgba(0, 0, 0, 0.0117647059), 0px 263px 74px 0px rgba(0, 0, 0, 0);
   min-height: 100%;
 }
-@media (max-aspect-ratio: 9/16) {
+@media (max-aspect-ratio: 1/2.1) {
   body {
     width: 100dvw;
   }
 }
-@media (min-aspect-ratio: 9/16) {
+@media (min-aspect-ratio: 1/2.1) {
   body {
-    width: 56.25dvh;
+    width: 47.619047619dvh;
     margin: 0 auto;
   }
 }
@@ -199,6 +199,64 @@ body {
   width: calc(88 * var(--perwidth) + 0px);
   border-radius: calc(6 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
   height: calc(100dvh - 27 * var(--perwidth));
+  overflow: hidden;
+  position: relative;
+}
+.containerBG .container .BG-img {
+  z-index: 0;
+  position: absolute;
+  top: auto;
+  right: calc(0 * var(--perwidth));
+  bottom: calc(-48 * var(--perwidth));
+  left: calc(0 * var(--perwidth));
+  width: calc(100 * var(--perwidth) + 0%);
+  aspect-ratio: 3/4;
+}
+.containerBG .container .BG-img .BG-img-1 {
+  z-index: 0;
+  position: absolute;
+  top: calc(-28 * var(--perwidth));
+  right: calc(0 * var(--perwidth));
+  bottom: auto;
+  left: auto;
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(20 * var(--perwidth) + 0%) calc(10 * var(--perwidth) + 0%);
+  width: calc(65 * var(--perwidth) + 0%);
+  aspect-ratio: 0.75;
+  background-image: url("/assets/images/bg-1.png");
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  mix-blend-mode: luminosity;
+}
+.containerBG .container .BG-img .BG-img-2 {
+  z-index: 0;
+  position: absolute;
+  top: calc(0 * var(--perwidth));
+  right: auto;
+  bottom: auto;
+  left: calc(0 * var(--perwidth));
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(16 * var(--perwidth) + 0%);
+  width: calc(80 * var(--perwidth) + 8 * var(--perwidth));
+  aspect-ratio: 0.75;
+  background-image: url("/assets/images/footer-bg-2.png");
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.containerBG .container .BG-img .BG-img-3 {
+  z-index: 0;
+  position: absolute;
+  top: calc(-8 * var(--perwidth));
+  right: auto;
+  bottom: auto;
+  left: calc(-6 * var(--perwidth));
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(20 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  width: calc(35 * var(--perwidth) + 0%);
+  aspect-ratio: 0.75;
+  background-image: url("/assets/images/bg-3.png");
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
 }
 
 .back-btn {

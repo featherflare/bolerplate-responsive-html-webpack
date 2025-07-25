@@ -248,7 +248,10 @@ function _initUpdateProfile() {
               return _ref2.apply(this, arguments);
             };
           }());
-        case 33:
+          inputButtonLayout.addEventListener('click', function () {
+            popToLogin();
+          });
+        case 34:
         case "end":
           return _context3.stop();
       }
@@ -501,7 +504,12 @@ function _initProfile() {
               }
             }, _callee5);
           })));
-        case 47:
+          console.log(inputButtonLayout);
+          inputButtonLayout.disabled = false;
+          inputButtonLayout.addEventListener('click', function () {
+            popToLogin();
+          });
+        case 50:
         case "end":
           return _context6.stop();
       }
@@ -688,9 +696,7 @@ function _loadProfile() {
           _context9.prev = 12;
           _context9.t0 = _context9["catch"](3);
           console.error('Login failed:', _context9.t0);
-          (0,_util_router_js__WEBPACK_IMPORTED_MODULE_3__.push)({
-            route: '/login'
-          });
+          popToLogin();
         case 16:
         case "end":
           return _context9.stop();
@@ -709,6 +715,11 @@ function popToHome() {
   (0,_util_router_js__WEBPACK_IMPORTED_MODULE_3__.push)({
     route: '/',
     replace: true
+  });
+}
+function popToLogin() {
+  (0,_util_router_js__WEBPACK_IMPORTED_MODULE_3__.push)({
+    route: '/login'
   });
 }
 window.addEventListener('DOMContentLoaded', /*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
@@ -796,6 +807,66 @@ var Alert = /*#__PURE__*/function () {
     }
   }]);
 }();
+
+
+/***/ }),
+
+/***/ "./node_modules/date-fns/isSameMonth.js":
+/*!**********************************************!*\
+  !*** ./node_modules/date-fns/isSameMonth.js ***!
+  \**********************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   isSameMonth: () => (/* binding */ isSameMonth)
+/* harmony export */ });
+/* harmony import */ var _lib_normalizeDates_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./_lib/normalizeDates.js */ "./node_modules/date-fns/_lib/normalizeDates.js");
+
+
+/**
+ * The {@link isSameMonth} function options.
+ */
+
+/**
+ * @name isSameMonth
+ * @category Month Helpers
+ * @summary Are the given dates in the same month (and year)?
+ *
+ * @description
+ * Are the given dates in the same month (and year)?
+ *
+ * @param laterDate - The first date to check
+ * @param earlierDate - The second date to check
+ * @param options - An object with options
+ *
+ * @returns The dates are in the same month (and year)
+ *
+ * @example
+ * // Are 2 September 2014 and 25 September 2014 in the same month?
+ * const result = isSameMonth(new Date(2014, 8, 2), new Date(2014, 8, 25))
+ * //=> true
+ *
+ * @example
+ * // Are 2 September 2014 and 25 September 2015 in the same month?
+ * const result = isSameMonth(new Date(2014, 8, 2), new Date(2015, 8, 25))
+ * //=> false
+ */
+function isSameMonth(laterDate, earlierDate, options) {
+  const [laterDate_, earlierDate_] = (0,_lib_normalizeDates_js__WEBPACK_IMPORTED_MODULE_0__.normalizeDates)(
+    options?.in,
+    laterDate,
+    earlierDate,
+  );
+  return (
+    laterDate_.getFullYear() === earlierDate_.getFullYear() &&
+    laterDate_.getMonth() === earlierDate_.getMonth()
+  );
+}
+
+// Fallback for modularized imports:
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (isSameMonth);
 
 
 /***/ })

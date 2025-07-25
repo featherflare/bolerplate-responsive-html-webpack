@@ -159,4 +159,127 @@
       }
     }
   }
+
+  .payment-QR {
+    position: relative;
+    @include height(-6, 100%);
+    @include flex(space-between, center);
+    flex-direction: column;
+    @include padding4(0, 0, 6, 0);
+    .payment-QR-top {
+      width: 100%;
+      .payment-QR-img {
+        margin-left: auto;
+        margin-right: auto;
+        @include width(80);
+        @include backgroundimg(
+          1,
+          '/assets/images/arrowleft.svg',
+          0% 50%,
+          cover
+        );
+      }
+      .payment-QR-header {
+        @extend .prompt-medium;
+        @include fontstyle(4.5, $textread-color, center, 1.5);
+        @include padding4(0, 0, 0, 0);
+      }
+      .payment-QR-text {
+        @extend .prompt-medium;
+        @include fontstyle(4, $textread-color, center, 1);
+        @include padding4(0, 0, 3, 0);
+      }
+      .payment-QR-amount {
+        @extend .prompt-medium;
+        @include fontstyle(6.5, $textread-color, center, 1);
+        @include padding4(0, 0, 3, 0);
+      }
+      .payment-QR-expire {
+        @extend .prompt-light;
+        @include fontstyle(4, $textread-color, center, 1);
+        @include padding4(0, 0, 3, 0);
+      }
+      .payment-QR-btn {
+        @include border-radius(10);
+        @include flex(center, center, 2.5);
+        @extend .prompt-semibold;
+        @include fontstyle(4.5, $primary-color, right, 1);
+        margin-top: calc(4 * var(--perwidth));
+        margin-left: auto;
+        margin-right: auto;
+        width: min-content;
+        word-wrap: normal;
+        white-space: nowrap;
+        @include padding2(3.5, 9);
+        background-color: $primary-color;
+        box-shadow: $button-shadow;
+        color: #fff;
+      }
+    }
+    .payment-QR-bottom {
+      position: relative;
+      @include width(0, 100%);
+      .payment-QR-card {
+        @include width(-20, 100%);
+        background-color: $textread-light-color;
+        @include border(0.25, $border-color);
+        @include border-radius(4);
+        @include padding4(3, 10, 7, 10);
+        @include margin4(0, 0, 5, 0);
+        box-shadow: $button-shadow;
+        @extend .prompt-light;
+        @include fontstyle(4.5, $textread-medium-color, left, 1.5);
+        .payment-QR-card-row {
+          @include fontstyle(4.5, $textread-color, left, 1.5);
+          @include flex(space-between, flex-start, 4);
+        }
+        .payment-QR-card-col {
+          @include fontstyle(4.5, $textread-color, left, 2.5);
+          @extend .prompt-medium;
+          white-space: wrap;
+          word-wrap: normal;
+          .payment-QR-card-icon {
+            @include width(2.5);
+            @include backgroundimg(
+              1/8,
+              '/assets/images/arrowscan.svg',
+              0% 0%,
+              contain
+            );
+          }
+          .payment-QR-card-step-text {
+            @include fontstyle(3.5, $textread-color, center, 1.5);
+          }
+          .payment-QR-card-step-icon {
+            @include fontstyle(4, $textread-color, right, 1.5);
+            margin-left: auto;
+            margin-right: auto;
+            @include width(7.5);
+            @include backgroundimg(
+              1,
+              '/assets/images/mobile.svg',
+              0% 50%,
+              contain
+            );
+            &.img-2 {
+              @include backgroundimg(
+                1,
+                '/assets/images/scan.svg',
+                0% 50%,
+                contain
+              );
+            }
+            &.img-3 {
+              @include backgroundimg(
+                1,
+                '/assets/images/qrimg.svg',
+                0% 50%,
+                contain
+              );
+            }
+          }
+        }
+      }
+    }
+  }
 }
