@@ -97,6 +97,8 @@ function initQRGen({ qrData }) {
       amount: `${currencyConvert(qrData.amount)} บาท`,
       expireTime: `คิวอาร์นี้มีอายุถึง ${formatThaiDateTime({ input: qrData.expireDate })}`,
       payTo: `${qrData.payto}`,
+      bgColor: `${qrData.bgColor ?? '#10183f'}`,
+      header: `${qrData.header ?? '/assets/images/appicon.svg'}`,
     })
 
     snapImg

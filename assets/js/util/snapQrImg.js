@@ -115,6 +115,7 @@ export default class SnapQRImage {
   loadImages() {
     this.imagePaths.forEach((src, index) => {
       const img = new Image()
+      img.crossOrigin = 'anonymous'
       img.onload = () => {
         this.loadedImages[index] = img
         this.loadedCount++
@@ -332,11 +333,11 @@ export default class SnapQRImage {
   }
 
   downloadCanvas() {
+    this.body.removeChild(this.canvas)
     const link = document.createElement('a')
     link.href = this.canvas.toDataURL('image/png')
     link.download = 'my-canvas.png'
     link.click()
-    this.body.removeChild(this.canvas)
   }
 
   drawText() {
