@@ -192,7 +192,7 @@ function renderLocation() {
             <div class="location-img"><img src="${loCon.bgImage}"/></div>
             <div class="location-icon"><img src="${loCon.logo}"/></div>
             <div class="location-text location-name">${loCon.name}</div>
-            <div class="location-text">${loCon.address}</div>
+            <div class="location-text">${loCon.address ?? ' '}</div>
             </div>`
       )
       .join('')
@@ -492,15 +492,10 @@ function initBooking() {
   const valCourt = selectCourt.querySelector('.button')
 
   if (
-    Storage.profileData.currentLocation != null &&
-    Storage.profileData.currentLocation != ''
+    Storage.profileData.currentLocation.locId != null &&
+    Storage.profileData.currentLocation.locId != ''
   ) {
-    const selectedLo = locationCon.find(
-      (lo) => lo.locId === Storage.profileData.currentLocation
-    )
-    console.log(selectedLo)
-    selectedLocation = selectedLo
-    selectLocation.innerHTML = `<div><span class="location-icon"></span>  ${selectedLo.name}</div>`
+    selectLocation.innerHTML = `<div><span class="location-icon"></span>  ${Storage.profileData.currentLocation.name}</div>`
   }
 
   selectLocation.addEventListener('click', () => {
@@ -620,7 +615,7 @@ async function loadStaticVal() {
     locationCon = response
     if (locationCon && Array.isArray(locationCon)) {
       const selectedLo = locationCon.find(
-        (lo) => lo.locId === Storage.profileData.currentLocation
+        (lo) => lo.locId === Storage.profileData.currentLocation.locId
       )
       console.log(selectedLo)
       selectedLocation = selectedLo
@@ -651,15 +646,18 @@ async function loadStaticVal() {
   try {
     let param
     if (
-      Storage.profileData.currentLocation != null &&
-      Storage.profileData.currentLocation != ''
+      Storage.profileData.currentLocation.locId != null &&
+      Storage.profileData.currentLocation.locId != ''
     ) {
       param = NetworkAPI.queryStringFromJson({
-        locId: Storage.profileData.currentLocation,
+        locId: Storage.profileData.currentLocation.locId,
       })
     }
     const response = await service.getMethod({
-      api: NetworkAPI.getCourt + param ?? '',
+      api:
+        param != '' && param != null
+          ? NetworkAPI.getCourt + param
+          : NetworkAPI.getCourt,
       header: { Authorization: `bearer ${accessToken}` },
     })
     console.log('Response:', response)

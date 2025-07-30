@@ -1,1 +1,419 @@
 @import 'global';
+
+.container {
+  position: relative;
+  overflow: hidden;
+
+  .coach-booking-list-book {
+    @include height(-12, 100%);
+    @include padding4(6, 0, 6, 0);
+    position: relative;
+    .coach-booking-list-book-header {
+      @extend .prompt-medium;
+      @include fontstyle(4.5, $textread-color, center, 1.5);
+      @include padding4(0, 0, 3, 0);
+      border-bottom: calc((0.25 * var(--perwidth))) dashed $border-color;
+    }
+    .coach-booking-list-book-select-all {
+      @extend .prompt-medium;
+      @include fontstyle(3.5, $textread-color, right, 1.5);
+      @include padding2(4, 0);
+    }
+    .coach-booking-list-book-list {
+      overflow-y: auto;
+      overflow-x: hidden;
+      max-height: calc(100% - var(--perwidth) * (12 + 8 + 36));
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+    .coach-booking-list-book-btn {
+      @include margin4(5, 0, 0, 0);
+      @include border-radius(10);
+      @include flex(center, center, 2.5);
+      @extend .prompt-semibold;
+      @include fontstyle(4.5, $primary-color, center, 1);
+      margin-top: calc(4 * var(--perwidth));
+      margin-left: auto;
+      margin-right: auto;
+      width: min-content;
+      word-wrap: normal;
+      white-space: nowrap;
+      @include padding2(3.5, 6);
+      background-color: $primary-color;
+      box-shadow: $button-shadow;
+      color: #fff;
+      &.fit {
+        @include absolute(auto, auto, 6);
+        @include width(-12, 100%);
+      }
+    }
+    display: none;
+  }
+
+  .coach-booking-book-user {
+    @extend .prompt-regular;
+    @include fontstyle(4, $textread-color, left, 1.5);
+    position: relative;
+    @include height(-16, 100%);
+    @include flex(space-between, center);
+    flex-direction: column;
+    @include padding4(6, 0, 10, 0);
+    .coach-booking-book-user-top {
+      position: relative;
+      @include height(-16, 100%);
+      .coach-booking-book-user-coach-profile {
+        position: relative;
+        @include flex(center, center, 5);
+        @include margin4(0, 0, 6, 0);
+        .coach-booking-book-user-coach-profile-img {
+          @include width(20);
+          @include height(20);
+          @include border-radius(100);
+          background-color: #fff;
+          @include border(0.3, $border-color);
+          box-shadow: $img-shadow;
+          @include backgroundimg(
+            1,
+            '/assets/images/arrowleft.svg',
+            0% 50%,
+            contain
+          );
+        }
+        .coach-booking-book-user-coach-profile-detail {
+          position: relative;
+          @extend .prompt-semibold;
+          .coach-booking-book-user-coach-profile-name {
+            @extend .prompt-light;
+            @include fontstyle(4.5, $textread-color, left, 1.15);
+          }
+          .coach-booking-book-user-gap {
+            @include height(4);
+            @include padding2(2.5, 2);
+          }
+          .coach-booking-book-user-coach-profile-review {
+            position: relative;
+            @include height(4);
+            @include padding2(0, 2);
+            @include margin4(1, 0, 0, 0);
+            @include border-radius(100);
+            background-color: $border-color;
+            @include flex(center, center);
+            .coach-booking-book-user-coach-profile-review-star {
+              @include height(4);
+              @include width(4);
+              @include backgroundimg(
+                1,
+                '/assets/images/star.svg',
+                0% 0%,
+                contain
+              );
+              &.half {
+                @include height(4);
+                @include width(2);
+                @include margin4(0, 2, 0, 0);
+                @include backgroundimg(
+                  0.5,
+                  '/assets/images/star.svg',
+                  0% 0%,
+                  cover
+                );
+              }
+            }
+          }
+          .coach-booking-book-user-coach-profile-position {
+            @include width(6.75);
+            @include border-radius(100);
+            background-color: $primary-color;
+            @include fontstyle(4.5, #fff, center, 1.5);
+          }
+        }
+        .coach-booking-book-user-coach-profile-divider {
+          @extend .prompt-light;
+          @include fontstyle(0.5, $placeholder-color, center, 22);
+          @include width(0.5);
+          @include height(9);
+          background-color: $placeholder-color;
+        }
+      }
+      .coach-booking-book-user-form {
+        overflow-y: auto;
+        overflow-x: hidden;
+        max-height: calc(100% - var(--perwidth) * (12 + 8 + 7));
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        &::-webkit-scrollbar {
+          display: none;
+        }
+        .input-box {
+          flex-direction: column;
+          @include flex(space-between, start);
+          @include margin4(0, 0, 4, 0);
+          &.require {
+            .input-label::after {
+              content: '*';
+              @include fontstyle(3.5, $red-color, left, 1);
+              @include padding4(0, 0, 0, 2);
+            }
+          }
+          .input-label {
+            @extend .prompt-semibold;
+            @include margin4(0, 0, 2, 0);
+          }
+          .input-field {
+            @include fontstyle(3.5, $textread-color, left, 1);
+            outline: none;
+            @include border(0.3, $border-color);
+            @include padding1(3);
+            @include width(82);
+            @include border-radius(2.5);
+            &::placeholder {
+              color: $textread-medium-color;
+            }
+          }
+
+          &.readonly {
+            .input-field:read-only {
+              background-color: $border-color;
+              cursor: not-allowed;
+            }
+          }
+
+          &.date {
+            position: relative;
+
+            .date-icon,
+            .time-icon {
+              @include absolute(auto, 3, -0.5);
+              transform: translateY(-50%);
+              @include height(6);
+              @include width(6);
+              pointer-events: none;
+            }
+            .time-icon {
+              @include absolute(auto, 2, -2);
+              @include height(7);
+              @include width(7);
+              filter: invert(91%) sepia(1%) saturate(3%) hue-rotate(343deg)
+                brightness(81%) contrast(87%);
+            }
+
+            input[type='date'] {
+              -webkit-appearance: none;
+              appearance: none;
+              &::-webkit-calendar-picker-indicator {
+                opacity: 0;
+                display: none;
+                -webkit-appearance: none;
+              }
+
+              &::-webkit-inner-spin-button,
+              &::-webkit-clear-button {
+                display: none;
+              }
+
+              &::-moz-calendar-picker-indicator {
+                display: none;
+              }
+              &::placeholder {
+                color: $textread-medium-color;
+              }
+            }
+          }
+          &.require {
+            p::after {
+              content: '*';
+              @include fontstyle(3.5, $red-color, left, 1);
+              @include padding4(0, 0, 0, 2);
+            }
+          }
+          p {
+            @extend .prompt-semibold;
+            @include margin4(0, 0, 4, 0);
+          }
+
+          .court-list {
+            @include width(88);
+            @include flex(center, center, 2);
+            .label {
+              @include border-radius(10);
+              @include fontstyle(3.5, #fff, center, 1);
+              @include padding2(3, 4);
+              background-color: $placeholder-color;
+              width: min-content;
+              word-wrap: normal;
+              white-space: nowrap;
+            }
+            .check {
+              display: none;
+              &:checked + .label {
+                background-color: $primary-color;
+              }
+            }
+          }
+        }
+      }
+    }
+    .coach-booking-book-user-btn {
+      @include margin4(0, 0, 0, 0);
+      @include border-radius(10);
+      @include flex(center, center, 2.5);
+      @extend .prompt-semibold;
+      @include fontstyle(4.5, $primary-color, center, 1);
+      margin-left: auto;
+      margin-right: auto;
+      width: min-content;
+      word-wrap: normal;
+      white-space: nowrap;
+      @include padding2(3.5, 6);
+      background-color: $primary-color;
+      box-shadow: $button-shadow;
+      color: #fff;
+    }
+
+    display: none;
+  }
+
+  .coach-booking-book-suggest {
+    position: relative;
+    @include height(0, 100%);
+    .coach-booking-book-suggest-container {
+      position: relative;
+      .coach-booking-book-suggest-header {
+        @extend .prompt-semibold;
+        @include fontstyle(4.5, $textread-color, center, 1);
+        @include padding4(7, 0, 5, 0);
+      }
+      .coach-booking-book-suggest-select-all {
+        @extend .prompt-medium;
+        @include fontstyle(3.5, $textread-color, right, 1.5);
+        @include padding2(4, 0);
+      }
+      .coach-booking-book-suggest-list {
+        @include height(126, 0.1px);
+        overflow: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        &::-webkit-scrollbar {
+          display: none;
+        }
+        @include padding4(0, 0, 3, 0);
+        .coach-booking-book-suggest-group {
+          @include padding4(0, 0, 3, 0);
+          .coach-booking-book-suggest-group-header {
+            @include flex(center, center);
+            @include fontstyle(4, $textread-medium-color, center, 1);
+            @include padding4(0, 0, 2, 0);
+            &::before {
+              content: '';
+              display: inline-block;
+              @include height(6);
+              @include width(6);
+              @include backgroundimg(
+                1,
+                '/assets/images/location.svg',
+                0% -50%,
+                contain
+              );
+            }
+          }
+        }
+      }
+    }
+    .coach-booking-book-suggest-bottom {
+      @include absolute(auto, auto, 0, -6);
+      @include height(28);
+      @include width(88);
+      background-color: $placeholder-color;
+      @include padding2(8, 6);
+      .book-card-single-row {
+        @include margin4(4, 0, 3, 0);
+      }
+    }
+    .coach-booking-book-suggest-select-btn {
+      @include margin4(5, 0, 0, 0);
+      @include border-radius(10);
+      @include flex(center, center, 2.5);
+      @extend .prompt-semibold;
+      @include fontstyle(4.5, $primary-color, center, 1);
+      margin-top: calc(4 * var(--perwidth));
+      margin-left: auto;
+      margin-right: auto;
+      width: min-content;
+      word-wrap: normal;
+      white-space: nowrap;
+      @include padding2(3.5, 12);
+      background-color: $primary-color;
+      box-shadow: $button-shadow;
+      color: #fff;
+    }
+    display: none;
+  }
+
+  .coach-booking-summary-book {
+    position: relative;
+    @include height(-16, 100%);
+    @include flex(space-between, center);
+    flex-direction: column;
+    @include padding2(8, 0);
+    .coach-booking-summary-top {
+      @include width(0, 100%);
+      .coach-booking-summary-list {
+        @include width(0, 100%);
+      }
+    }
+    .coach-booking-summary-bottom {
+      @include width(88);
+      @include absolute(auto, auto, 8);
+      .coach-booking-summary-col {
+        @include width(-10, 100%);
+        background-color: $textread-light-color;
+        @include border(0.25, $border-color);
+        @include border-radius(4);
+        @include padding4(3, 5, 10, 5);
+        @include margin4(0, 0, 5, 0);
+        box-shadow: $button-shadow;
+        @extend .prompt-light;
+        @include fontstyle(4.5, $textread-medium-color, left, 1.5);
+        .coach-booking-summary-row {
+          @include fontstyle(4.5, $textread-color, left, 1.5);
+          @include flex(space-between, flex-start);
+          .coach-booking-summary-header {
+            @extend .prompt-medium;
+            @include fontstyle(4.5, $textread-color, left, 2);
+          }
+          .coach-booking-summary-amount {
+            @extend .prompt-semibold;
+            @include fontstyle(6.5, $primary-color, right, 1.5);
+          }
+          .coach-booking-summary-text {
+            @include fontstyle(4, $textread-color, left, 1.5);
+          }
+        }
+      }
+      .coach-booking-summary-btn {
+        @include absolute(auto, auto, 0);
+        @include flex(center, center, 2.5);
+        @include border-radius(10);
+        @extend .prompt-medium;
+        @include fontstyle(4.5, $primary-color, right, 1);
+        margin-top: calc(4 * var(--perwidth));
+        @include width(78.5);
+        margin-left: auto;
+        margin-right: auto;
+        word-wrap: normal;
+        white-space: nowrap;
+        @include padding2(3.5, 5);
+        background-color: $primary-color;
+        box-shadow: $button-shadow;
+        color: #fff;
+        &.later {
+          background-color: $placeholder-color;
+        }
+      }
+    }
+    // display: none;
+  }
+}
