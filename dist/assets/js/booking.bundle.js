@@ -436,7 +436,8 @@ function renderLocation() {
     var end = start + locationsPerPage;
     var pageData = locationCon.slice(start, end);
     page.innerHTML = pageData.map(function (loCon, idx) {
-      return "\n            <div class=\"location-box\" data-index=\"".concat(i * locationsPerPage + idx, "\">\n            <div class=\"location-img\"><img src=\"").concat(loCon.bgImage, "\"/></div>\n            <div class=\"location-icon\"><img src=\"").concat(loCon.logo, "\"/></div>\n            <div class=\"location-text location-name\">").concat(loCon.name, "</div>\n            <div class=\"location-text\">").concat(loCon.address, "</div>\n            </div>");
+      var _loCon$address;
+      return "\n            <div class=\"location-box\" data-index=\"".concat(i * locationsPerPage + idx, "\">\n            <div class=\"location-img\"><img src=\"").concat(loCon.bgImage, "\"/></div>\n            <div class=\"location-icon\"><img src=\"").concat(loCon.logo, "\"/></div>\n            <div class=\"location-text location-name\">").concat(loCon.name, "</div>\n            <div class=\"location-text\">").concat((_loCon$address = loCon.address) !== null && _loCon$address !== void 0 ? _loCon$address : ' ', "</div>\n            </div>");
     }).join('');
     wrapper.appendChild(page);
     var dot = document.createElement('span');
@@ -703,13 +704,8 @@ function initBooking() {
   var valDate = selectDate.querySelector('.button');
   var valTime = selectTime.querySelector('.button');
   var valCourt = selectCourt.querySelector('.button');
-  if (_util_storage_js__WEBPACK_IMPORTED_MODULE_2__["default"].profileData.currentLocation != null && _util_storage_js__WEBPACK_IMPORTED_MODULE_2__["default"].profileData.currentLocation != '') {
-    var selectedLo = locationCon.find(function (lo) {
-      return lo.locId === _util_storage_js__WEBPACK_IMPORTED_MODULE_2__["default"].profileData.currentLocation;
-    });
-    console.log(selectedLo);
-    selectedLocation = selectedLo;
-    selectLocation.innerHTML = "<div><span class=\"location-icon\"></span>  ".concat(selectedLo.name, "</div>");
+  if (_util_storage_js__WEBPACK_IMPORTED_MODULE_2__["default"].profileData.currentLocation.locId != null && _util_storage_js__WEBPACK_IMPORTED_MODULE_2__["default"].profileData.currentLocation.locId != '') {
+    selectLocation.innerHTML = "<div><span class=\"location-icon\"></span>  ".concat(_util_storage_js__WEBPACK_IMPORTED_MODULE_2__["default"].profileData.currentLocation.name, "</div>");
   }
   selectLocation.addEventListener('click', function () {
     calendarContainer.classList.remove('show');
@@ -826,7 +822,7 @@ function loadStaticVal() {
 }
 function _loadStaticVal() {
   _loadStaticVal = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-    var accessToken, service, response, selectedLo, _response, _ref4, param, _response2;
+    var accessToken, service, response, selectedLo, _response, param, _response2;
     return _regeneratorRuntime().wrap(function _callee3$(_context3) {
       while (1) switch (_context3.prev = _context3.next) {
         case 0:
@@ -848,7 +844,7 @@ function _loadStaticVal() {
           locationCon = response;
           if (locationCon && Array.isArray(locationCon)) {
             selectedLo = locationCon.find(function (lo) {
-              return lo.locId === _util_storage_js__WEBPACK_IMPORTED_MODULE_2__["default"].profileData.currentLocation;
+              return lo.locId === _util_storage_js__WEBPACK_IMPORTED_MODULE_2__["default"].profileData.currentLocation.locId;
             });
             console.log(selectedLo);
             selectedLocation = selectedLo;
@@ -887,14 +883,14 @@ function _loadStaticVal() {
           pushToLogin();
         case 27:
           _context3.prev = 27;
-          if (_util_storage_js__WEBPACK_IMPORTED_MODULE_2__["default"].profileData.currentLocation != null && _util_storage_js__WEBPACK_IMPORTED_MODULE_2__["default"].profileData.currentLocation != '') {
+          if (_util_storage_js__WEBPACK_IMPORTED_MODULE_2__["default"].profileData.currentLocation.locId != null && _util_storage_js__WEBPACK_IMPORTED_MODULE_2__["default"].profileData.currentLocation.locId != '') {
             param = _api_networkapi_js__WEBPACK_IMPORTED_MODULE_0__["default"].queryStringFromJson({
-              locId: _util_storage_js__WEBPACK_IMPORTED_MODULE_2__["default"].profileData.currentLocation
+              locId: _util_storage_js__WEBPACK_IMPORTED_MODULE_2__["default"].profileData.currentLocation.locId
             });
           }
           _context3.next = 31;
           return service.getMethod({
-            api: (_ref4 = _api_networkapi_js__WEBPACK_IMPORTED_MODULE_0__["default"].getCourt + param) !== null && _ref4 !== void 0 ? _ref4 : '',
+            api: param != '' && param != null ? _api_networkapi_js__WEBPACK_IMPORTED_MODULE_0__["default"].getCourt + param : _api_networkapi_js__WEBPACK_IMPORTED_MODULE_0__["default"].getCourt,
             header: {
               Authorization: "bearer ".concat(accessToken)
             }

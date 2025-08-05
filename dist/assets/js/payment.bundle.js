@@ -320,13 +320,16 @@ function initQRGen(_ref2) {
     input: qrData.expireDate
   }));
   paymentQRBtn.addEventListener('click', function () {
+    var _qrData$bgColor, _qrData$header;
     var snapImg = new _util_snapQrImg_js__WEBPACK_IMPORTED_MODULE_6__["default"]({
       qrImg: "data:image/png;base64,".concat(qrData.qrImage),
       amount: "".concat((0,_util_math_js__WEBPACK_IMPORTED_MODULE_5__.currencyConvert)(qrData.amount), " \u0E1A\u0E32\u0E17"),
       expireTime: "\u0E04\u0E34\u0E27\u0E2D\u0E32\u0E23\u0E4C\u0E19\u0E35\u0E49\u0E21\u0E35\u0E2D\u0E32\u0E22\u0E38\u0E16\u0E36\u0E07 ".concat((0,_util_math_js__WEBPACK_IMPORTED_MODULE_5__.formatThaiDateTime)({
         input: qrData.expireDate
       })),
-      payTo: "".concat(qrData.payto)
+      payTo: "".concat(qrData.payto),
+      bgColor: "".concat((_qrData$bgColor = qrData.bgColor) !== null && _qrData$bgColor !== void 0 ? _qrData$bgColor : '#10183f'),
+      header: "".concat((_qrData$header = qrData.header) !== null && _qrData$header !== void 0 ? _qrData$header : '/assets/images/appicon.svg')
     });
     snapImg;
   });
@@ -913,6 +916,7 @@ var SnapQRImage = /*#__PURE__*/function () {
       var _this = this;
       this.imagePaths.forEach(function (src, index) {
         var img = new Image();
+        img.crossOrigin = 'anonymous';
         img.onload = function () {
           _this.loadedImages[index] = img;
           _this.loadedCount++;
@@ -992,11 +996,11 @@ var SnapQRImage = /*#__PURE__*/function () {
   }, {
     key: "downloadCanvas",
     value: function downloadCanvas() {
+      this.body.removeChild(this.canvas);
       var link = document.createElement('a');
       link.href = this.canvas.toDataURL('image/png');
       link.download = 'my-canvas.png';
       link.click();
-      this.body.removeChild(this.canvas);
     }
   }, {
     key: "drawText",

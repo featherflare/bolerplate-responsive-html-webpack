@@ -14,6 +14,32 @@
     @include load-app-icon;
   }
 
+  .update-profile-row {
+    @include flex(space-between, flex-start);
+    @include margin4(0, 0, 5, 0);
+    .update-profile-btn {
+      .icon {
+        display: block;
+        @include padding1(4);
+        @include height(8);
+        @include width(8);
+        @include backgroundimg(1, '/assets/images/bar.svg', 50% 50%, contain);
+      }
+      @include border-radius(10);
+      @include flex(center, center, 2.5);
+      @extend .prompt-medium;
+      @include fontstyle(4, $primary-color, center, 1);
+      margin-top: calc(4 * var(--perwidth));
+      width: min-content;
+      word-wrap: normal;
+      white-space: nowrap;
+      @include padding2(2, 6);
+      background-color: $primary-color;
+      box-shadow: $button-shadow;
+      color: #fff;
+    }
+  }
+
   .edit-profile {
     cursor: pointer;
     @extend .prompt-semibold;

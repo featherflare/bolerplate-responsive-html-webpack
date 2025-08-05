@@ -8,6 +8,8 @@ module.exports = {
   entry: {
     main: './src/index.js', // Entry point
     booking: './assets/js/booking/booking.js',
+    'booking-history': './assets/js/booking/booking-history.js',
+    'booking-with-coach': './assets/js/booking/booking-with-coach.js',
     'coach-confirm': './assets/js/coach/coach-booking.js',
     'coach-select': './assets/js/coach/coach-check-in.js',
     'coach-select-coach': './assets/js/coach/coach-review.js',
@@ -15,6 +17,7 @@ module.exports = {
     register: './assets/js/login/register.js',
     updateprofile: './assets/js/login/updateprofile.js',
     payment: './assets/js/payment/payment.js',
+    'payment-history': './assets/js/payment/payment-history.js',
     proclass: './assets/js/proclass/proclass.js',
     propack: './assets/js/propack/propack.js',
     topup: './assets/js/topup/topup.js',
@@ -37,6 +40,14 @@ module.exports = {
         { from: /^\/updateprofile$/, to: '/screen/login/updateprofile.html' },
         { from: /^\/booking$/, to: '/screen/booking/booking.html' },
         {
+          from: /^\/booking\/history$$/,
+          to: '/screen/booking/booking-history.html',
+        },
+        {
+          from: /^\/booking\/coach$$/,
+          to: '/screen/booking/booking-with-coach.html',
+        },
+        {
           from: /^\/coach\/booking$/,
           to: '/screen/coach/coach-booking.html',
         },
@@ -49,6 +60,10 @@ module.exports = {
           to: '/screen/coach/coach-review.html',
         },
         { from: /^\/payment$/, to: '/screen/payment/payment.html' },
+        {
+          from: /^\/payment\/history$$/,
+          to: '/screen/payment/payment-history.html',
+        },
         { from: /^\/proclass$/, to: '/screen/proclass/proclass.html' },
         { from: /^\/propack$/, to: '/screen/propack/propack.html' },
         { from: /^\/topup$/, to: '/screen/topup/topup.html' },
@@ -105,6 +120,18 @@ module.exports = {
       chunks: ['booking'],
     }),
     new HtmlWebpackPlugin({
+      filename: 'screen/booking/booking-history.html',
+      template: 'src/screen/booking/booking-history.html',
+      favicon: 'src/favicon.ico',
+      chunks: ['booking-history'],
+    }),
+    new HtmlWebpackPlugin({
+      filename: 'screen/booking/booking-with-coach.html',
+      template: 'src/screen/booking/booking-with-coach.html',
+      favicon: 'src/favicon.ico',
+      chunks: ['booking-with-coach'],
+    }),
+    new HtmlWebpackPlugin({
       filename: 'screen/coach/coach-booking.html',
       template: 'src/screen/coach/coach-booking.html',
       favicon: 'src/favicon.ico',
@@ -145,6 +172,12 @@ module.exports = {
       template: 'src/screen/payment/payment.html',
       favicon: 'src/favicon.ico',
       chunks: ['payment'],
+    }),
+    new HtmlWebpackPlugin({
+      filename: 'screen/payment/payment-history.html',
+      template: 'src/screen/payment/payment-history.html',
+      favicon: 'src/favicon.ico',
+      chunks: ['payment-history'],
     }),
     new HtmlWebpackPlugin({
       filename: 'screen/proclass/proclass.html',
