@@ -53,6 +53,7 @@ $img-shadow:
   0px 15px 9px 0px #0000000d,
   0px 26px 10px 0px #00000003,
   0px 41px 11px 0px #00000000;
+$card-shadow: 0px 4px 0px 0px #0000000d;
 
 // Font Theme //
 @mixin prompt($font-weight, $font-style) {
@@ -465,6 +466,7 @@ body {
   @include border-radius(4);
   &.select {
     background-color: $textread-light-color;
+    box-shadow: $card-shadow;
     .book-card-2-row-close {
       @include width(0);
       @include absolute(2.5, 2.5);
