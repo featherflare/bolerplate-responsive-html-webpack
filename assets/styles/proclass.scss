@@ -48,6 +48,7 @@
           background-color: #fff;
           @include border(0.25, $border-color);
           @include border-radius(4);
+          box-shadow: $card2-shadow;
           .proclass-card-divider {
             border-bottom: calc((0.25 * var(--perwidth))) dashed $border-color;
           }

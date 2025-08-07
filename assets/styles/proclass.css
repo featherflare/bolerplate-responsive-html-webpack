@@ -503,6 +503,7 @@ body {
   background-color: #fff;
   border: calc(0.25 * var(--perwidth)) solid #dddddd;
   border-radius: calc(4 * var(--perwidth) + 0%);
+  box-shadow: 0px 8px 4px 0px rgba(0, 0, 0, 0.0509803922);
 }
 .containerBG .container .proclass-container .proclass-list .proclass-card .proclass-card-divider {
   border-bottom: calc(0.25 * var(--perwidth)) dashed #dddddd;
