@@ -1,0 +1,150 @@
+@import 'global';
+
+.containerBG {
+  @include border-radius4(0, 0, 6, 6);
+  .appbar {
+    .appbar-action {
+      @include backgroundimg(
+        1,
+        '/assets/images/notification.svg',
+        0% calc(1 * var(--perwidth)),
+        contain
+      );
+    }
+  }
+
+  .container {
+    position: relative;
+    overflow: hidden;
+    .proclass-container {
+      position: relative;
+      overflow: hidden;
+      @include padding4(8, 0, 0, 0);
+      .proclass-header {
+        @extend .prompt-medium;
+        @include fontstyle(4.5, $textread-color, center, 1.5);
+        @include padding4(0, 0, 3, 0);
+        border-bottom: calc((0.25 * var(--perwidth))) dashed $border-color;
+      }
+      .proclass-list {
+        @include padding4(6, 0, 0, 0);
+        height: 79dvh;
+        overflow: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        &::-webkit-scrollbar {
+          display: none;
+        }
+        @include flex(flex-start, center, 3);
+        flex-wrap: wrap;
+        .proclass-card {
+          overflow: hidden;
+          @include width(42);
+          position: relative;
+          @include border-radius(4);
+          @include margin4(0, 0, 5, 0);
+          @extend .prompt-light;
+          @include fontstyle(4, $textread-color, left, 1.5);
+          background-color: #fff;
+          @include border(0.25, $border-color);
+          @include border-radius(4);
+          .proclass-card-divider {
+            border-bottom: calc((0.25 * var(--perwidth))) dashed $border-color;
+          }
+          .proclass-card-head {
+            .proclass-card-head-profile-flag {
+              @include border-radius(4);
+              @include backgroundimg(
+                3,
+                '/assets/images/home-bg.png',
+                50% 50%,
+                cover
+              );
+            }
+            .proclass-card-head-profile-img {
+              @include backgroundimg(
+                1,
+                '/assets/images/default-profile.png',
+                50% 50%,
+                cover
+              );
+              @include border-radius(100);
+              @include width(15);
+              margin: calc((-7.5 * var(--perwidth))) auto 0 auto;
+              box-shadow: $img-shadow;
+            }
+          }
+          .proclass-card-text {
+            @include padding4(0, 2, 0, 2);
+            @include fontstyle(2.5, $textread-color, center, 1.5);
+            .proclass-card-text-header {
+              @include padding4(2, 2, 0, 2);
+            }
+            .proclass-card-text-class {
+              @extend .prompt-semibold;
+              @include fontstyle(4.5, $textread-color, center, 1);
+            }
+            .proclass-card-text-team {
+              @include padding4(1, 2, 1, 2);
+            }
+            .proclass-card-text-detail {
+              @extend .prompt-regular;
+              @include padding4(0, 0, 2, 0);
+              @include fontstyle(2.25, $textread-medium-color, left, 1);
+            }
+          }
+          .proclass-card-time-table {
+            @include fontstyle(3, $textread-medium-color, center, 1);
+            @include flex(center, flex-start, 2);
+            position: relative;
+            @include height(15.5);
+            .proclass-card-time-table-icon {
+              @include width(5);
+              @include backgroundimg(
+                1,
+                '/assets/images/booking.svg',
+                50% 50%,
+                contain
+              );
+              @include padding2(2, 0);
+            }
+            .proclass-card-time-table-divider {
+              display: block;
+              position: relative;
+              @include height(13, 0.00001px);
+              @include width(0.25);
+              border-right: calc((0.25 * var(--perwidth))) dashed $border-color;
+            }
+            .proclass-card-time-table-date-list {
+              @include padding2(2, 0);
+            }
+          }
+          .proclass-card-amount {
+            @extend .prompt-semibold;
+            @include fontstyle(4.5, $textread-color, center, 2);
+            span {
+              @extend .prompt-regular;
+              @include fontstyle(3, $textread-medium-color, center, 1.5);
+            }
+          }
+          .proclass-card-btn {
+            @include margin4(5, 0, 4, 0);
+            @include border-radius(10);
+            @include flex(center, center, 2.5);
+            @extend .prompt-regular;
+            @include fontstyle(3, $textread-color, center, 1);
+            margin-left: auto;
+            margin-right: auto;
+            width: min-content;
+            word-wrap: normal;
+            white-space: nowrap;
+            @include padding2(2, 4.5);
+            background-color: $primary-color;
+            box-shadow: $button-shadow;
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+}
