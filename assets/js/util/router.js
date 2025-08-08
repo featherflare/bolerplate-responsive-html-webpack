@@ -1,6 +1,8 @@
 const routes = {
   '/': 'index.html',
   '/booking': 'screen/booking/booking.html',
+  '/booking/history': 'screen/booking/booking-history.html',
+  '/booking/coach': 'screen/booking/booking-with-coach.html',
   '/coach/booking': 'screen/coach/coach-booking.html',
   '/coach/check-in': 'screen/coach/coach-check-in.html',
   '/coach/review': 'screen/coach/coach-review.html',
@@ -8,6 +10,7 @@ const routes = {
   '/register': 'screen/login/register.html',
   '/updateprofile': 'screen/login/updateprofile.html',
   '/payment': 'screen/payment/payment.html',
+  '/payment/history': 'screen/payment/payment-history.html',
   '/proclass': 'screen/proclass/proclass.html',
   '/propack': 'screen/propack/propack.html',
   '/topup': 'screen/topup/topup.html',
@@ -32,6 +35,9 @@ function router() {
 const pages = {
   main: () => import('/src/index.js'),
   booking: () => import('/assets/js/booking/booking.js'),
+  'booking-history': () => import('/assets/js/booking/booking-history.js'),
+  'booking-with-coach': () =>
+    import('/assets/js/booking/booking-with-coach.js'),
   'coach-booking': () => import('/assets/js/coach/coach-booking.js'),
   'coach-check-in': () => import('/assets/js/coach/coach-check-in.js'),
   'coach-review': () => import('/assets/js/coach/coach-review.js'),
@@ -39,6 +45,7 @@ const pages = {
   register: () => import('/assets/js/login/register.js'),
   updateprofile: () => import('/assets/js/login/updateprofile.js'),
   payment: () => import('/assets/js/payment/payment.js'),
+  'payment-history': () => import('/assets/js/payment/payment-history.js'),
   proclass: () => import('/assets/js/proclass/proclass.js'),
   propack: () => import('/assets/js/propack/propack.js'),
   topup: () => import('/assets/js/topup/topup.js'),

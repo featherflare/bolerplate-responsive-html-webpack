@@ -1,0 +1,16 @@
+@import 'global';
+
+        .coach-booking-book-user-coach-profile-img {
+          @include width(20);
+          @include height(20);
+          @include border-radius(100);
+          background-color: #fff;
+          @include border(0.3, $border-color);
+          box-shadow: $img-shadow;
+          @include backgroundimg(
+            1,
+            '/assets/images/arrowleft.svg',
+            0% 50%,
+            contain
+          );
+        }

@@ -1,0 +1,144 @@
+@import 'global';
+
+.containerBG {
+  @include border-radius4(0, 0, 6, 6);
+  .appbar {
+    .appbar-action {
+      @include backgroundimg(
+        1,
+        '/assets/images/notification.svg',
+        0% calc(1 * var(--perwidth)),
+        contain
+      );
+    }
+  }
+
+  .container {
+    position: relative;
+    overflow: hidden;
+    .booking-history-container {
+      position: relative;
+      overflow: hidden;
+      @include height(-16, 100%);
+      @include padding2(8, 0);
+      .booking-history-top {
+        position: relative;
+        @include height(30);
+        .booking-history-top-type {
+          position: relative;
+          @include width(88);
+          @include flex(center, center);
+          @include height(11.25);
+          @extend .prompt-semibold;
+          @include fontstyle(4.5, $textread-color, center, 2.5);
+          background-color: $box-color;
+          @include border-radius(20);
+          .booking-history-top-type-all,
+          .booking-history-top-type-unpaid {
+            position: relative;
+            @include width(44);
+            &.select {
+              color: #fff;
+            }
+          }
+          .booking-history-top-type-box {
+            @include absolute(auto, auto, auto, 0);
+            @include height(11.25);
+            background-color: $primary-color;
+            @include border-radius(20);
+            @include width(44);
+          }
+        }
+        .booking-history-top-location {
+          position: relative;
+          @include width(88);
+          @include flex(center, center, 3);
+          @include padding2(6, 0);
+          @include fontstyle(4.5, $textread-medium-color, center, 1.5);
+          @extend .prompt-medium;
+          .booking-history-top-location-name.select {
+            @include fontstyle(4.5, $primary-color, center, 1.5);
+          }
+          .booking-history-top-location-divider {
+            @extend .prompt-light;
+          }
+        }
+      }
+      .booking-history-list {
+        @include height(0, calc(63% + 0.01px));
+        overflow: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        &::-webkit-scrollbar {
+          display: none;
+        }
+        .booking-history-group {
+          .booking-history-group-header {
+            @include flex(center, center);
+            @include fontstyle(4, $textread-medium-color, center, 1);
+            @include padding4(0, 0, 2, 0);
+            &::before {
+              content: '';
+              display: inline-block;
+              @include height(6);
+              @include width(6);
+              @include backgroundimg(
+                1,
+                '/assets/images/location.svg',
+                0% -50%,
+                contain
+              );
+            }
+          }
+        }
+      }
+      .booking-history-bottom {
+        @include width(88);
+        @include absolute(auto, auto, 8);
+        .booking-history-col {
+          @include width(-10.5, 100%);
+          background-color: $textread-light-color;
+          @include border(0.25, $border-color);
+          @include border-radius(4);
+          @include padding4(3, 5, 10, 5);
+          @include margin4(0, 0, 5, 0);
+          box-shadow: $button-shadow;
+          @extend .prompt-light;
+          @include fontstyle(4.5, $textread-medium-color, left, 1.5);
+          .booking-history-row {
+            @include fontstyle(4.5, $textread-color, left, 1.5);
+            @include flex(space-between, flex-start);
+            .booking-history-header {
+              @extend .prompt-medium;
+              @include fontstyle(4.5, $textread-color, left, 2);
+            }
+            .booking-history-amount {
+              @extend .prompt-semibold;
+              @include fontstyle(6.5, $primary-color, right, 1.5);
+            }
+            .booking-history-text {
+              @include fontstyle(4, $textread-color, left, 1.5);
+            }
+          }
+        }
+        .booking-history-btn {
+          @include absolute(auto, auto, 0);
+          @include border-radius(10);
+          @include flex(center, center, 2.5);
+          @extend .prompt-semibold;
+          @include fontstyle(4.5, $primary-color, right, 1);
+          margin-top: calc(4 * var(--perwidth));
+          @include width(70.5);
+          margin-left: auto;
+          margin-right: auto;
+          word-wrap: normal;
+          white-space: nowrap;
+          @include padding2(3.5, 9);
+          background-color: $primary-color;
+          box-shadow: $button-shadow;
+          color: #fff;
+        }
+      }
+    }
+  }
+}
