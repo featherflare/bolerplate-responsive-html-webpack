@@ -1,0 +1,134 @@
+@import 'global';
+
+.containerBG {
+  @include border-radius4(0, 0, 6, 6);
+  .appbar {
+    .appbar-action {
+      @include backgroundimg(
+        1,
+        '/assets/images/notification.svg',
+        0% calc(1 * var(--perwidth)),
+        contain
+      );
+    }
+  }
+
+  .container {
+    position: relative;
+    overflow: hidden;
+    .booking-with-coach-select-coach {
+      position: relative;
+      overflow: hidden;
+      @include height(-16, 100%);
+      @include padding2(8, 0);
+      .booking-with-coach-select-coach-header {
+        @include height(4);
+        position: relative;
+        @extend .prompt-light;
+        @include fontstyle(5);
+        .bold {
+          @extend .prompt-semibold;
+        }
+      }
+      .booking-with-coach-select-coach-tag {
+        @include height(11);
+        position: relative;
+        @include flex(space-between, center);
+        @include border(0.3, $border-color);
+        @include border-radius(100);
+        overflow: hidden;
+        width: fit-content;
+        margin: calc(8 * var(--perwidth)) auto;
+        .booking-with-coach-select-coach-tag-team {
+          @extend .prompt-light;
+          @include fontstyle(4, $textread-medium-color);
+          border-left: 1px solid $border-color;
+          @include padding2(2.5, 5);
+
+          &.active {
+            color: $textread-light-color;
+            background-color: $primary-color;
+          }
+        }
+      }
+      .booking-with-coach-select-coach-list {
+        position: relative;
+        @include flex(space-between, center);
+        flex-wrap: wrap;
+        @include height(0, calc(87% + 0.01px));
+        overflow: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        &::-webkit-scrollbar {
+          display: none;
+        }
+        .booking-with-coach-select-coach-card {
+          box-shadow: $button-shadow;
+          @include width(26);
+          overflow: hidden;
+          @include margin4(0, 1, 5, 1);
+          @include border-radius(4);
+          background-color: $box-color;
+          .booking-with-coach-select-coach-profile {
+            background-color: #fff;
+            overflow: hidden;
+            @include border-radius4(0, 0, 4, 4);
+            position: relative;
+            @include width(26);
+            .booking-with-coach-select-coach-profile-bg {
+              overflow: hidden;
+              @include border-radius(4);
+              filter: grayscale(100%) opacity(0.4);
+              @include height(0, 100%);
+              @include backgroundimg(
+                0.7,
+                '/assets/images/bg-og.png',
+                50% 35%,
+                270%
+              );
+            }
+            .booking-with-coach-select-coach-profile-team {
+              @include absolute(2, auto, auto, 1);
+              @extend .prompt-bold;
+              @include fontstyle(12, $border-color, left, 1.5);
+            }
+            .booking-with-coach-select-coach-profile-img {
+              @include absolute(auto, auto, 0, 1);
+              @include height(0, 100%);
+              @include backgroundimg(
+                0.7,
+                '/assets/images/tammy.png',
+                50% 20%,
+                200%
+              );
+            }
+          }
+          .booking-with-coach-select-coach-fullname {
+            @include padding4(2, 2, 0, 2);
+            @extend .prompt-light;
+            @include fontstyle(3, $textread-color, left, 1);
+          }
+          .booking-with-coach-select-coach-nickname {
+            @include padding4(0, 2, 1, 2);
+            @extend .prompt-semibold;
+            @include fontstyle(2.5, $textread-color, left, 1);
+          }
+          &.select {
+            background-color: $primary-color;
+            .booking-with-coach-select-coach-profile {
+              .booking-with-coach-select-coach-profile-team {
+                @include fontstyle(12, $primary-color, left, 1.5);
+              }
+            }
+            .booking-with-coach-select-coach-fullname {
+              @include fontstyle(3, #fff, left, 1);
+            }
+            .booking-with-coach-select-coach-nickname {
+              @include fontstyle(2.5, #fff, left, 1);
+            }
+          }
+        }
+      }
+    }
+  }
+}
