@@ -341,20 +341,151 @@
       }
     }
   }
+  .home-select-coach {
+    &-list {
+      @include flex(start, center);
+
+      .home-select-coach {
+        &-card {
+          box-shadow: $button-shadow;
+          @include width(26);
+          overflow: hidden;
+          @include margin4(0, 1, 5, 1);
+          @include border-radius(4);
+          background-color: $box-color;
+          .home-select-coach {
+            &-profile {
+              background-color: #fff;
+              overflow: hidden;
+              @include border-radius4(0, 0, 4, 4);
+              position: relative;
+              @include width(26);
+              &-bg {
+                overflow: hidden;
+                @include border-radius(4);
+                filter: grayscale(100%) opacity(0.4);
+                @include height(0, 100%);
+                @include backgroundimg(
+                  0.7,
+                  '/assets/images/bg-og.png',
+                  50% 35%,
+                  270%
+                );
+              }
+              &-team {
+                @include absolute(2, auto, auto, 1);
+                @extend .prompt-bold;
+                @include fontstyle(12, $border-color, left, 1.5);
+              }
+              &-img {
+                @include absolute(auto, auto, 0, 1);
+                @include height(0, 100%);
+                @include backgroundimg(
+                  0.7,
+                  '/assets/images/tammy.png',
+                  50% 20%,
+                  200%
+                );
+              }
+            }
+            &-fullname {
+              @include padding4(2, 2, 0, 2);
+              @extend .prompt-light;
+              @include fontstyle(3, $textread-color, left, 1);
+            }
+            &-nickname {
+              @include padding4(0, 2, 1, 2);
+              @extend .prompt-semibold;
+              @include fontstyle(2.5, $textread-color, left, 1);
+            }
+          }
+          &.select {
+            background-color: $primary-color;
+            .booking-with-coach-select-coach-profile {
+              .booking-with-coach-select-coach-profile-team {
+                @include fontstyle(12, $primary-color, left, 1.5);
+              }
+            }
+            .booking-with-coach-select-coach-fullname {
+              @include fontstyle(3, #fff, left, 1);
+            }
+            .booking-with-coach-select-coach-nickname {
+              @include fontstyle(2.5, #fff, left, 1);
+            }
+          }
+        }
+      }
+    }
+  }
 }
 
 .booking-section {
   background-color: #fff;
   @include width(-12, 100%);
-  @include padding2(8, 6);
+  @include padding4(8, 6, 14, 6);
   @include border-radius(6);
   box-shadow: $container-shadow;
   @include margin4(8, 0, 0, 0);
   .booking-history-header {
+    @include flex(center, center, 2);
     @extend .prompt-semibold;
     @include fontstyle(5);
     span {
       @extend .prompt-light;
+    }
+    &::before {
+      z-index: 0;
+      content: '';
+      @include padding2(3.5, 0);
+      @include width(7);
+      @include backgroundimg(1, '/assets/images/booking.svg', 50% 50%, contain);
+    }
+  }
+  .booking-history-list {
+    @include padding4(0, 0, 3, 0);
+    .booking-history-group {
+      @include padding4(0, 0, 3, 0);
+      .booking-history-group-header {
+        @include flex(start, center);
+        @include fontstyle(4, $textread-medium-color, left, 1);
+        @include padding4(0, 0, 2, 0);
+        &::before {
+          content: '';
+          display: inline-block;
+          @include height(6);
+          @include width(6);
+          @include backgroundimg(
+            1,
+            '/assets/images/location.svg',
+            0% -50%,
+            contain
+          );
+        }
+      }
+      .booking-history-group-list {
+        .book-card-2-row {
+          margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%)
+            calc(3 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+        }
+      }
+    }
+  }
+
+  .booking-history-btn-row {
+    @include flex(end, center, 2);
+    .booking-history-btn {
+      @extend .prompt-regular;
+      @include border-radius(10);
+      @include flex(center, center, 2.5);
+      width: min-content;
+      @include padding2(2, 4);
+      background-color: $primary-color;
+      box-shadow: $button-shadow;
+      white-space: nowrap;
+      @include fontstyle(3, #fff, center);
+      &.light {
+        background-color: $light-primary-color;
+      }
     }
   }
 }
@@ -365,19 +496,288 @@
   @include border-radius4(6, 6, 0, 0);
   box-shadow: $container-shadow;
   @include margin4(8, 0, 0, 0);
+  position: relative;
   .package-padding {
+    position: relative;
     @include padding4(8, 6, 0, 6);
     .pro-package-header {
+      position: relative;
       @extend .prompt-light;
       @include fontstyle(5, $textread-color, right);
       span {
         @extend .prompt-semibold;
       }
     }
+
+    .propack-list {
+      @include padding4(6, 0, 0, 0);
+      .propack-card {
+        overflow: hidden;
+        @include width(-0.5, 100%);
+        position: relative;
+        @include border-radius(4);
+        @include margin4(0, 0, 5, 0);
+        @extend .prompt-light;
+        @include fontstyle(4, $textread-color, left, 1.5);
+        background-color: #fff;
+        @include border(0.25, $border-color);
+        @include border-radius(4);
+        box-shadow: $card2-shadow;
+        @include flex(center, center);
+        .propack-card-head {
+          position: relative;
+          @include padding4(0, 0, 0, 3);
+          @include width(25);
+          .propack-card-head-profile-bg {
+            filter: grayscale(100%) opacity(0.4);
+            @include height(0, 100%);
+            @include backgroundimg(
+              0.7,
+              '/assets/images/bg-og.png',
+              50% 35%,
+              270%
+            );
+          }
+          .propack-card-head-profile-team {
+            @include absolute(2);
+            @extend .prompt-bold;
+            @include fontstyle(12, $border-color, left, 1.5);
+          }
+          .propack-card-head-profile-img {
+            @include absolute(auto, auto, 0);
+            @include height(0, 100%);
+            @include backgroundimg(
+              0.7,
+              '/assets/images/tammy.png',
+              50% 20%,
+              200%
+            );
+          }
+
+          .propack-card-head-profile-review {
+            @include absolute(auto, auto, 3);
+            position: relative;
+            @include height(4);
+            @include padding2(0, 2);
+            @include border-radius(100);
+            background-color: $border-color;
+            @include flex(center, center);
+            .propack-card-head-profile-review-star {
+              @include height(4);
+              @include width(4);
+              @include backgroundimg(
+                1,
+                '/assets/images/star.svg',
+                0% 0%,
+                contain
+              );
+              &.half {
+                @include height(4);
+                @include width(2);
+                @include margin4(0, 2, 0, 0);
+                @include backgroundimg(
+                  0.5,
+                  '/assets/images/star.svg',
+                  0% 0%,
+                  cover
+                );
+              }
+            }
+          }
+        }
+        .propack-card-detail {
+          @include width(-25, 100%);
+          .propack-card-detail-divider {
+            border-bottom: calc((0.25 * var(--perwidth))) dashed $border-color;
+          }
+          .propack-card-detail-header {
+            @include flex(space-between, center);
+            .propack-card-detail-header-title {
+              @extend .prompt-semibold;
+              @include fontstyle(5, $textread-color, left, 1);
+              .propack-card-detail-header-title-name {
+                @extend .prompt-light;
+                @include fontstyle(2.5, $textread-color, left, 1);
+                white-space: nowrap;
+              }
+            }
+            .propack-card-detail-header-divider {
+              display: block;
+              position: relative;
+              @include height(13, 0.00001px);
+              @include width(0.25);
+              border-right: calc((0.25 * var(--perwidth))) dashed $border-color;
+            }
+            .propack-card-detail-header-hour {
+              @include padding4(0, 6, 0, 0);
+              @extend .prompt-semibold;
+              @include fontstyle(9, $textread-color, left, 1);
+              justify-self: start;
+              #unit {
+                @extend .prompt-regular;
+                @include padding4(0, 0, 0, 2);
+                @include fontstyle(3.5, $textread-medium-color, left, 1);
+              }
+            }
+          }
+          .propack-card-detail-content {
+            @include padding4(0, 4, 0, 0);
+            .propack-card-detail-content-full-price {
+              @extend .prompt-light;
+              @include padding4(2, 0, 0, 0);
+              @include fontstyle(2.5, $textread-medium-color, right, 1.5);
+              text-decoration: line-through;
+            }
+            .propack-card-detail-content-discount-price {
+              @extend .prompt-semibold;
+              @include padding4(2, 0, 0, 0);
+              @include fontstyle(5.5, $textread-color, right, 1);
+              #bath {
+                @extend .prompt-light;
+                @include padding4(0, 0, 0, 2);
+                @include fontstyle(2.5, $textread-medium-color, left, 1);
+              }
+            }
+            .propack-card-detail-content-btn {
+              @include margin4(3, 0, 4, 0);
+              @include border-radius(10);
+              @include flex(center, center, 2.5);
+              @extend .prompt-light;
+              @include fontstyle(3, $textread-color, center, 1);
+              margin-left: auto;
+              width: min-content;
+              word-wrap: normal;
+              white-space: nowrap;
+              @include padding2(2, 4.5);
+              background-color: $primary-color;
+              box-shadow: $button-shadow;
+              color: #fff;
+            }
+          }
+        }
+      }
+    }
+
+    .proclass-list {
+      z-index: 1;
+      position: relative;
+      @include padding4(6, 0, 0, 0);
+      @include flex(flex-start, center, 3);
+      .proclass-card {
+        overflow: hidden;
+        @include width(42);
+        position: relative;
+        @include border-radius(4);
+        @include margin4(0, 0, 5, 0);
+        @extend .prompt-light;
+        @include fontstyle(4, $textread-color, left, 1.5);
+        background-color: #fff;
+        @include border(0.25, $border-color);
+        @include border-radius(4);
+        box-shadow: $card2-shadow;
+        .proclass-card-divider {
+          border-bottom: calc((0.25 * var(--perwidth))) dashed $border-color;
+        }
+        .proclass-card-head {
+          .proclass-card-head-profile-flag {
+            @include border-radius(4);
+            @include backgroundimg(
+              3,
+              '/assets/images/home-bg.png',
+              50% 50%,
+              cover
+            );
+          }
+          .proclass-card-head-profile-img {
+            @include backgroundimg(
+              1,
+              '/assets/images/default-profile.png',
+              50% 50%,
+              cover
+            );
+            @include border-radius(100);
+            @include width(15);
+            margin: calc((-7.5 * var(--perwidth))) auto 0 auto;
+            box-shadow: $img-shadow;
+          }
+        }
+        .proclass-card-text {
+          @include padding4(0, 2, 0, 2);
+          @include fontstyle(2.5, $textread-color, center, 1.5);
+          .proclass-card-text-header {
+            @include padding4(2, 2, 0, 2);
+          }
+          .proclass-card-text-class {
+            @extend .prompt-semibold;
+            @include fontstyle(4.5, $textread-color, center, 1);
+          }
+          .proclass-card-text-team {
+            @include padding4(1, 2, 1, 2);
+          }
+          .proclass-card-text-detail {
+            @extend .prompt-regular;
+            @include padding4(0, 0, 2, 0);
+            @include fontstyle(2.25, $textread-medium-color, left, 1);
+          }
+        }
+        .proclass-card-time-table {
+          @include fontstyle(3, $textread-medium-color, center, 1);
+          @include flex(center, flex-start, 2);
+          position: relative;
+          @include height(15.5);
+          .proclass-card-time-table-icon {
+            @include width(5);
+            @include backgroundimg(
+              1,
+              '/assets/images/booking.svg',
+              50% 50%,
+              contain
+            );
+            @include padding2(2, 0);
+          }
+          .proclass-card-time-table-divider {
+            display: block;
+            position: relative;
+            @include height(13, 0.00001px);
+            @include width(0.25);
+            border-right: calc((0.25 * var(--perwidth))) dashed $border-color;
+          }
+          .proclass-card-time-table-date-list {
+            @include padding2(2, 0);
+          }
+        }
+        .proclass-card-amount {
+          @extend .prompt-semibold;
+          @include fontstyle(4.5, $textread-color, center, 2);
+          span {
+            @extend .prompt-regular;
+            @include fontstyle(3, $textread-medium-color, center, 1.5);
+          }
+        }
+        .proclass-card-btn {
+          position: relative;
+          @include margin4(5, 0, 4, 0);
+          @include border-radius(10);
+          @include flex(center, center, 2.5);
+          @extend .prompt-regular;
+          @include fontstyle(3, $textread-color, center, 1);
+          margin-left: auto;
+          margin-right: auto;
+          width: min-content;
+          word-wrap: normal;
+          white-space: nowrap;
+          @include padding2(2, 4.5);
+          background-color: $primary-color;
+          box-shadow: $button-shadow;
+          color: #fff;
+        }
+      }
+    }
   }
 
   .footer {
     position: relative;
+    @include margin4(-20, 0, 0, 0);
     .footer-img {
       position: relative;
       @include width(100);
@@ -436,6 +836,197 @@
       @extend .prompt-semibold;
       span {
         @extend .prompt-light;
+      }
+    }
+  }
+}
+
+.dot-container {
+  z-index: 1;
+  position: relative;
+  @include flex(center, center);
+  @include padding4(2, 0, 0, 0);
+  @include height(1.5);
+  @include width(0, 100%);
+  .dot {
+    @include width(1.5, 0.01px);
+    @include height(1.5, 0.01px);
+    @include border-radius(200);
+    background-color: $border-color;
+    @include margin2(0, 1);
+
+    &.active {
+      background-color: $primary-color;
+    }
+  }
+}
+
+.location-container {
+  position: fixed;
+  @extend .prompt-semibold;
+  margin: auto;
+  background: #fff;
+  @include border-radius4(10, 10, 0, 0);
+  filter: drop-shadow(0px -4px 8px rgba(0, 0, 0, 0.15));
+  backdrop-filter: blur(20.5px);
+  bottom: calc(-180 * var(--perwidth));
+  transition: bottom 0.3s ease;
+  @include padding4(10, 8, 8, 8);
+  @include width(84);
+
+  &.show {
+    bottom: 0;
+  }
+  .location-header {
+    @include flex(space-between, center);
+    @include fontstyle(4.5, $primary-color, center, 1);
+    @include height(10);
+    @include padding2(2.75, 0);
+
+    button {
+      background: none;
+      @include backgroundimg(
+        1,
+        '/assets/images/arrowleft.svg',
+        0% 50%,
+        contain
+      );
+      filter: invert(13%) sepia(8%) saturate(8%) hue-rotate(320deg)
+        brightness(101%) contrast(81%);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      @include height(6);
+      @include width(6);
+
+      &#nextMonth {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  .location-header {
+    @include flex(center, center);
+  }
+
+  .location-header {
+    position: relative;
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translate(-50%, 0);
+      z-index: -1;
+    }
+    &::before {
+      @include width(24);
+      @include backgroundimg(
+        2,
+        '/assets/images/tennis-court-vec.svg',
+        50% 50%,
+        contain
+      );
+      transform: translate(-50%, -25%);
+    }
+    &::after {
+      @include width(9);
+      @include backgroundimg(
+        1,
+        '/assets/images/tennis-ball.png',
+        50% 50%,
+        contain
+      );
+      transform: translate(-50%, -75%);
+    }
+  }
+
+  .location-body {
+    @extend .prompt-light;
+    @include fontstyle(3.5, $primary-color, left, 1);
+    @include flex(space-between, center, 8);
+    flex-wrap: wrap;
+    overflow: hidden;
+    position: relative;
+    .location-text {
+      @include padding2(4, 0);
+    }
+    .location-divider {
+      @include width(84);
+      @include height(0.25);
+      @include padding4(0.25, 0, 0, 0);
+      background-color: $border-color;
+      @include margin2(4, 0);
+    }
+    .location-box {
+      @include width(38);
+      @include padding4(6, 0, 0, 0);
+      position: relative;
+      .location-img {
+        img {
+          aspect-ratio: 4/3;
+          @include width(0, 100%);
+        }
+      }
+      .location-icon {
+        @include width(0, 33.33%);
+        aspect-ratio: 1;
+        position: absolute;
+        left: 50%;
+        top: 65%;
+        transform: translate(-50%, -50%);
+        img {
+          @include border-radius(4);
+          @include width(0, 100%);
+          object-position: 50%;
+          object-fit: cover;
+        }
+      }
+      .location-text {
+        @include padding4(0, 0, 0, 0);
+        @include fontstyle(4, $textread-color, center, 1);
+        @include height(4, 0.01px);
+      }
+      .location-name {
+        @extend .prompt-bold;
+        @include padding4(4, 0, 0, 0);
+      }
+    }
+
+    .location-slider-wrapper {
+      @include flex();
+      @include width(0, 400%);
+      transition: transform 0.3s ease-in-out;
+      will-change: transform;
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch;
+      transform: translateX(0%);
+    }
+
+    .location-page {
+      flex-shrink: 0;
+      @include width(76);
+      @include flex(space-between, center);
+      flex: 0 0 100%;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .location-dot-container {
+      @include flex(center, center);
+      @include padding4(2, 0, 0, 0);
+      @include height(1.5);
+      @include width(0, 100%);
+      .dot {
+        @include width(1.5, 0.01px);
+        @include height(1.5, 0.01px);
+        @include border-radius(200);
+        background-color: $border-color;
+        @include margin2(0, 1);
+
+        &.active {
+          background-color: $primary-color;
+        }
       }
     }
   }
