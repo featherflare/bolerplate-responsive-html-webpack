@@ -24,7 +24,7 @@
   font-style: normal;
 }
 
-.prompt-light, .book-card-2-row {
+.prompt-light, .container .payment-history-main-list-remark-detail, .book-card-2-row {
   font-family: "Prompt", sans-serif;
   font-weight: 300;
   font-style: normal;
@@ -36,13 +36,13 @@
   font-style: normal;
 }
 
-.prompt-medium, .book-card-single-row .medium, .book-card-single-row.multi::after, .book-card-2-row .book-card-2-row-row .book-card-2-row-amount, .book-card-2-row .book-card-2-row-row.header .coach, .book-card-2-row .book-card-2-row-row.header .court {
+.prompt-medium, .container .payment-history-main-profile-name, .book-card-single-row .medium, .book-card-single-row.multi::after, .book-card-2-row .book-card-2-row-row .book-card-2-row-amount, .book-card-2-row .book-card-2-row-row.header .coach, .book-card-2-row .book-card-2-row-row.header .court {
   font-family: "Prompt", sans-serif;
   font-weight: 500;
   font-style: normal;
 }
 
-.prompt-semibold, .containerBG .appbar .appbar-title {
+.prompt-semibold, .container .payment-history-main-list-remark, .container .payment-history-main-edit-p, .containerBG .appbar .appbar-title {
   font-family: "Prompt", sans-serif;
   font-weight: 600;
   font-style: normal;
@@ -448,16 +448,99 @@ body {
   position: relative;
 }
 
-.coach-booking-book-user-coach-profile-img {
-  width: calc(20 * var(--perwidth) + 0%);
-  height: calc(20 * var(--perwidth) + 0%);
+.container {
+  position: relative;
+  overflow: visible !important;
+  margin: calc(10 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  height: calc(100dvh - 36 * var(--perwidth)) !important;
+}
+.container .payment-history-main {
+  position: relative;
+  height: calc(-26 * var(--perwidth) + 100%);
+  padding: calc(10 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  overflow: visible;
+}
+.container .payment-history-main-profile-img {
+  position: absolute;
+  top: calc(-10 * var(--perwidth));
+  right: auto;
+  bottom: auto;
+  left: calc(34 * var(--perwidth));
+  width: calc(18.4 * var(--perwidth) + 0%);
+  height: calc(18.4 * var(--perwidth) + 0%);
   border-radius: calc(100 * var(--perwidth) + 0%);
   background-color: #fff;
-  border: calc(0.3 * var(--perwidth)) solid #dddddd;
+  border: calc(0.8 * var(--perwidth)) solid #fff;
   box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.1019607843), 0px 7px 7px 0px rgba(0, 0, 0, 0.0901960784), 0px 15px 9px 0px rgba(0, 0, 0, 0.0509803922), 0px 26px 10px 0px rgba(0, 0, 0, 0.0117647059), 0px 41px 11px 0px rgba(0, 0, 0, 0);
   aspect-ratio: 1;
   background-image: url("/assets/images/arrowleft.svg");
   background-position: 0% 50%;
   background-repeat: no-repeat;
   background-size: contain;
+}
+.container .payment-history-main-profile-name {
+  font-size: calc(4 * var(--perwidth));
+  color: #333333;
+  text-align: center;
+  line-height: 1.5;
+  padding: calc(2 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
+.container .payment-history-main-edit-p {
+  position: absolute;
+  top: calc(6 * var(--perwidth));
+  right: calc(6 * var(--perwidth));
+  bottom: auto;
+  left: auto;
+  cursor: pointer;
+  font-size: calc(2.5 * var(--perwidth));
+  color: #333333;
+  text-align: right;
+  line-height: 1;
+  margin-left: auto;
+}
+.container .payment-history-main-edit-p::before {
+  content: "";
+  height: calc(3 * var(--perwidth) + 0%);
+  width: calc(3 * var(--perwidth) + 0%);
+  padding: calc(0 * var(--perwidth) + 0%) calc(2.5 * var(--perwidth) + 0%);
+  aspect-ratio: 1;
+  background-image: url("/assets/images/editprofile.svg");
+  background-position: 0% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: invert(15%) sepia(3%) saturate(106%) hue-rotate(314deg) brightness(18%) contrast(86%);
+}
+.container .payment-history-main-list {
+  height: calc(157 * var(--perwidth) + 0.1px);
+  overflow: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(3 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
+.container .payment-history-main-list::-webkit-scrollbar {
+  display: none;
+}
+.container .payment-history-main-list-remark {
+  padding: calc(2 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%);
+  font-size: calc(4 * var(--perwidth));
+  color: #333333;
+  text-align: left;
+  line-height: 1.5;
+}
+.container .payment-history-main-list-remark-detail {
+  list-style: none;
+  position: relative;
+  padding: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(4 * var(--perwidth) + 0%);
+}
+.container .payment-history-main-list-remark-detail::before {
+  content: "";
+  position: absolute;
+  top: calc(2.5 * var(--perwidth));
+  right: auto;
+  bottom: auto;
+  left: calc(1.75 * var(--perwidth));
+  width: calc(0.5 * var(--perwidth) + 0%);
+  height: calc(0.5 * var(--perwidth) + 0%);
+  background-color: black;
+  border-radius: 50%;
 }/*# sourceMappingURL=payment-history.css.map */

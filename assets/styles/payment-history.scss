@@ -1,16 +1,86 @@
 @import 'global';
+.container {
+  position: relative;
+  overflow: visible !important;
+  @include margin4(10, 0, 0, 0);
+  height: calc(100dvh - 36 * var(--perwidth)) !important;
+  .payment-history-main {
+    position: relative;
+    @include height(-26, 100%);
+    @include padding4(10, 0, 0, 0);
+    overflow: visible;
+    &-profile {
+      &-img {
+        @include absolute(-10, auto, auto, 34);
+        @include width(18.4);
+        @include height(18.4);
+        @include border-radius(100);
+        background-color: #fff;
+        @include border(0.8, #fff);
+        box-shadow: $img-shadow;
+        @include backgroundimg(
+          1,
+          '/assets/images/arrowleft.svg',
+          0% 50%,
+          contain
+        );
+      }
+      &-name {
+        @extend .prompt-medium;
+        @include fontstyle(4, $textread-color, center, 1.5);
+        @include padding4(2, 0, 2, 0);
+      }
+    }
+    &-edit-p {
+      @include absolute(6, 6);
+      cursor: pointer;
+      @extend .prompt-semibold;
+      @include fontstyle(2.5, $textread-color, right, 1);
+      margin-left: auto;
+      &::before {
+        content: '';
+        @include height(3);
+        @include width(3);
+        @include padding2(0, 2.5);
+        @include backgroundimg(
+          1,
+          '/assets/images/editprofile.svg',
+          0% 50%,
+          contain
+        );
+        filter: invert(15%) sepia(3%) saturate(106%) hue-rotate(314deg)
+          brightness(18%) contrast(86%);
+      }
+    }
 
-        .coach-booking-book-user-coach-profile-img {
-          @include width(20);
-          @include height(20);
-          @include border-radius(100);
-          background-color: #fff;
-          @include border(0.3, $border-color);
-          box-shadow: $img-shadow;
-          @include backgroundimg(
-            1,
-            '/assets/images/arrowleft.svg',
-            0% 50%,
-            contain
-          );
+    &-list {
+      @include height(157, 0.1px);
+      overflow: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+      @include padding4(0, 0, 3, 0);
+      &-remark {
+        @include padding2(2, 6);
+        @extend .prompt-semibold;
+        @include fontstyle(4, $textread-color, left, 1.5);
+        &-detail {
+          list-style: none;
+          position: relative;
+          @include padding4(0, 0, 0, 4);
+          @extend .prompt-light;
+          &::before {
+            content: '';
+            @include absolute(2.5, auto, auto, 1.75);
+            @include width(0.5);
+            @include height(0.5);
+            background-color: black;
+            border-radius: 50%;
+          }
         }
+      }
+    }
+  }
+}
