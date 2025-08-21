@@ -313,6 +313,7 @@ body {
 }
 .book-card-2-row.select {
   background-color: #f3f3f3;
+  box-shadow: 0px 4px 0px 0px rgba(0, 0, 0, 0.0509803922);
 }
 .book-card-2-row.select .book-card-2-row-close {
   width: calc(0 * var(--perwidth) + 0%);

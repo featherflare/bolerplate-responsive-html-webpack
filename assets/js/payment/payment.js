@@ -35,7 +35,7 @@ function initPayment({ paymentMethod, transDetail }) {
     transDetail.data.totalAmount
   )
   paymentMethod.forEach((pack) => {
-    paymentMethodType.innerHTML += `<div class="payment-method-type-box ${pack.code == selectBox ? 'selected' : ''}" data-id="${pack.code}">
+    paymentMethodType.innerHTML += `<div class="payment-method-type-box ${pack.name == selectBox ? 'selected' : ''}" data-id="${pack.name}">
                 <div class="payment-method-type-box-row">
                   <div class="payment-method-type-box-title"></div>
                   <div class="payment-method-type-box-icon">
@@ -64,7 +64,10 @@ function initPayment({ paymentMethod, transDetail }) {
     console.log(transRef)
     console.log(transDetail.data.totalAmount)
     console.log(selectBox)
-    sendPaymentGen({ amount: transDetail.data.totalAmount })
+    sendPaymentGen({
+      amount: transDetail.data.totalAmount,
+      paymentRef: transDetail.data.paymentRef,
+    })
   })
 }
 
@@ -163,7 +166,7 @@ async function loadPaymentDetail({ paymentMethod }) {
   }
 }
 
-async function sendPaymentGen({ amount }) {
+async function sendPaymentGen({ amount, paymentRef }) {
   console.log('✅ index.js default function running')
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   const service = new NetworkService()
@@ -174,7 +177,8 @@ async function sendPaymentGen({ amount }) {
       header: { Authorization: `bearer ${accessToken}` },
       body: {
         mobileNo: Storage.profileData.mobile,
-        transRef: transRef,
+        transRef: [transRef],
+        paymentRef: paymentRef,
         paymentType: selectBox,
         amount: amount,
         callbackUrl: window.location.href,

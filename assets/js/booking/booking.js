@@ -597,7 +597,7 @@ async function loadProfile() {
     loadStaticVal()
   } catch (error) {
     console.error('Login failed:', error)
-    push({ route: '/login' })
+    // pushToLogin()
   }
 }
 
@@ -623,7 +623,7 @@ async function loadStaticVal() {
     }
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+    // pushToLogin()
   }
 
   try {
@@ -640,7 +640,7 @@ async function loadStaticVal() {
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+    // pushToLogin()
   }
 
   try {
@@ -668,7 +668,7 @@ async function loadStaticVal() {
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+    // pushToLogin()
   }
 }
 

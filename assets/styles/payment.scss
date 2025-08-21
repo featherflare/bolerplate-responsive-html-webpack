@@ -70,6 +70,13 @@
               }
             }
           }
+          &[data-id='Wallet'] {
+            svg {
+              path {
+                stroke: black;
+              }
+            }
+          }
           .payment-method-type-box-amount {
             @extend .prompt-regular;
             @include fontstyle(3.25, $textread-color, left, 1);

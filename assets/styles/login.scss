@@ -1,6 +1,7 @@
 @import 'global';
 
 #containerBG {
+  position: relative;
   background-color: #fff;
   @include height(-40, 100dvh);
 

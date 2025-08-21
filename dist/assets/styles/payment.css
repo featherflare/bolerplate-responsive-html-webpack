@@ -24,19 +24,19 @@
   font-style: normal;
 }
 
-.prompt-light, .container .payment-QR .payment-QR-bottom .payment-QR-card, .container .payment-QR .payment-QR-top .payment-QR-expire, .container .payment-method .payment-method-bottom .payment-method-card, .container .payment-method .payment-method-top .payment-method-remark .payment-method-remark-detail {
+.prompt-light, .container .payment-QR .payment-QR-bottom .payment-QR-card, .container .payment-QR .payment-QR-top .payment-QR-expire, .container .payment-method .payment-method-bottom .payment-method-card, .container .payment-method .payment-method-top .payment-method-remark .payment-method-remark-detail, .book-card-2-row {
   font-family: "Prompt", sans-serif;
   font-weight: 300;
   font-style: normal;
 }
 
-.prompt-regular, .container .payment-method .payment-method-top .payment-method-type .payment-method-type-box .payment-method-type-box-amount {
+.prompt-regular, .container .payment-method .payment-method-top .payment-method-type .payment-method-type-box .payment-method-type-box-amount, .book-card-single-row {
   font-family: "Prompt", sans-serif;
   font-weight: 400;
   font-style: normal;
 }
 
-.prompt-medium, .container .payment-QR .payment-QR-bottom .payment-QR-card .payment-QR-card-col, .container .payment-QR .payment-QR-top .payment-QR-amount, .container .payment-QR .payment-QR-top .payment-QR-text, .container .payment-QR .payment-QR-top .payment-QR-header, .container .payment-method .payment-method-bottom .payment-method-card .payment-method-card-row .payment-method-card-col .payment-method-card-tol, .container .payment-method .payment-method-top .payment-method-type .payment-method-type-box .payment-method-type-box-row .payment-method-type-box-title, .container .payment-method .payment-method-top .payment-method-header {
+.prompt-medium, .container .payment-QR .payment-QR-bottom .payment-QR-card .payment-QR-card-col, .container .payment-QR .payment-QR-top .payment-QR-amount, .container .payment-QR .payment-QR-top .payment-QR-text, .container .payment-QR .payment-QR-top .payment-QR-header, .container .payment-method .payment-method-bottom .payment-method-card .payment-method-card-row .payment-method-card-col .payment-method-card-tol, .container .payment-method .payment-method-top .payment-method-type .payment-method-type-box .payment-method-type-box-row .payment-method-type-box-title, .container .payment-method .payment-method-top .payment-method-header, .book-card-single-row .medium, .book-card-single-row.multi::after, .book-card-2-row .book-card-2-row-row .book-card-2-row-amount, .book-card-2-row .book-card-2-row-row.header .coach, .book-card-2-row .book-card-2-row-row.header .court {
   font-family: "Prompt", sans-serif;
   font-weight: 500;
   font-style: normal;
@@ -48,7 +48,7 @@
   font-style: normal;
 }
 
-.prompt-bold {
+.prompt-bold, .book-card-single-row .book-card-single-row-left .bold, .book-card-2-row .book-card-2-row-row.header {
   font-family: "Prompt", sans-serif;
   font-weight: 700;
   font-style: normal;
@@ -269,6 +269,183 @@ body {
   right: calc(0 * var(--perwidth));
   bottom: calc(0 * var(--perwidth));
   left: calc(6 * var(--perwidth));
+}
+
+.book-card-2-row {
+  position: relative;
+  border-radius: calc(4 * var(--perwidth) + 0%);
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  font-size: calc(4 * var(--perwidth));
+  color: #333333;
+  text-align: left;
+  line-height: 1.5;
+  width: calc(-9 * var(--perwidth) + 100%);
+  padding: calc(3 * var(--perwidth) + 0%) calc(4 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%) calc(4.125 * var(--perwidth) + 0%);
+  background-color: #fff;
+  border: calc(0.25 * var(--perwidth)) solid #dddddd;
+  border-radius: calc(4 * var(--perwidth) + 0%);
+}
+.book-card-2-row.select {
+  background-color: #f3f3f3;
+  box-shadow: 0px 4px 0px 0px rgba(0, 0, 0, 0.0509803922);
+}
+.book-card-2-row.select .book-card-2-row-close {
+  width: calc(0 * var(--perwidth) + 0%);
+  position: absolute;
+  top: calc(2.5 * var(--perwidth));
+  right: calc(2.5 * var(--perwidth));
+  bottom: auto;
+  left: auto;
+  aspect-ratio: 1;
+  background-image: url("/assets/images/close.svg");
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.book-card-2-row .book-card-2-row-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(0 * var(--perwidth));
+}
+.book-card-2-row .book-card-2-row-row.header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: calc(2 * var(--perwidth));
+}
+.book-card-2-row .book-card-2-row-row.header .team {
+  background-color: #dadada;
+  padding: calc(1 * var(--perwidth) + 0%) calc(2.75 * var(--perwidth) + 0%) calc(1 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%);
+  border-radius: calc(4 * var(--perwidth) + 0%);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: calc(0 * var(--perwidth));
+  height: calc(2.5 * var(--perwidth) + 0.01px);
+}
+.book-card-2-row .book-card-2-row-row.header .team .team-icon {
+  width: calc(2.5 * var(--perwidth) + 0%);
+  height: calc(2.5 * var(--perwidth) + 0%);
+  margin: calc(0 * var(--perwidth) + 0%) calc(-0.75 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  aspect-ratio: 1;
+  background-image: url("/assets/images/person.svg");
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.book-card-2-row .book-card-2-row-row .book-card-2-row-date-time {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: calc(2 * var(--perwidth));
+}
+.book-card-2-row .book-card-2-row-row .book-card-2-row-date-time .book-card-2-row-divider {
+  font-size: calc(4 * var(--perwidth));
+  color: #b5b5b5;
+  text-align: left;
+  line-height: 1.5;
+}
+.book-card-2-row .book-card-2-row-close {
+  width: calc(2.5 * var(--perwidth) + 0%);
+  position: absolute;
+  top: calc(2.5 * var(--perwidth));
+  right: calc(2.5 * var(--perwidth));
+  bottom: auto;
+  left: auto;
+  aspect-ratio: 1;
+  background-image: url("/assets/images/close.svg");
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.book-card-2-row.select {
+  background-color: #f3f3f3;
+}
+.book-card-2-row.select .book-card-2-row-close {
+  width: calc(0 * var(--perwidth) + 0%);
+  position: absolute;
+  top: calc(2.5 * var(--perwidth));
+  right: calc(2.5 * var(--perwidth));
+  bottom: auto;
+  left: auto;
+  aspect-ratio: 1;
+  background-image: url("/assets/images/close.svg");
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.book-card-single-row {
+  position: relative;
+  font-size: calc(4 * var(--perwidth));
+  color: #333333;
+  text-align: center;
+  line-height: 1;
+  padding: calc(4 * var(--perwidth) + 0%) calc(2.5 * var(--perwidth) + 0%);
+  border: calc(0.3 * var(--perwidth)) solid #dddddd;
+  border-radius: calc(4 * var(--perwidth) + 0%);
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(3 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(0 * var(--perwidth));
+  background-color: #fff;
+}
+.book-card-single-row.multi {
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(3 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  padding: calc(6 * var(--perwidth) + 0%) calc(2.5 * var(--perwidth) + 0%) calc(3 * var(--perwidth) + 0%) calc(2.5 * var(--perwidth) + 0%);
+}
+.book-card-single-row.multi::before {
+  content: "";
+  position: absolute;
+  top: calc(2 * var(--perwidth));
+  right: auto;
+  bottom: auto;
+  left: calc(-0.25 * var(--perwidth));
+  background-color: #fff;
+  width: calc(-5 * var(--perwidth) + 100%);
+  padding: calc(6 * var(--perwidth) + 0%) calc(2.5 * var(--perwidth) + 0%);
+  border: calc(0.3 * var(--perwidth)) solid #dddddd;
+  border-radius: calc(4 * var(--perwidth) + 0%);
+  z-index: 0;
+}
+.book-card-single-row.multi::after {
+  font-size: calc(4 * var(--perwidth));
+  color: #333333;
+  text-align: center;
+  line-height: 1;
+  content: attr(data-count-select);
+  position: absolute;
+  top: calc(-1 * var(--perwidth));
+  right: calc(3 * var(--perwidth));
+  bottom: auto;
+  left: auto;
+  background-color: #9af221;
+  padding: calc(1.25 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  border-radius: calc(4 * var(--perwidth) + 0%);
+  height: calc(3.5 * var(--perwidth) + 0%);
+  width: calc(6 * var(--perwidth) + 0%);
+  z-index: 0;
+}
+.book-card-single-row.select {
+  background-color: #dadada;
+}
+.book-card-single-row .book-card-single-row-left {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: calc(2 * var(--perwidth));
+}
+.book-card-single-row .book-card-single-row-left .book-card-single-row-divider {
+  font-size: calc(4 * var(--perwidth));
+  color: #b5b5b5;
+  text-align: left;
+  line-height: 1;
+}
+.book-card-single-row .medium {
+  position: relative;
 }
 
 .container {

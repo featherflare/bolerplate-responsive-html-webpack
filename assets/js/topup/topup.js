@@ -24,7 +24,7 @@ function initTopup({ topupPackage }) {
 
   topupSelectType.innerHTML = ''
   topupPackage.forEach((pack) => {
-    let amount = pack.desc.replace(' THB', '').split(', ').join('/ ')
+    let amount = pack.desc.replace('Baht', '')
     topupSelectType.innerHTML += `<div class="topup-select-type-box ${pack.code == selectBox ? 'selected' : ''}" data-id="${pack.code}">
                 <div class="topup-select-type-box-row">
                   <div class="topup-select-type-box-title">${pack.name}</div>
@@ -206,6 +206,7 @@ async function loadPackage() {
     console.log('Response:', response)
 
     setTimeout(async () => {
+      amountTopup = 0
       initTopup({ topupPackage: response })
     }, 0)
   } catch (error) {
