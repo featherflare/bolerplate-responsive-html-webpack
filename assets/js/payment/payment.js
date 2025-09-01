@@ -147,7 +147,7 @@ async function loadPaymentDetail({ paymentMethod }) {
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   const service = new NetworkService()
   const urlParams = new URLSearchParams(window.location.search)
-  transRef = urlParams.get('transaction')
+  transRef = urlParams.getAll('transaction')
 
   try {
     const response = await service.postMethod({
@@ -177,7 +177,7 @@ async function sendPaymentGen({ amount, paymentRef }) {
       header: { Authorization: `bearer ${accessToken}` },
       body: {
         mobileNo: Storage.profileData.mobile,
-        transRef: [transRef],
+        transRef: transRef,
         paymentRef: paymentRef,
         paymentType: selectBox,
         amount: amount,

@@ -30,7 +30,7 @@
   font-style: normal;
 }
 
-.prompt-regular, .containerBG .container .proclass-container .proclass-list .proclass-card .proclass-card-btn, .containerBG .container .proclass-container .proclass-list .proclass-card .proclass-card-amount span, .containerBG .container .proclass-container .proclass-list .proclass-card .proclass-card-text .proclass-card-text-detail, .book-card-single-row {
+.prompt-regular, .containerBG .container .proclass-container .proclass-list .proclass-card .proclass-card-btn, .containerBG .container .proclass-container .proclass-list .proclass-card .proclass-card-amount span, .containerBG .container .proclass-container .proclass-list .proclass-card .proclass-card-text .proclass-card-text-detail, .book-card-single-row .book-card-single-row-left .book-card-single-row-text span, .book-card-single-row {
   font-family: "Prompt", sans-serif;
   font-weight: 400;
   font-style: normal;
@@ -48,7 +48,7 @@
   font-style: normal;
 }
 
-.prompt-bold, .book-card-single-row .book-card-single-row-left .bold, .book-card-2-row .book-card-2-row-row.header {
+.prompt-bold, .book-card-single-row .book-card-single-row-left, .book-card-2-row .book-card-2-row-row.header {
   font-family: "Prompt", sans-serif;
   font-weight: 700;
   font-style: normal;
@@ -378,7 +378,7 @@ body {
 
 .book-card-single-row {
   position: relative;
-  font-size: calc(4 * var(--perwidth));
+  font-size: calc(3.5 * var(--perwidth));
   color: #333333;
   text-align: center;
   line-height: 1;
@@ -438,6 +438,12 @@ body {
   align-items: center;
   gap: calc(2 * var(--perwidth));
 }
+.book-card-single-row .book-card-single-row-left .book-card-single-row-text span {
+  font-size: calc(2 * var(--perwidth));
+  color: #c1c1c1;
+  text-align: center;
+  line-height: 1;
+}
 .book-card-single-row .book-card-single-row-left .book-card-single-row-divider {
   font-size: calc(4 * var(--perwidth));
   color: #b5b5b5;
@@ -445,6 +451,10 @@ body {
   line-height: 1;
 }
 .book-card-single-row .medium {
+  font-size: calc(3.5 * var(--perwidth));
+  color: #587ebf;
+  text-align: center;
+  line-height: 1;
   position: relative;
 }
 

@@ -19,19 +19,29 @@ const routes = {
 function router() {
   const path = window.location.pathname
   const route = routes[path]
-  if (route) {
-    fetch(route)
-      .then((res) => res.text())
-      .then((html) => {
-        document.body.innerHTML = html
-        // window.history.pushState({}, '', path)
-        const scriptName = path.split('/').filter(Boolean).pop() || 'main'
-        setTimeout(() => loadPageScript(scriptName), 0)
-      })
-  } else {
-    document.body.innerHTML = `<h1>404 Not Found</h1>`
-  }
+
+  const routeUrl = route.startsWith('/') ? route : `/${route}`
+
+  fetch(routeUrl)
+    .then((res) => {
+      if (!res.ok) throw new Error(`Failed to fetch ${routeUrl}: ${res.status}`)
+      return res.text()
+    })
+    .then((html) => {
+      document.body.innerHTML = html
+      const scriptName =
+        path === '/'
+          ? 'main'
+          : (routeUrl.split('/').pop() || '').replace(/\.html$/, '')
+
+      setTimeout(() => loadPageScript(scriptName), 0)
+    })
+    .catch((err) => {
+      console.error(err)
+      document.body.innerHTML = `<h1>404 Not Found</h1>`
+    })
 }
+
 const pages = {
   main: () => import('/src/index.js'),
   booking: () => import('/assets/js/booking/booking.js'),
@@ -71,11 +81,11 @@ function loadPageScript(scriptName) {
 window.onpopstate = router
 window.addEventListener('DOMContentLoaded', router)
 
-function push({ route, event, replace = false }) {
+function push({ route, event, replace = false, state = {} }) {
   console.log('push')
   if (event) event.preventDefault()
   const method = replace ? 'replaceState' : 'pushState'
-  history[method]({}, '', route)
+  history[method](state, '', route)
   window.dispatchEvent(new Event('popstate'))
 }
 

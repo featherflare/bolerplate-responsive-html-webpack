@@ -15,6 +15,8 @@ import NetworkService from '../api/networkservice.js'
 import Storage from '../util/storage.js'
 import { push } from '../util/router.js'
 import Cookie from '../util/cookie.js'
+import { searchBookingData } from './select.js'
+import { getCoachDetail } from './select-coach.js'
 
 // Locale & State
 const localeMap = { th, en: enUS }
@@ -30,18 +32,121 @@ let currentLang = 'en'
 let mode = 'month'
 let yearBase = currentDate.getFullYear()
 
+let preferenceData
+
+const pagesByLocId = {}
+const lastPageByLocId = {}
+const seenSlotsByLocId = {}
+
+const slotMapByLocId = {}
+const locMetaById = {}
+const selectedSlots = []
+const selectedSlotKeysByLocId = {}
+
 // DOM Elements
 const calendarBody = document.getElementById('calendarBody')
 const monthYear = document.getElementById('monthYear')
-const locationBody = document.getElementById('locationBody')
-const timeBody = document.getElementById('timeBody')
-const courtBody = document.getElementById('courtBody')
 
 // New logic: generate a list of allowed dates (14 days from today)
 const today = startOfDay(new Date())
 const allowedDates = Array.from({ length: 14 }, (_, i) =>
   addDays(today, i)
 ).map(startOfDay)
+
+function ensureLocState(locIdRaw) {
+  const locId = String(locIdRaw)
+  if (!pagesByLocId[locId]) pagesByLocId[locId] = 1
+  if (!(locId in lastPageByLocId)) lastPageByLocId[locId] = false
+  if (!seenSlotsByLocId[locId]) seenSlotsByLocId[locId] = new Set()
+  if (!slotMapByLocId[locId]) slotMapByLocId[locId] = new Map()
+  if (!selectedSlotKeysByLocId[locId])
+    selectedSlotKeysByLocId[locId] = new Set()
+  return locId
+}
+
+function slotKey(book) {
+  return String(
+    book.slotId ??
+      `${book.date}|${book.timeId ?? book.timeName ?? ''}|${book.courtId ?? book.courtName ?? ''}`
+  )
+}
+
+function safeDateParts(raw) {
+  const dt = new Date(raw)
+  if (isNaN(dt.valueOf())) {
+    return { label: String(raw), labelDay: '' }
+  }
+  return {
+    label: format(dt, 'dd MMM.', { locale: enUS }),
+    labelDay: format(dt, '(eee)', { locale: enUS }),
+  }
+}
+
+function appendSlotsToList(listEl, slots, locIdRaw) {
+  const locId = ensureLocState(String(locIdRaw))
+  const seen = seenSlotsByLocId[locId]
+  const slotMap = slotMapByLocId[locId]
+  const selectedSet = selectedSlotKeysByLocId[locId]
+
+  let appended = 0
+
+  slots.forEach((book) => {
+    const key = slotKey(book)
+    if (seen.has(key)) return
+    seen.add(key)
+    slotMap.set(key, book)
+
+    const { label, labelDay } = safeDateParts(book.date)
+
+    const row = document.createElement('div')
+    const left = document.createElement('div')
+    const t1 = document.createElement('div')
+    const t2 = document.createElement('div')
+    const t3 = document.createElement('div')
+    const t4 = document.createElement('div')
+    const d1 = document.createElement('div')
+    const d2 = document.createElement('div')
+
+    row.classList.add('book-card-single-row')
+    left.classList.add('book-card-single-row-left')
+    t1.classList.add('book-card-single-row-text')
+    t2.classList.add('book-card-single-row-text')
+    t3.classList.add('book-card-single-row-text')
+    t4.classList.add('book-card-single-row-text')
+    d1.classList.add('book-card-single-row-divider')
+    d2.classList.add('book-card-single-row-divider')
+
+    row.dataset.locId = String(locId)
+    row.dataset.slotKey = key
+    row.tabIndex = 0
+    row.setAttribute('role', 'button')
+
+    d1.textContent = '|'
+    d2.textContent = '|'
+
+    t1.innerHTML = `${label}<span>${labelDay}</span>`
+    left.appendChild(t1)
+    left.appendChild(d1)
+
+    t2.textContent = book.timeName ?? ''
+    left.appendChild(t2)
+    left.appendChild(d2)
+
+    t3.textContent = book.courtName ?? ''
+    left.appendChild(t3)
+
+    row.appendChild(left)
+
+    t4.classList.add('medium')
+    t4.textContent = String(book.courtAmount ?? '')
+    row.appendChild(t4)
+
+    if (selectedSet.has(key)) row.classList.add('select')
+
+    listEl.appendChild(row)
+    appended++
+  })
+}
 
 function render() {
   console.log('rendering')
@@ -94,11 +199,23 @@ function attachCalendarEvent() {
       }
 
       console.log('Selected Dates:', selectedDates)
-      valDate.innerHTML = formatSelectedDates()
-      valDate.setAttribute('data-selected', JSON.stringify(selectedDates))
-      valDate.style.background = 'none'
-      valDate.style.width = 'calc(36 * var(--perwidth) + 0%)'
-      valDate.style.aspectRatio = '4'
+      if (selectedDates.length > 0) {
+        valDate.innerHTML = formatSelectedDates()
+        valDate.setAttribute('data-selected', JSON.stringify(selectedDates))
+        valDate.style.background = 'none'
+        valDate.style.width = 'calc(36 * var(--perwidth) + 0%)'
+        valDate.style.aspectRatio = '4'
+      } else {
+        valDate.innerHTML = ''
+        valDate.style.backgroundImage = 'url(/assets/images/add.svg)'
+        valDate.style.backgroundPosition = '50% 50%'
+        valDate.style.backgroundRepeat = 'no-repeat'
+        valDate.style.backgroundSize = 'contain'
+        valDate.style.width = 'calc(9 * var(--perwidth) + 0%)'
+        valDate.style.aspectRatio = '1'
+      }
+
+      updateBookingButtonVisibility()
       setTimeout(() => {
         renderMonth()
       }, 0)
@@ -329,12 +446,29 @@ function renderTime() {
     // update UI
     const selectTime = document.querySelector('.select-time')
     const valTime = selectTime.querySelector('.button')
-    valTime.innerHTML = selectedTime
-      .map((t) => t.name.replace(/\:00/g, '').replace('-', '–'))
-      .join(', ')
-    valTime.style.background = 'none'
-    valTime.style.width = 'calc(36 * var(--perwidth) + 0%)'
-    valTime.style.aspectRatio = '4'
+
+    console.log(selectedTime)
+
+    if (selectedTime.length > 0) {
+      console.log('if')
+      valTime.innerHTML = selectedTime
+        .map((t) => t.name.replace(/\:00/g, '').replace('-', '–'))
+        .join(', ')
+      valTime.style.background = 'none'
+      valTime.style.width = 'calc(36 * var(--perwidth) + 0%)'
+      valTime.style.aspectRatio = '4'
+    } else {
+      console.log('else')
+      valTime.innerHTML = ''
+      valTime.style.backgroundImage = 'url(/assets/images/add.svg)'
+      valTime.style.backgroundPosition = '50% 50%'
+      valTime.style.backgroundRepeat = 'no-repeat'
+      valTime.style.backgroundSize = 'contain'
+      valTime.style.width = 'calc(9 * var(--perwidth) + 0%)'
+      valTime.style.aspectRatio = '1'
+    }
+
+    updateBookingButtonVisibility()
   })
 }
 
@@ -394,10 +528,23 @@ function renderCourt() {
 
     const selectCourt = document.querySelector('.select-court')
     const valCourt = selectCourt.querySelector('.button')
-    valCourt.innerHTML = selectedCourt.map((t) => t.name).join(', ')
-    valCourt.style.background = 'none'
-    valCourt.style.width = 'calc(36 * var(--perwidth) + 0%)'
-    valCourt.style.aspectRatio = '4'
+
+    if (selectedCourt.length > 0) {
+      valCourt.innerHTML = selectedCourt.map((t) => t.name).join(', ')
+      valCourt.style.background = 'none'
+      valCourt.style.width = 'calc(36 * var(--perwidth) + 0%)'
+      valCourt.style.aspectRatio = '4'
+    } else {
+      valCourt.innerHTML = ''
+      valCourt.style.backgroundImage = 'url(/assets/images/add.svg)'
+      valCourt.style.backgroundPosition = '50% 50%'
+      valCourt.style.backgroundRepeat = 'no-repeat'
+      valCourt.style.backgroundSize = 'contain'
+      valCourt.style.width = 'calc(9 * var(--perwidth) + 0%)'
+      valCourt.style.aspectRatio = '1'
+    }
+
+    updateBookingButtonVisibility()
   })
 }
 
@@ -475,9 +622,97 @@ function renderYear() {
   calendarBody.innerHTML = `<div class="year-grid">${html}</div>`
 }
 
-function initBooking() {
+function updateBookingButtonVisibility() {
+  const submitBtn = document.querySelector('.booking-btn-submit')
+  const recommendBox = document.querySelector('.recommend-booking')
+  const bookingSelectFilter = document.querySelector('.booking-select-filter')
+
+  const hasAllSelections =
+    selectedDates.length > 0 ||
+    selectedCourt.length > 0 ||
+    selectedTime.length > 0
+
+  if (submitBtn) {
+    submitBtn.style.display = hasAllSelections ? 'block' : 'none'
+  }
+
+  if (recommendBox) {
+    recommendBox.style.display = hasAllSelections ? 'none' : 'block'
+  }
+
+  if (bookingSelectFilter) {
+    if (bookingSelectFilter.style.display !== 'none')
+      bookingSelectFilter.style.display = hasAllSelections ? 'flex' : 'block'
+  }
+}
+
+function resetAllSlotState() {
+  Object.keys(seenSlotsByLocId).forEach((k) => seenSlotsByLocId[k].clear?.())
+  Object.keys(slotMapByLocId).forEach((k) => slotMapByLocId[k].clear?.())
+  Object.keys(selectedSlotKeysByLocId).forEach((k) =>
+    selectedSlotKeysByLocId[k].clear?.()
+  )
+}
+
+export function initBooking() {
   const backBtn = document.querySelector('.appbar-back')
-  backBtn.addEventListener('click', pushToHome)
+  backBtn.onclick = pushToHome
+
+  const bookingSelectFilter = document.querySelector('.booking-select-filter')
+  const bookingRecommended = document.querySelector('.booking-recommended')
+  const bookingSelectCoach = document.querySelector('.booking-select-coach')
+  const bookingSummary = document.querySelector('.booking-summary')
+  const bGImg = document.querySelector('.BG-img')
+
+  bookingSelectFilter.style.display = 'block'
+  bookingRecommended.style.display = 'none'
+  bookingSelectCoach.style.display = 'none'
+  bookingSummary.style.display = 'none'
+  bGImg.style.display = 'none'
+
+  if (sessionStorage.getItem('clearBookingSelections') === '1') {
+    selectedDates = []
+    selectedCourt = []
+    selectedTime = []
+
+    render()
+    attachCalendarEvent()
+
+    const selectDate = document.querySelector('.select-date .button')
+    const selectTime = document.querySelector('.select-time .button')
+    const selectCourt = document.querySelector('.select-court .button')
+
+    if (selectDate) {
+      selectDate.innerHTML = ''
+      selectDate.style.backgroundImage = 'url(/assets/images/add.svg)'
+      selectDate.style.backgroundPosition = '50% 50%'
+      selectDate.style.backgroundRepeat = 'no-repeat'
+      selectDate.style.backgroundSize = 'contain'
+      selectDate.style.width = 'calc(9 * var(--perwidth) + 0%)'
+      selectDate.style.aspectRatio = '1'
+    }
+    if (selectTime) {
+      selectTime.innerHTML = ''
+      selectTime.style.backgroundImage = 'url(/assets/images/add.svg)'
+      selectTime.style.backgroundPosition = '50% 50%'
+      selectTime.style.backgroundRepeat = 'no-repeat'
+      selectTime.style.backgroundSize = 'contain'
+      selectTime.style.width = 'calc(9 * var(--perwidth) + 0%)'
+      selectTime.style.aspectRatio = '1'
+    }
+    if (selectCourt) {
+      selectCourt.innerHTML = ''
+      selectCourt.style.backgroundImage = 'url(/assets/images/add.svg)'
+      selectCourt.style.backgroundPosition = '50% 50%'
+      selectCourt.style.backgroundRepeat = 'no-repeat'
+      selectCourt.style.backgroundSize = 'contain'
+      selectCourt.style.width = 'calc(9 * var(--perwidth) + 0%)'
+      selectCourt.style.aspectRatio = '1'
+    }
+
+    updateBookingButtonVisibility()
+    sessionStorage.removeItem('clearBookingSelections')
+  }
 
   const calendarContainer = document.querySelector('.calendar-container')
   const locationContainer = document.querySelector('.location-container')
@@ -540,24 +775,164 @@ function initBooking() {
       if (selectedLocation !== '' && selectedLocation !== null)
         selectLocation.innerHTML = `
       <div><span class="location-icon"></span> ${selectedLocation.name}</div>`
-      if (selectedDates.length !== 0 && selectedDates !== null)
+      if (selectedDates.length > 0) {
         valDate.innerHTML = formatSelectedDates()
-      if (selectedTime !== '' && selectedTime !== null)
+      } else {
+        valDate.innerHTML = ''
+        valDate.style.backgroundImage = 'url(/assets/images/add.svg)'
+        valDate.style.backgroundPosition = '50% 50%'
+        valDate.style.backgroundRepeat = 'no-repeat'
+        valDate.style.backgroundSize = 'contain'
+        valDate.style.width = 'calc(9 * var(--perwidth) + 0%)'
+        valDate.style.aspectRatio = '1'
+      }
+      if (selectedTime.length > 0) {
         valTime.innerHTML = selectedTime
           .map((t) => t.name.replace(/\:00/g, '').replace('-', '–'))
           .join(', ')
-      if (selectedCourt !== '' && selectedCourt !== null)
+      } else {
+        valTime.innerHTML = ''
+        valTime.style.backgroundImage = 'url(/assets/images/add.svg)'
+        valTime.style.backgroundPosition = '50% 50%'
+        valTime.style.backgroundRepeat = 'no-repeat'
+        valTime.style.backgroundSize = 'contain'
+        valTime.style.width = 'calc(9 * var(--perwidth) + 0%)'
+        valTime.style.aspectRatio = '1'
+      }
+      if (selectedCourt.length > 0) {
         valCourt.innerHTML = selectedCourt.map((t) => t.name).join(', ')
+      } else {
+        valCourt.innerHTML = ''
+        valCourt.style.backgroundImage = 'url(/assets/images/add.svg)'
+        valCourt.style.backgroundPosition = '50% 50%'
+        valCourt.style.backgroundRepeat = 'no-repeat'
+        valCourt.style.backgroundSize = 'contain'
+        valCourt.style.width = 'calc(9 * var(--perwidth) + 0%)'
+        valCourt.style.aspectRatio = '1'
+      }
 
       calendarContainer.classList.remove('show')
       locationContainer.classList.remove('show')
       timeContainer.classList.remove('show')
       courtContainer.classList.remove('show')
+
+      updateBookingButtonVisibility()
     }
+  })
+
+  resetAllSlotState()
+
+  const recommendedBookingLocationGroup = document.querySelector(
+    '.recommend-booking-location-group'
+  )
+
+  recommendedBookingLocationGroup.innerHTML = ''
+
+  console.log('init')
+
+  preferenceData.forEach((loc) => {
+    ensureLocState(String(loc.locId))
+    locMetaById[loc.locId] = {
+      locId: loc.locId,
+      locName: loc.locName,
+      locAddress: loc.locAddress,
+    }
+
+    const list = document.createElement('div')
+    list.classList.add('recommend-booking-location-group-list')
+
+    const header = document.createElement('div')
+    header.classList.add('recommend-booking-location-group-header')
+    header.innerHTML = `${loc.locName} <span>${loc.locAddress}</span>`
+    list.appendChild(header)
+
+    appendSlotsToList(list, loc.slots || [], String(loc.locId))
+    recommendedBookingLocationGroup.appendChild(list)
+  })
+
+  recommendedBookingLocationGroup.addEventListener('click', async (ev) => {
+    const clickedRow = ev.target.closest?.('.book-card-single-row')
+    if (clickedRow) {
+      const locId = ensureLocState(String(clickedRow.dataset.locId))
+      const key = clickedRow.dataset.slotKey
+      if (!locId || !key) return
+
+      const selectedSet = selectedSlotKeysByLocId[locId]
+      const slot = slotMapByLocId[locId]?.get(key)
+      const locMeta = locMetaById[locId] || { locId }
+
+      if (clickedRow.classList.contains('select')) {
+        clickedRow.classList.remove('select')
+        selectedSet.delete(key)
+        const idx = selectedSlots.findIndex(
+          (s) => s.__locId === locId && s.__slotKey === key
+        )
+        if (idx !== -1) selectedSlots.splice(idx, 1)
+      } else {
+        clickedRow.classList.add('select')
+        selectedSet.add(key)
+        selectedSlots.push({
+          ...slot,
+          ...locMeta,
+          __locId: locId,
+          __slotKey: key,
+        })
+      }
+      return
+    }
+  })
+
+  const recommendedBookingBtn = document.querySelector('.recommend-booking-btn')
+
+  recommendedBookingBtn.addEventListener('click', () => {
+    console.log(selectedSlots)
+    sessionStorage.setItem('selectCoachFrom', 'booking')
+    getCoachDetail(selectedSlots)
+  })
+
+  const bookingBtnSubmit = document.querySelector('.booking-btn-submit')
+  bookingBtnSubmit.addEventListener('click', () => {
+    let dateList = []
+    let courtIDs = []
+    let timeIDs = []
+    let locationID = []
+    selectedDates.forEach((date) => {
+      dateList.push(
+        format(date, 'yyyy-MM-dd', { locale: localeMap[currentLang] })
+      )
+    })
+    selectedCourt.forEach((court) => {
+      courtIDs.push(court.courtId)
+    })
+    selectedTime.forEach((time) => {
+      timeIDs.push(time.id)
+    })
+
+    if (Storage.profileData.currentLocation.locId === 'C0') {
+      locationID = locationCon
+        .filter((loc) => loc.locId !== 'C0')
+        .map((loc) => loc.locId)
+    } else {
+      const matchedLoc = locationCon.find(
+        (loc) => loc.locId === Storage.profileData.currentLocation.locId
+      )
+      if (matchedLoc) {
+        locationID.push(matchedLoc.locId)
+      }
+    }
+    console.log(dateList)
+    console.log(courtIDs)
+    console.log(timeIDs)
+    console.log(locationID)
+    const backBtn = document.querySelector('.appbar-back')
+    backBtn.removeEventListener('click', pushToHome)
+    searchBookingData(dateList, courtIDs, locationID, timeIDs)
   })
 }
 
 async function loadProfile() {
+  selectedSlots.length = 0
+
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   const service = new NetworkService()
 
@@ -597,13 +972,14 @@ async function loadProfile() {
     loadStaticVal()
   } catch (error) {
     console.error('Login failed:', error)
-    // pushToLogin()
+    pushToLogin()
   }
 }
 
 async function loadStaticVal() {
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   const service = new NetworkService()
+  const myLocId = Storage.profileData.currentLocation.locId
 
   try {
     const response = await service.getMethod({
@@ -614,21 +990,28 @@ async function loadStaticVal() {
 
     locationCon = response
     if (locationCon && Array.isArray(locationCon)) {
-      const selectedLo = locationCon.find(
-        (lo) => lo.locId === Storage.profileData.currentLocation.locId
-      )
+      const selectedLo = locationCon.find((lo) => lo.locId === myLocId)
       console.log(selectedLo)
       selectedLocation = selectedLo
       renderLocation()
     }
   } catch (error) {
     console.error('Login failed:', error)
-    // pushToLogin()
+    pushToLogin()
   }
 
   try {
+    let param
+    if (myLocId != null && myLocId != '') {
+      param = NetworkAPI.queryStringFromJson({
+        locId: myLocId,
+      })
+    }
     const response = await service.getMethod({
-      api: NetworkAPI.getTime,
+      api:
+        param != '' && param != null
+          ? NetworkAPI.getTime + param
+          : NetworkAPI.getTime,
       header: { Authorization: `bearer ${accessToken}` },
     })
     console.log('Response:', response)
@@ -636,39 +1019,58 @@ async function loadStaticVal() {
     setTimeout(() => {
       timeCon = response
       renderTime()
-      initBooking()
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    // pushToLogin()
+    pushToLogin()
   }
 
   try {
-    let param
-    if (
-      Storage.profileData.currentLocation.locId != null &&
-      Storage.profileData.currentLocation.locId != ''
-    ) {
-      param = NetworkAPI.queryStringFromJson({
-        locId: Storage.profileData.currentLocation.locId,
+    const selectCourt = document.querySelector('.select-court')
+    if (myLocId != 'C0') {
+      selectCourt.style.display = 'flex'
+      let param
+      if (myLocId != null && myLocId != '') {
+        param = NetworkAPI.queryStringFromJson({
+          locId: myLocId,
+        })
+      }
+      const response = await service.getMethod({
+        api:
+          param != '' && param != null
+            ? NetworkAPI.getCourt + param
+            : NetworkAPI.getCourt,
+        header: { Authorization: `bearer ${accessToken}` },
       })
+      console.log('Response:', response)
+
+      setTimeout(() => {
+        courtCon = response
+        renderCourt()
+      }, 0)
+    } else {
+      selectCourt.style.display = 'none'
     }
-    const response = await service.getMethod({
-      api:
-        param != '' && param != null
-          ? NetworkAPI.getCourt + param
-          : NetworkAPI.getCourt,
+  } catch (error) {
+    console.error('Login failed:', error)
+    pushToLogin()
+  }
+
+  try {
+    const response = await service.postMethod({
+      api: NetworkAPI.getBookingPreference,
       header: { Authorization: `bearer ${accessToken}` },
     })
     console.log('Response:', response)
 
+    preferenceData = [response]
+
     setTimeout(() => {
-      courtCon = response
-      renderCourt()
+      initBooking()
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    // pushToLogin()
+    pushToLogin()
   }
 }
 
@@ -706,11 +1108,14 @@ async function changelocation() {
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    // pushToLogin()
+    pushToLogin()
   }
 }
 
 async function loadStaticBookingValue() {
+  selectedDates = []
+  selectedCourt = []
+  selectedTime = []
   render()
   attachCalendarEvent()
   loadProfile()
@@ -718,17 +1123,15 @@ async function loadStaticBookingValue() {
 
 function pushToHome() {
   window.scrollTo(0, 0)
+  selectedDates = []
+  selectedCourt = []
+  selectedTime = []
   push({ route: '/' })
 }
 
 function pushToLogin() {
   push({ route: '/login' })
 }
-window.addEventListener('DOMContentLoaded', async () => {
-  console.log(locationBody)
-  //   await loadStaticBookingValue()
-  //   render()
-  //   attachCalendarEvent()
-})
+window.addEventListener('DOMContentLoaded', async () => {})
 
 export default loadStaticBookingValue

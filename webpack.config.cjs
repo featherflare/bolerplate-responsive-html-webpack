@@ -40,11 +40,11 @@ module.exports = {
         { from: /^\/updateprofile$/, to: '/screen/login/updateprofile.html' },
         { from: /^\/booking$/, to: '/screen/booking/booking.html' },
         {
-          from: /^\/booking\/history$$/,
+          from: /^\/booking\/history$/,
           to: '/screen/booking/booking-history.html',
         },
         {
-          from: /^\/booking\/coach$$/,
+          from: /^\/booking\/coach$/,
           to: '/screen/booking/booking-with-coach.html',
         },
         {

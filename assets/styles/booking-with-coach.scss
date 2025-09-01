@@ -53,7 +53,7 @@
       }
       .booking-with-coach-select-coach-list {
         position: relative;
-        @include flex(space-between, center);
+        @include flex(start, start, 3);
         flex-wrap: wrap;
         @include height(0, calc(87% + 0.01px));
         overflow: auto;
@@ -129,7 +129,7 @@
           }
         }
       }
-      display: none;
+      // display: none;
     }
 
     .booking-with-coach-select-time {
@@ -319,7 +319,7 @@
         }
       }
 
-      //   display: none;
+      display: none;
     }
   }
 }

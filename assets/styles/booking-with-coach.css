@@ -30,7 +30,7 @@
   font-style: normal;
 }
 
-.prompt-regular, .coach-container .coach-modal-profile .coach-modal-profile-amount, .containerBG .container .booking-with-coach-select-time, .book-card-single-row {
+.prompt-regular, .coach-container .coach-modal-profile .coach-modal-profile-amount, .containerBG .container .booking-with-coach-select-time, .book-card-single-row .book-card-single-row-left .book-card-single-row-divider, .book-card-single-row .book-card-single-row-left .book-card-single-row-text span, .book-card-single-row, .book-card-2-row .book-card-2-row-row.location {
   font-family: "Prompt", sans-serif;
   font-weight: 400;
   font-style: normal;
@@ -48,7 +48,7 @@
   font-style: normal;
 }
 
-.prompt-bold, .coach-container .coach-modal-profile .coach-modal-profile-team, .containerBG .container .booking-with-coach-select-coach .booking-with-coach-select-coach-list .booking-with-coach-select-coach-card .booking-with-coach-select-coach-profile .booking-with-coach-select-coach-profile-team, .book-card-single-row .book-card-single-row-left .bold, .book-card-2-row .book-card-2-row-row.header {
+.prompt-bold, .coach-container .coach-modal-profile .coach-modal-profile-team, .containerBG .container .booking-with-coach-select-coach .booking-with-coach-select-coach-list .booking-with-coach-select-coach-card .booking-with-coach-select-coach-profile .booking-with-coach-select-coach-profile-team, .book-card-single-row .book-card-single-row-left, .book-card-2-row .book-card-2-row-row.header {
   font-family: "Prompt", sans-serif;
   font-weight: 700;
   font-style: normal;
@@ -308,6 +308,12 @@ body {
   align-items: center;
   gap: calc(0 * var(--perwidth));
 }
+.book-card-2-row .book-card-2-row-row.location {
+  font-size: calc(2.5 * var(--perwidth));
+  color: #b5b5b5;
+  text-align: left;
+  line-height: 1.5;
+}
 .book-card-2-row .book-card-2-row-row.header {
   display: flex;
   justify-content: flex-start;
@@ -333,6 +339,21 @@ body {
   background-position: 50% 50%;
   background-repeat: no-repeat;
   background-size: contain;
+  position: relative;
+  filter: invert(50%) sepia(11%) saturate(11%) hue-rotate(20deg) brightness(92%) contrast(85%);
+}
+.book-card-2-row .book-card-2-row-row.header .team .team-icon.knocker::before {
+  content: "";
+  background-color: #333333;
+  filter: invert(50%) sepia(11%) saturate(11%) hue-rotate(20deg) brightness(92%) contrast(85%);
+  width: calc(1.5 * var(--perwidth) + 0%);
+  height: calc(1.5 * var(--perwidth) + 0%);
+  position: absolute;
+  top: auto;
+  right: calc(-1 * var(--perwidth));
+  bottom: calc(0 * var(--perwidth));
+  left: auto;
+  border-radius: calc(4 * var(--perwidth) + 0%);
 }
 .book-card-2-row .book-card-2-row-row .book-card-2-row-date-time {
   display: flex;
@@ -378,7 +399,7 @@ body {
 
 .book-card-single-row {
   position: relative;
-  font-size: calc(4 * var(--perwidth));
+  font-size: calc(3.5 * var(--perwidth));
   color: #333333;
   text-align: center;
   line-height: 1;
@@ -438,6 +459,12 @@ body {
   align-items: center;
   gap: calc(2 * var(--perwidth));
 }
+.book-card-single-row .book-card-single-row-left .book-card-single-row-text span {
+  font-size: calc(2 * var(--perwidth));
+  color: #c1c1c1;
+  text-align: center;
+  line-height: 1;
+}
 .book-card-single-row .book-card-single-row-left .book-card-single-row-divider {
   font-size: calc(4 * var(--perwidth));
   color: #b5b5b5;
@@ -445,6 +472,10 @@ body {
   line-height: 1;
 }
 .book-card-single-row .medium {
+  font-size: calc(3.5 * var(--perwidth));
+  color: #587ebf;
+  text-align: center;
+  line-height: 1;
   position: relative;
 }
 
@@ -467,7 +498,6 @@ body {
   overflow: hidden;
   height: calc(-16 * var(--perwidth) + 100%);
   padding: calc(8 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
-  display: none;
 }
 .containerBG .container .booking-with-coach-select-coach .booking-with-coach-select-coach-header {
   height: calc(4 * var(--perwidth) + 0%);
@@ -506,9 +536,9 @@ body {
 .containerBG .container .booking-with-coach-select-coach .booking-with-coach-select-coach-list {
   position: relative;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: calc(0 * var(--perwidth));
+  justify-content: start;
+  align-items: start;
+  gap: calc(3 * var(--perwidth));
   flex-wrap: wrap;
   height: calc(0 * var(--perwidth) + 87% + 0.01px);
   overflow: auto;
@@ -728,6 +758,7 @@ body {
   gap: calc(0 * var(--perwidth));
   flex-direction: column;
   padding: calc(8 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  display: none;
 }
 .containerBG .container .booking-with-coach-confirm-top {
   width: calc(0 * var(--perwidth) + 100%);
