@@ -24,7 +24,7 @@
   font-style: normal;
 }
 
-.prompt-light, .coach-container .coach-modal-tag .coach-modal-tag-team, .coach-container .coach-modal-profile .coach-modal-profile-data .coach-modal-profile-data-divider, .coach-container .coach-modal-profile .coach-modal-profile-data .coach-modal-profile-data-detail .coach-modal-profile-data-name, .containerBG .container .booking-with-coach-confirm-bottom .booking-with-coach-confirm-col, .containerBG .container .booking-with-coach-select-time-coach-profile-divider, .containerBG .container .booking-with-coach-select-time-coach-profile-detail .booking-with-coach-select-time-coach-profile-name, .containerBG .container .booking-with-coach-select-coach .booking-with-coach-select-coach-list .booking-with-coach-select-coach-card .booking-with-coach-select-coach-fullname, .containerBG .container .booking-with-coach-select-coach .booking-with-coach-select-coach-tag .booking-with-coach-select-coach-tag-team, .containerBG .container .booking-with-coach-select-coach .booking-with-coach-select-coach-header, .book-card-2-row {
+.prompt-light, .coach-container .coach-modal-tag .coach-modal-tag-team, .coach-container .coach-modal-tag-header, .coach-container .coach-modal-profile .coach-modal-profile-data .coach-modal-profile-data-divider, .coach-container .coach-modal-profile .coach-modal-profile-data .coach-modal-profile-data-detail .coach-modal-profile-data-name, .containerBG .container .booking-with-coach-confirm-bottom .booking-with-coach-confirm-col, .containerBG .container .booking-with-coach-select-time-coach-profile-divider, .containerBG .container .booking-with-coach-select-time-coach-profile-detail .booking-with-coach-select-time-coach-profile-name, .containerBG .container .booking-with-coach-select-coach .booking-with-coach-select-coach-list .booking-with-coach-select-coach-card .booking-with-coach-select-coach-fullname, .containerBG .container .booking-with-coach-select-coach .booking-with-coach-select-coach-tag .booking-with-coach-select-coach-tag-team, .containerBG .container .booking-with-coach-select-coach .booking-with-coach-select-coach-header, .book-card-2-row {
   font-family: "Prompt", sans-serif;
   font-weight: 300;
   font-style: normal;
@@ -552,7 +552,7 @@ body {
   box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.1490196078);
   width: calc(26 * var(--perwidth) + 0%);
   overflow: hidden;
-  margin: calc(0 * var(--perwidth) + 0%) calc(1 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%) calc(1 * var(--perwidth) + 0%);
+  margin: calc(0 * var(--perwidth) + 0%) calc(0.5 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%) calc(0.5 * var(--perwidth) + 0%);
   border-radius: calc(4 * var(--perwidth) + 0%);
   background-color: #dadada;
 }
@@ -855,6 +855,7 @@ body {
 }
 
 .coach-container {
+  z-index: 10;
   position: fixed;
   width: calc(88 * var(--perwidth) + 0%);
   margin: auto;
@@ -890,15 +891,41 @@ body {
 }
 .coach-container .coach-modal-profile .coach-modal-profile-team {
   height: calc(40 * var(--perwidth) + 0%);
+  width: calc(32 * var(--perwidth) + 0%);
   position: absolute;
   top: calc(2 * var(--perwidth));
   right: auto;
   bottom: auto;
-  left: calc(23 * var(--perwidth));
-  font-size: calc(12 * var(--perwidth));
+  left: calc(20 * var(--perwidth));
+  font-size: calc(9 * var(--perwidth));
   color: #10183f;
-  text-align: left;
-  line-height: 1.5;
+  text-align: right;
+  line-height: 1;
+  white-space: break-spaces;
+  word-wrap: normal;
+  overflow-wrap: anywhere;
+}
+.coach-container .coach-modal-profile .coach-modal-profile-team#TTA {
+  position: absolute;
+  top: calc(2 * var(--perwidth));
+  right: auto;
+  bottom: auto;
+  left: calc(13 * var(--perwidth));
+  font-size: calc(15 * var(--perwidth));
+  color: #10183f;
+  text-align: right;
+  line-height: 1;
+}
+.coach-container .coach-modal-profile .coach-modal-profile-team#CRYSTAL {
+  position: absolute;
+  top: calc(8 * var(--perwidth));
+  right: auto;
+  bottom: auto;
+  left: calc(20 * var(--perwidth));
+  font-size: calc(7 * var(--perwidth));
+  color: #10183f;
+  text-align: right;
+  line-height: 1;
 }
 .coach-container .coach-modal-profile .coach-modal-profile-img {
   position: absolute;
@@ -1015,6 +1042,13 @@ body {
   box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.1490196078);
   color: #fff;
 }
+.coach-container .coach-modal-tag-header {
+  margin: calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  font-size: calc(3.5 * var(--perwidth));
+  color: #b5b5b5;
+  text-align: left;
+  line-height: 1;
+}
 .coach-container .coach-modal-tag {
   height: calc(11 * var(--perwidth) + 0%);
   position: relative;
@@ -1027,7 +1061,7 @@ body {
   overflow: hidden;
   width: -moz-fit-content;
   width: fit-content;
-  margin: calc(6 * var(--perwidth)) auto;
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
 }
 .coach-container .coach-modal-tag .coach-modal-tag-team {
   font-size: calc(4 * var(--perwidth));
@@ -1035,13 +1069,13 @@ body {
   text-align: center;
   line-height: normal;
   border-left: 1px solid #dddddd;
-  padding: calc(2.5 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%);
+  padding: calc(2.5 * var(--perwidth) + 0%) calc(3 * var(--perwidth) + 0%);
 }
 .coach-container .coach-modal-tag .coach-modal-tag-team .coach-modal-team {
   padding: calc(1 * var(--perwidth) + 0%) calc(2.75 * var(--perwidth) + 0%) calc(1 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%);
   border-radius: calc(4 * var(--perwidth) + 0%);
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
   gap: calc(0 * var(--perwidth));
   height: calc(3 * var(--perwidth) + 0.01px);
@@ -1055,7 +1089,21 @@ body {
   background-position: 50% 50%;
   background-repeat: no-repeat;
   background-size: contain;
+  position: relative;
   filter: invert(50%) sepia(11%) saturate(11%) hue-rotate(20deg) brightness(92%) contrast(85%);
+}
+.coach-container .coach-modal-tag .coach-modal-tag-team .coach-modal-team .coach-modal-team-icon.knocker::before {
+  content: "";
+  background-color: #333333;
+  filter: invert(50%) sepia(11%) saturate(11%) hue-rotate(20deg) brightness(92%) contrast(85%);
+  width: calc(1.5 * var(--perwidth) + 0%);
+  height: calc(1.5 * var(--perwidth) + 0%);
+  position: absolute;
+  top: auto;
+  right: calc(-1 * var(--perwidth));
+  bottom: calc(0 * var(--perwidth));
+  left: auto;
+  border-radius: calc(4 * var(--perwidth) + 0%);
 }
 .coach-container .coach-modal-tag .coach-modal-tag-team.active {
   color: #f3f3f3;

@@ -693,12 +693,14 @@ function routingPage() {
   const walletTotalBtn = document.querySelector('.wallet-total-btn')
   const bookingCourt = document.querySelector('.booking-court')
   const coachSelectHeader = document.querySelector('.coach-select-header')
-  const bookinghistory = document.querySelector('.booking-history-btn')
+  const pending = document.querySelector('.booking-history-btn.pending')
+  const unpaid = document.querySelector('.booking-history-btn.unpaid')
 
   headerProfile.onclick = () => safePush({ route: '/updateprofile' })
   walletTotalBtn.onclick = () => safePush({ route: '/topup' })
   bookingCourt.onclick = () => safePush({ route: '/booking' })
-  bookinghistory.onclick = () => safePush({ route: '/booking/history' })
+  pending.onclick = () => safePush({ route: '/booking/history?tap=2' })
+  unpaid.onclick = () => safePush({ route: '/booking/history?tap=1' })
   coachSelectHeader.onclick = () => safePush({ route: '/booking/coach' })
 }
 

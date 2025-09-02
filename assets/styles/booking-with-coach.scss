@@ -66,7 +66,7 @@
           box-shadow: $button-shadow;
           @include width(26);
           overflow: hidden;
-          @include margin4(0, 1, 5, 1);
+          @include margin4(0, 0.5, 5, 0.5);
           @include border-radius(4);
           background-color: $box-color;
           .booking-with-coach-select-coach-profile {
@@ -325,6 +325,7 @@
 }
 
 .coach-container {
+  z-index: 10;
   position: fixed;
   @include width(88);
   @extend .prompt-semibold;
@@ -356,9 +357,21 @@
     }
     .coach-modal-profile-team {
       @include height(40);
-      @include absolute(2, auto, auto, 23);
+      @include width(32);
       @extend .prompt-bold;
-      @include fontstyle(12, $primary-color, left, 1.5);
+      @include absolute(2, auto, auto, 20);
+      @include fontstyle(9, $primary-color, right, 1);
+      white-space: break-spaces;
+      word-wrap: normal;
+      overflow-wrap: anywhere;
+      &#TTA {
+        @include absolute(2, auto, auto, 13);
+        @include fontstyle(15, $primary-color, right, 1);
+      }
+      &#CRYSTAL {
+        @include absolute(8, auto, auto, 20);
+        @include fontstyle(7, $primary-color, right, 1);
+      }
     }
     .coach-modal-profile-img {
       @include absolute(auto, auto, 0, 1);
@@ -444,6 +457,11 @@
       color: #fff;
     }
   }
+  .coach-modal-tag-header {
+    @include margin4(6, 0, 0, 0);
+    @extend .prompt-light;
+    @include fontstyle(3.5, $placeholder-color, left, 1);
+  }
   .coach-modal-tag {
     @include height(11);
     position: relative;
@@ -452,16 +470,16 @@
     @include border-radius(3);
     overflow: hidden;
     width: fit-content;
-    margin: calc(6 * var(--perwidth)) auto;
+    @include margin4(0, 0, 6, 0);
     .coach-modal-tag-team {
       @extend .prompt-light;
       @include fontstyle(4, $textread-medium-color);
       border-left: 1px solid $border-color;
-      @include padding2(2.5, 5);
+      @include padding2(2.5, 3);
       .coach-modal-team {
         @include padding4(1, 2.75, 1, 2);
         @include border-radius(4);
-        @include flex(flex-start, center);
+        @include flex(center, center);
         @include height(3, 0.01px);
         .coach-modal-team-icon {
           @include width(3);
@@ -473,8 +491,19 @@
             50% 50%,
             contain
           );
+          position: relative;
           filter: invert(50%) sepia(11%) saturate(11%) hue-rotate(20deg)
             brightness(92%) contrast(85%);
+          &.knocker::before {
+            content: '';
+            background-color: $textread-color;
+            filter: invert(50%) sepia(11%) saturate(11%) hue-rotate(20deg)
+              brightness(92%) contrast(85%);
+            @include width(1.5);
+            @include height(1.5);
+            @include absolute(auto, -1, 0);
+            @include border-radius(4);
+          }
         }
       }
 

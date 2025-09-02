@@ -23,71 +23,121 @@
       @include padding2(8, 0);
       .booking-history-top {
         position: relative;
-        @include height(30);
+        @include height(21);
         .booking-history-top-type {
           position: relative;
           @include width(88);
           @include flex(center, center);
           @include height(11.25);
           @extend .prompt-semibold;
-          @include fontstyle(4.5, $textread-color, center, 2.5);
+          @include fontstyle(4, $textread-color, center, 2.5);
           background-color: $box-color;
           @include border-radius(20);
-          .booking-history-top-type-all,
-          .booking-history-top-type-unpaid {
+          .booking-history-top-type-text {
             position: relative;
-            @include width(44);
+            @include width(29);
             &.select {
               color: #fff;
             }
           }
           .booking-history-top-type-box {
-            @include absolute(auto, auto, auto, 0);
-            @include height(11.25);
+            transition: 0.3s left ease-in-out;
+            @include absolute(auto, auto, auto, 0.75);
+            @include height(10);
             background-color: $primary-color;
             @include border-radius(20);
-            @include width(44);
+            @include width(29);
           }
         }
-        .booking-history-top-location {
-          position: relative;
-          @include width(88);
-          @include flex(center, center, 3);
-          @include padding2(6, 0);
-          @include fontstyle(4.5, $textread-medium-color, center, 1.5);
+        .booking-history-select-all {
           @extend .prompt-medium;
-          .booking-history-top-location-name.select {
-            @include fontstyle(4.5, $primary-color, center, 1.5);
-          }
-          .booking-history-top-location-divider {
-            @extend .prompt-light;
-          }
+          @include fontstyle(3.5, $textread-color, right, 1.5);
+          @include padding2(4, 0);
         }
       }
       .booking-history-list {
-        @include height(0, calc(63% + 0.01px));
+        @include height(0, calc(67% + 0.01px));
         overflow: auto;
         scrollbar-width: none;
         -ms-overflow-style: none;
         &::-webkit-scrollbar {
           display: none;
         }
-        .booking-history-group {
-          .booking-history-group-header {
-            @include flex(center, center);
-            @include fontstyle(4, $textread-medium-color, center, 1);
-            @include padding4(0, 0, 2, 0);
-            &::before {
-              content: '';
-              display: inline-block;
-              @include height(6);
-              @include width(6);
-              @include backgroundimg(
-                1,
-                '/assets/images/location.svg',
-                0% -50%,
-                contain
-              );
+        &.nobottom {
+          @include height(0, calc(92% + 0.01px));
+        }
+        .booking-history-card {
+          position: relative;
+          @include width(-1, 100%);
+          background-color: $textread-light-color;
+          @include border(0.25, $border-color);
+          @include border-radius(4);
+          @include margin4(0, 0, 5, 0.5);
+          @extend .prompt-light;
+          @include fontstyle(4, $textread-color, left, 1.5);
+          .book-card-2-row {
+            @include width(-8, 100%);
+            @include padding4(3, 4, 2, 4.125);
+            @include margin4(-0.25, 0, 0, -0.25);
+          }
+          .booking-history-select-list {
+            @include padding4(2, 4, 4, 4);
+            @include fontstyle(3, #fff, center, 1.5);
+            .booking-history-coach-header {
+              @extend .prompt-medium;
+              @include fontstyle(3.5, $textread-color, left, 1.5);
+              @include margin4(0, 0, 4, 0);
+            }
+            .booking-history-coach-row {
+              @extend .prompt-semibold;
+              @include flex(center, center, 1);
+              flex-wrap: wrap;
+              .booking-history-coach-gap,
+              .booking-history-coach-close {
+                @include width(3);
+                @include padding2(3, 0);
+              }
+              .booking-history-coach-close {
+                @include width(3);
+                @include padding1(1.5);
+                background-color: #fff;
+                @include border-radius(10);
+                @include border(0.25, $placeholder-color);
+                &::after {
+                  content: '';
+                  @include width(3);
+                  display: block;
+                  @include backgroundimg(
+                    1,
+                    '/assets/images/close.svg',
+                    50% 50%,
+                    contain
+                  );
+                }
+              }
+              .booking-history-coach-name {
+                @include border-radius(10);
+                @include flex(center, center);
+                @include width(16);
+                word-wrap: normal;
+                white-space: nowrap;
+                @include padding2(2, 4);
+                background-color: $primary-color;
+              }
+            }
+            &.no-coach {
+              .booking-history-select-list-group {
+                @include flex(center, center, 3.5);
+                .booking-history-select-list-detail {
+                  background-color: #fff;
+                  @include fontstyle(3, $textread-color, left, 1.5);
+                  @include width(25);
+                  &.active {
+                    background-color: $primary-color;
+                    @include fontstyle(3, #fff, left, 1.5);
+                  }
+                }
+              }
             }
           }
         }

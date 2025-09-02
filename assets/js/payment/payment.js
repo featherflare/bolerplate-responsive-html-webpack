@@ -146,8 +146,15 @@ async function loadPaymentDetail({ paymentMethod }) {
   console.log('✅ index.js default function running')
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   const service = new NetworkService()
-  const urlParams = new URLSearchParams(window.location.search)
-  transRef = urlParams.getAll('transaction')
+  const params = new URLSearchParams(window.location.search)
+  transRef = Array.from(
+    new Set(
+      params
+        .getAll('transaction')
+        .map((v) => String(v).trim())
+        .filter(Boolean)
+    )
+  )
 
   try {
     const response = await service.postMethod({
