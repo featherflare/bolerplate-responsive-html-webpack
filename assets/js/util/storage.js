@@ -14,6 +14,7 @@ export default class Storage {
     memberNo: null,
     email: '',
     occupations: '',
+    coachId: '',
     channel: '',
     lineId: '',
     lineuuid: null,
@@ -48,6 +49,7 @@ export default class Storage {
     currentLocation,
     email,
     gender,
+    coachId,
     lineId,
     lineuuid,
     maxBookdate,
@@ -71,6 +73,7 @@ export default class Storage {
     Storage.profileData = {
       birthday: birthday,
       channel: channel,
+      coachId: coachId,
       currentLocation: currentLocation,
       email: email,
       gender: gender,

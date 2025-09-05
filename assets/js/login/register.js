@@ -30,27 +30,80 @@ let registerCon
 
 // DOM Elements
 const calendarBody = document.getElementById('calendarBody')
-const occupationBody = document.getElementById('occupationBody')
-const channelBody = document.getElementById('channelBody')
 const monthYear = document.getElementById('monthYear')
 
 function render() {
   mode === 'month' ? renderMonth() : renderYear()
 }
 
+function attachCalendarEvent() {
+  console.log('attachCalendarEvent')
+  const calendarBody = document.getElementById('calendarBody')
+
+  calendarBody.addEventListener('click', (e) => {
+    const cell = e.target.closest('td') || e.target.closest('.year-cell')
+    if (!cell) return
+
+    if (mode === 'month') {
+      if (cell.classList.contains('out')) return
+      const selectedDay = parseInt(cell.textContent, 10)
+      selectedDate = new Date(
+        currentDate.getFullYear(),
+        currentDate.getMonth(),
+        selectedDay
+      )
+      renderMonth()
+    } else {
+      e.stopPropagation()
+      const selectedYear = parseInt(cell.dataset.year, 10)
+      currentDate = new Date(selectedYear, currentDate.getMonth(), 1)
+      mode = 'month'
+      render()
+    }
+  })
+
+  // Calendar Controls
+  document.getElementById('prevMonth').onclick = () => {
+    mode === 'month'
+      ? (currentDate = addMonths(currentDate, -1))
+      : (yearBase -= 12)
+    render()
+  }
+
+  document.getElementById('nextMonth').onclick = () => {
+    mode === 'month'
+      ? (currentDate = addMonths(currentDate, 1))
+      : (yearBase += 12)
+    render()
+  }
+
+  monthYear.onclick = () => {
+    if (mode === 'month') {
+      mode = 'year'
+      yearBase = currentDate.getFullYear() - (currentDate.getFullYear() % 12)
+      render()
+    } else {
+      mode = 'month'
+      render()
+    }
+  }
+}
+
 function renderChannel() {
+  const channelBody = document.getElementById('channelBody')
   const html = registerCon.channel
-    .map((channel) => `<div class="channel-text">${channel.chanValue}</div>`)
+    .map((channel) => `<div class="channel-text">${channel.chan_value}</div>`)
     .join('')
 
   channelBody.innerHTML = `<div class="channel-divider"></div>${html}`
 }
 
 function renderOccupation() {
+  const occupationBody = document.getElementById('occupationBody')
   const html = registerCon.occupation
     .map(
       (occupation) =>
-        `<div class="occupation-text">${occupation.ocptValue}</div>`
+        `<div class="occupation-text">${occupation.ocpt_value}</div>`
     )
     .join('')
 
@@ -107,71 +160,9 @@ function renderYear() {
   calendarBody.innerHTML = `<div class="year-grid">${html}</div>`
 }
 
-// Calendar Controls
-document.getElementById('prevMonth').onclick = () => {
-  mode === 'month'
-    ? (currentDate = addMonths(currentDate, -1))
-    : (yearBase -= 12)
-  render()
-}
-
-document.getElementById('nextMonth').onclick = () => {
-  mode === 'month'
-    ? (currentDate = addMonths(currentDate, 1))
-    : (yearBase += 12)
-  render()
-}
-
-monthYear.onclick = () => {
-  if (mode === 'month') {
-    mode = 'year'
-    yearBase = currentDate.getFullYear() - (currentDate.getFullYear() % 12)
-    render()
-  } else {
-    mode = 'month'
-    render()
-  }
-}
-
-// Calendar Event
-calendarBody.addEventListener('click', (e) => {
-  const cell = e.target.closest('td') || e.target.closest('.year-cell')
-  if (!cell) return
-
-  if (mode === 'month') {
-    if (cell.classList.contains('out')) return
-    const selectedDay = parseInt(cell.textContent, 10)
-    selectedDate = new Date(
-      currentDate.getFullYear(),
-      currentDate.getMonth(),
-      selectedDay
-    )
-    renderMonth()
-  } else {
-    e.stopPropagation()
-    const selectedYear = parseInt(cell.dataset.year, 10)
-    currentDate = new Date(selectedYear, currentDate.getMonth(), 1)
-    mode = 'month'
-    render()
-  }
-})
-
-// Occupation & Channel Selection
-document.getElementById('occupationBody').addEventListener('click', (e) => {
-  const val = e.target.closest('div')?.textContent
-  if (val) selectedOccupation = val
-  renderOccupation()
-})
-
-document.getElementById('channelBody').addEventListener('click', (e) => {
-  const val = e.target.closest('div')?.textContent
-  if (val) selectedChannel = val
-  renderChannel()
-})
-
-render()
-
 async function initRegister() {
+  const occupationBody = document.getElementById('occupationBody')
+  const channelBody = document.getElementById('channelBody')
   const calendarContainer = document.querySelector('.calendar-container')
   const occupationContainer = document.querySelector('.occupation-container')
   const channelContainer = document.querySelector('.channel-container')
@@ -312,6 +303,23 @@ async function initRegister() {
       }
     }
   })
+
+  attachCalendarEvent()
+
+  // Occupation & Channel Selection
+  occupationBody.addEventListener('click', (e) => {
+    const val = e.target.closest('div')?.textContent
+    if (val) selectedOccupation = val
+    renderOccupation()
+  })
+
+  channelBody.addEventListener('click', (e) => {
+    const val = e.target.closest('div')?.textContent
+    if (val) selectedChannel = val
+    renderChannel()
+  })
+
+  render()
 }
 
 function pushToHome() {
@@ -324,7 +332,7 @@ function pushToLogin() {
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
-  initRegister()
+  // initRegister()
 })
 
 export default initRegister

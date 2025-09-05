@@ -153,8 +153,8 @@
             @include backgroundimg(
               1,
               '/assets/images/arrowleft.svg',
-              0% 50%,
-              contain
+              50% 15%,
+              200%
             );
           }
 
@@ -234,7 +234,43 @@
           }
         }
       }
-      display: none;
+      .booking-with-coach-select-time-coach-group {
+        @include padding4(0, 0, 3, 0);
+        .booking-with-coach-select-time-coach-group-header {
+          @extend .prompt-regular;
+          @include flex(center, center, 1);
+          @include fontstyle(4, $textread-medium-color, center, 1);
+          @include padding4(0, 0, 2, 0);
+          &::before {
+            content: '';
+            display: inline-block;
+            @include height(6);
+            @include width(6);
+            @include backgroundimg(
+              1,
+              '/assets/images/location.svg',
+              0% -50%,
+              contain
+            );
+          }
+        }
+        .booking-with-coach-select-time-coach-group-list {
+          &-header {
+            @include padding4(3, 0, 3, 0);
+            @extend .prompt-semibold;
+            @include fontstyle(4, $textread-color, left, 1);
+            span {
+              @extend .prompt-regular;
+            }
+          }
+          &-loading {
+            @include fontstyle(4, $textread-color, center, 1);
+            @include padding4(0, 0, 4, 0);
+            @extend .prompt-regular;
+          }
+        }
+      }
+      // display: none;
     }
 
     .booking-with-coach-confirm {
@@ -245,14 +281,92 @@
       @include padding2(8, 0);
       &-top {
         @include width(0, 100%);
+        .booking-with-coach-confirm-select-all {
+          @extend .prompt-medium;
+          @include fontstyle(3.5, $textread-color, right, 1.5);
+          @include padding2(4, 0);
+        }
         .booking-with-coach-confirm-list {
           @include width(0, 100%);
-          @include height(140, 0.1px);
+          @include padding4(0.25, 0, 0, 0);
+          @include height(119.5, 0.1px);
           overflow: auto;
           scrollbar-width: none;
           -ms-overflow-style: none;
-          &::-webkit-scrollbar {
-            display: none;
+          .booking-with-coach-confirm-card {
+            position: relative;
+            @include width(-1, 100%);
+            background-color: $textread-light-color;
+            @include border(0.25, $border-color);
+            @include border-radius(4);
+            @include margin4(0, 0, 5, 0);
+            @extend .prompt-light;
+            @include fontstyle(4, $textread-color, left, 1.5);
+            .book-card-2-row {
+              @include width(-8, 100%);
+              @include padding4(3, 4, 2, 4.125);
+              @include margin4(-0.25, 0, 0, -0.25);
+            }
+            .booking-with-coach-confirm-select-list {
+              @include padding4(2, 4, 4, 4);
+              @include fontstyle(3, #fff, center, 1.5);
+              .booking-with-coach-confirm-coach-header {
+                @extend .prompt-medium;
+                @include fontstyle(3.5, $textread-color, left, 1.5);
+                @include margin4(0, 0, 4, 0);
+              }
+              .booking-with-coach-confirm-coach-row {
+                @extend .prompt-semibold;
+                @include flex(center, center, 1);
+                flex-wrap: wrap;
+                .booking-with-coach-confirm-coach-gap,
+                .booking-with-coach-confirm-coach-close {
+                  @include width(3);
+                  @include padding2(3, 0);
+                }
+                .booking-with-coach-confirm-coach-close {
+                  @include width(3);
+                  @include padding1(1.5);
+                  background-color: #fff;
+                  @include border-radius(10);
+                  @include border(0.25, $placeholder-color);
+                  &::after {
+                    content: '';
+                    @include width(3);
+                    display: block;
+                    @include backgroundimg(
+                      1,
+                      '/assets/images/close.svg',
+                      50% 50%,
+                      contain
+                    );
+                  }
+                }
+                .booking-with-coach-confirm-coach-name {
+                  @include border-radius(10);
+                  @include flex(center, center);
+                  @include width(16);
+                  word-wrap: normal;
+                  white-space: nowrap;
+                  @include padding2(2, 4);
+                  background-color: $primary-color;
+                }
+              }
+              &.no-coach {
+                .booking-with-coach-confirm-select-list-group {
+                  @include flex(center, center, 3.5);
+                  .booking-with-coach-confirm-select-list-detail {
+                    background-color: #fff;
+                    @include fontstyle(3, $textread-color, left, 1.5);
+                    @include width(25);
+                    &.active {
+                      background-color: $primary-color;
+                      @include fontstyle(3, #fff, left, 1.5);
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -319,7 +433,7 @@
         }
       }
 
-      display: none;
+      // display: none;
     }
   }
 }

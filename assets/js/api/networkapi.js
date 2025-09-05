@@ -35,13 +35,18 @@ class NetworkAPI {
   static getLocation = '/api/v2/booking/location'
   static getBooking = '/api/v2/booking'
   static getBookingSearch = '/api/v2/booking/search'
+  static getBookingSearchbycoach = '/api/v2/booking/searchbycoach'
   // static getBookingRecommendation = '/api/v2/booking/recommendation'
   static getBookingPreference = '/api/v2/booking/preference'
+
   static getBookingUnpaid = '/api/v2/booking/unpaid'
   static getBookingPending = '/api/v2/booking/pending'
   static getBookingHistory = '/api/v2/booking/history'
 
+  static getBookingUpcoming = '/api/v2/booking/upcoming'
+
   static sendCancelBooking = '/api/v2/booking/cancel'
+  static sendCancelPayment = '/api/v2/payment/cancel'
 
   //CoachBooking
   static getCoachList = '/api/v2/coach/list'

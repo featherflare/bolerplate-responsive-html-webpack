@@ -24,7 +24,9 @@
   font-style: normal;
 }
 
-.prompt-light, .coach-container .coach-modal-tag .coach-modal-tag-team, .coach-container .coach-modal-tag-header, .coach-container .coach-modal-profile .coach-modal-profile-data .coach-modal-profile-data-divider, .coach-container .coach-modal-profile .coach-modal-profile-data .coach-modal-profile-data-detail .coach-modal-profile-data-name, .location-container .location-body, .package-section .footer .footer-bar span, .package-section .footer .footer-text .footer-text-2, .package-section .footer .footer-text .footer-text-1 span, .package-section .package-padding .proclass-list .proclass-card, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-content .propack-card-detail-content-btn, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-content .propack-card-detail-content-discount-price #bath, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-content .propack-card-detail-content-full-price, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-header .propack-card-detail-header-title .propack-card-detail-header-title-name, .package-section .package-padding .propack-list .propack-card, .package-section .package-padding .pro-package-header, .booking-section .booking-history-header span, .coach-section .home-select-coach-list .home-select-coach-card .home-select-coach-fullname, .coach-section .select-team .coach-team, .coach-section .coach-select-header, .header .booking-court .user-booking-text, .header .dashboard .wallet-row .wallet-total .wallet-total-row .wallet-total-header .wallet-total-bottom, .header .dashboard .booking-row .booking .booking-count .booking-text, .header .dashboard .booking-row .courses .header,
+.prompt-light, .coach-container .coach-modal-tag .coach-modal-tag-team, .coach-container .coach-modal-tag-header, .coach-container .coach-modal-profile .coach-modal-profile-data .coach-modal-profile-data-divider, .coach-container .coach-modal-profile .coach-modal-profile-data .coach-modal-profile-data-detail .coach-modal-profile-data-name, .location-container .location-body, .package-section .footer .footer-bar span, .package-section .footer .footer-text .footer-text-2, .package-section .footer .footer-text .footer-text-1 span, .package-section .package-padding .proclass-list .proclass-card, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-content .propack-card-detail-content-btn, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-content .propack-card-detail-content-discount-price #bath, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-content .propack-card-detail-content-full-price, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-header .propack-card-detail-header-title .propack-card-detail-header-title-name, .package-section .package-padding .propack-list .propack-card, .package-section .package-padding .pro-package-header, .booking-section .booking-history-header span, .coach-section .home-select-coach-list .home-select-coach-card .home-select-coach-fullname, .coach-section .select-team .coach-team, .coach-section .coach-select-header, .header .booking-court.coach .coach-btn, .header .booking-court .user-booking-text, .header .dashboard .wallet-row .wallet-total .wallet-total-row .wallet-total-header .wallet-total-bottom, .header .dashboard .booking-row .booking .booking-count .booking-text, .header .dashboard .booking-row .courses .review,
+.header .dashboard .booking-row .coachs .review,
+.header .dashboard .booking-row .courts .review, .header .dashboard .booking-row .courses .header,
 .header .dashboard .booking-row .coachs .header,
 .header .dashboard .booking-row .courts .header, .header .dashboard .dashboard-header, .book-card-2-row {
   font-family: "Prompt", sans-serif;
@@ -44,7 +46,7 @@
   font-style: normal;
 }
 
-.prompt-semibold, .coach-container .coach-modal-btn, .coach-container .coach-modal-profile .coach-modal-profile-data .coach-modal-profile-data-detail, .coach-container, .location-container, .package-section .footer .footer-bar, .package-section .footer .footer-text .footer-text-2 span, .package-section .footer .footer-text .footer-text-1, .package-section .package-padding .proclass-list .proclass-card .proclass-card-amount, .package-section .package-padding .proclass-list .proclass-card .proclass-card-text .proclass-card-text-class, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-content .propack-card-detail-content-discount-price, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-header .propack-card-detail-header-hour, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-header .propack-card-detail-header-title, .package-section .package-padding .pro-package-header span, .booking-section .booking-history-header, .coach-section .home-select-coach-list .home-select-coach-card .home-select-coach-nickname, .coach-section .coach-select-header span, .header .booking-court .user-booking-text .user-booking-text-2, .header .dashboard .wallet-row .wallet-total .wallet-total-row .wallet-total-num, .header .dashboard .wallet-row .wallet-your .wallet-your-text .wallet-your-text-2, .header .dashboard .booking-row .booking .booking-header, .header .dashboard .dashboard-header span, .containerBG .appbar .appbar-title {
+.prompt-semibold, .coach-container .coach-modal-btn, .coach-container .coach-modal-profile .coach-modal-profile-data .coach-modal-profile-data-detail, .coach-container, .location-container, .package-section .footer .footer-bar, .package-section .footer .footer-text .footer-text-2 span, .package-section .footer .footer-text .footer-text-1, .package-section .package-padding .proclass-list .proclass-card .proclass-card-amount, .package-section .package-padding .proclass-list .proclass-card .proclass-card-text .proclass-card-text-class, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-content .propack-card-detail-content-discount-price, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-header .propack-card-detail-header-hour, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-header .propack-card-detail-header-title, .package-section .package-padding .pro-package-header span, .booking-section .booking-history-header, .coach-section .home-select-coach-list .home-select-coach-card .home-select-coach-nickname, .coach-section .coach-select-header span, .header .booking-court.coach .coach-btn .coach-btn-text-2, .header .booking-court .user-booking-text .user-booking-text-2, .header .dashboard .wallet-row .wallet-total .wallet-total-row .wallet-total-num, .header .dashboard .wallet-row .wallet-your .wallet-your-text .wallet-your-text-2, .header .dashboard .booking-row .booking .booking-header, .header .dashboard .dashboard-header span, .containerBG .appbar .appbar-title {
   font-family: "Prompt", sans-serif;
   font-weight: 600;
   font-style: normal;
@@ -343,6 +345,8 @@ body {
   background-position: 50% 50%;
   background-repeat: no-repeat;
   background-size: contain;
+  position: relative;
+  filter: invert(50%) sepia(11%) saturate(11%) hue-rotate(20deg) brightness(92%) contrast(85%);
 }
 .book-card-2-row .book-card-2-row-row.header .team .team-icon.knocker::before {
   content: "";
@@ -611,6 +615,44 @@ body {
   text-align: right;
   line-height: 1;
 }
+.header .dashboard .booking-row .courses .gap,
+.header .dashboard .booking-row .courses .review,
+.header .dashboard .booking-row .coachs .gap,
+.header .dashboard .booking-row .coachs .review,
+.header .dashboard .booking-row .courts .gap,
+.header .dashboard .booking-row .courts .review {
+  height: calc(4 * var(--perwidth) + 0%);
+}
+.header .dashboard .booking-row .courses .review,
+.header .dashboard .booking-row .coachs .review,
+.header .dashboard .booking-row .courts .review {
+  padding: calc(0 * var(--perwidth) + 0%) calc(8 * var(--perwidth) + 0%);
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(-2.75 * var(--perwidth) + 0%);
+  border-radius: calc(4 * var(--perwidth) + 0%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: calc(0.5 * var(--perwidth));
+  background-color: #10183f;
+  font-size: calc(2.5 * var(--perwidth));
+  color: #f3f3f3;
+  text-align: center;
+  line-height: 0.9;
+}
+.header .dashboard .booking-row .courses .review::before,
+.header .dashboard .booking-row .coachs .review::before,
+.header .dashboard .booking-row .courts .review::before {
+  content: "";
+  padding: calc(2 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%);
+  display: block;
+  aspect-ratio: 1;
+  background-image: url("/assets/images/star.svg");
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  height: calc(4 * var(--perwidth) + 0%);
+  width: calc(4 * var(--perwidth) + 0%);
+}
 .header .dashboard .booking-row .courses .icon {
   aspect-ratio: 1;
   background-image: url("/assets/images/courses.svg");
@@ -819,7 +861,53 @@ body {
   background-repeat: no-repeat;
   background-size: contain;
 }
-
+.header .booking-court.coach {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: calc(0 * var(--perwidth));
+}
+.header .booking-court.coach .coach-btn {
+  width: calc(0 * var(--perwidth) + 35%);
+  border-left: calc(0.25 * var(--perwidth)) dashed #f3f3f3;
+  font-size: calc(4 * var(--perwidth));
+  color: #f3f3f3;
+  text-align: center;
+  line-height: 1;
+}
+.header .booking-court.coach .coach-btn .coach-btn-icon {
+  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
+.header .booking-court.coach .coach-btn.find-court {
+  border-left: none;
+}
+.header .booking-court.coach .coach-btn.find-court .coach-btn-icon {
+  height: calc(8 * var(--perwidth) + 0%);
+  filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(319deg) brightness(102%) contrast(101%);
+  aspect-ratio: 2.2;
+  background-image: url("/assets/images/courts.svg");
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.header .booking-court.coach .coach-btn.coach-booking .coach-btn-icon {
+  height: calc(8 * var(--perwidth) + 0%);
+  filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(319deg) brightness(102%) contrast(101%);
+  aspect-ratio: 2.2;
+  background-image: url("/assets/images/courses.svg");
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.header .booking-court.coach .coach-btn.coach-checkin .coach-btn-icon {
+  height: calc(8 * var(--perwidth) + 0%);
+  filter: invert(0%) sepia(100%) saturate(0%) hue-rotate(319deg) brightness(102%) contrast(101%);
+  aspect-ratio: 2.2;
+  background-image: url("/assets/images/checkin.svg");
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
 .coach-section {
   background-color: #fff;
   width: calc(-12 * var(--perwidth) + 100%);

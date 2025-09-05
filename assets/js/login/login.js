@@ -70,14 +70,13 @@ async function fetchAccessToken(sessionid) {
     const response = await service.postMethod({
       api: NetworkAPI.lineVerify + param,
     })
-    if (response.code == 'USR001') {
+    if (response.code == 'USR003') {
       Cookie.setCookie({ key: 'accessToken', value: response.data.accessToken })
-      push({ route: '/register?login=mobile' })
+      push({ route: '/register?login=line' })
     } else {
       Cookie.setCookie({ key: 'accessToken', value: response.data.accessToken })
       pushToHome()
     }
-    pushToHome()
     console.log('Response:', response)
   } catch (error) {
     console.error('Login failed:', error)

@@ -30,6 +30,7 @@ async function getprofile() {
     Storage.setProfile({
       birthday: response.birthday,
       channel: response.channel,
+      coachId: response.coachId,
       currentLocation: response.currentLocation,
       email: response.email,
       gender: response.gender,
@@ -85,7 +86,7 @@ async function getCoachList() {
 async function getLocation() {
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   const service = new NetworkService()
-  const myLocId = Storage.profileData.currentLocation.locId
+  const myLocId = Storage?.profileData?.currentLocation?.locId ?? null
 
   try {
     const response = await service.getMethod({
@@ -96,10 +97,25 @@ async function getLocation() {
 
     locationCon = response
     if (locationCon && Array.isArray(locationCon)) {
-      const selectedLo = locationCon.find((lo) => lo.locId === myLocId)
+      const selectedLo = myLocId
+        ? locationCon.find((lo) => lo.locId === myLocId)
+        : null
       console.log(selectedLo)
-      selectedLocation = selectedLo
+      selectedLocation = selectedLo || null
       renderLocation()
+
+      if (myLocId === null || !selectedLo) {
+        const locationContainer = document.querySelector('.location-container')
+        const selectLocationEl = document.querySelector('.select-location')
+
+        if (selectLocationEl) {
+          selectLocationEl.innerHTML = `<div><span class="location-icon"></span> Select location</div>`
+        }
+
+        requestAnimationFrame(() => {
+          locationContainer?.classList.add('show')
+        })
+      }
     }
   } catch (error) {
     console.error('Login failed:', error)
@@ -107,18 +123,21 @@ async function getLocation() {
   }
 }
 
-async function getBookingUnpaid() {
+async function getBookingUpcoming() {
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   const service = new NetworkService()
 
   try {
     const response = await service.postMethod({
-      api: NetworkAPI.getBookingUnpaid,
+      api: NetworkAPI.getBookingUpcoming,
       header: { Authorization: `bearer ${accessToken}` },
     })
     console.log('Response:', response)
 
-    setTimeout(() => {}, 0)
+    setTimeout(() => {
+      const container = document.querySelector('.booking-history-group')
+      renderBookingUpcoming(container, response)
+    }, 0)
   } catch (error) {
     console.error('Login failed:', error)
     push({ route: '/login' })
@@ -129,11 +148,176 @@ async function getData() {
   await getprofile()
   await getLocation()
   await getCoachList()
-  await getBookingUnpaid()
+  await getBookingUpcoming()
 
   return () => {
     initHome()
   }
+}
+function intFrom(v) {
+  const n = Number(v)
+  return Number.isFinite(n) ? n : 0
+}
+function fmtNumber(n) {
+  return new Intl.NumberFormat('th-TH', { minimumFractionDigits: 0 }).format(
+    intFrom(n)
+  )
+}
+
+function parseTeamType(raw) {
+  const s = String(raw).trim().toLowerCase()
+  const m = s.match(/\d+/) // ดึงเลขแรกถ้ามี (รองรับ "3", "x5", "5pcs")
+  if (m) return { kind: 'count', count: Math.max(0, Number(m[0])) }
+  if (s === 'knocker') return { kind: 'knocker' }
+  return { kind: 'none' }
+}
+
+function renderTeamIcons(container, raw, baseClass) {
+  if (!container) return
+  container.querySelectorAll(`.${baseClass}`).forEach((el) => el.remove())
+
+  const res = parseTeamType(raw)
+  const show = () => {
+    container.style.display =
+      container.tagName === 'SPAN' ? 'inline-flex' : 'flex'
+  }
+  const hide = () => {
+    container.style.display = 'none'
+  }
+
+  if (res.kind === 'count' && res.count > 0) {
+    const frag = document.createDocumentFragment()
+    for (let i = 0; i < res.count; i++) {
+      const ic = document.createElement('div')
+      ic.classList.add(baseClass)
+      frag.appendChild(ic)
+    }
+    container.appendChild(frag)
+    show()
+  } else if (res.kind === 'knocker') {
+    const ic = document.createElement('div')
+    ic.classList.add(baseClass, 'knocker')
+    container.appendChild(ic)
+    show()
+  } else {
+    hide()
+  }
+}
+
+function parseApiDate(v) {
+  const s = String(v || '').trim()
+  if (!s) return new Date(NaN)
+
+  let m = s.match(
+    /^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2})(?::(\d{2}))?)?$/
+  )
+  if (m) {
+    const [, dd, MM, yyyy, hh = '00', mm = '00', ss = '00'] = m
+    return new Date(+yyyy, +MM - 1, +dd, +hh, +mm, +ss)
+  }
+
+  m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/)
+  if (m) {
+    const [, yyyy, MM, dd, hh = '00', mm = '00', ss = '00'] = m
+    return new Date(+yyyy, +MM - 1, +dd, +hh, +mm, +ss)
+  }
+
+  return new Date(s)
+}
+
+function renderBookingUpcoming(container, groups) {
+  if (!container) return
+  container.innerHTML = ''
+
+  const data = Array.isArray(groups) ? groups : []
+  if (data.length === 0) {
+    // container.innerHTML = `<div class="booking-empty">ไม่มีรายการล่วงหน้า</div>`
+    return
+  }
+
+  data.forEach((group) => {
+    const groupWrap = document.createElement('div')
+
+    const header = document.createElement('div')
+    header.className = 'booking-history-group-header'
+    header.innerHTML = `<div class="icon"></div>${group.locName ?? ''} <span class="place">${group.locAddress ?? ''}</span>`
+    groupWrap.appendChild(header)
+
+    const list = document.createElement('div')
+    list.className = 'booking-history-group-list'
+
+    const txs = Array.isArray(group.transaction) ? group.transaction : []
+    txs.forEach((s) => {
+      const card = document.createElement('div')
+      card.className = 'book-card-2-row'
+
+      const headerRow = document.createElement('div')
+      headerRow.className = 'book-card-2-row-row header'
+      headerRow.append('Court : ')
+
+      const courtSpan = document.createElement('span')
+      courtSpan.className = 'court'
+      courtSpan.textContent = s.courtName ?? ''
+      headerRow.appendChild(courtSpan)
+
+      const coachSpan = document.createElement('span')
+      coachSpan.className = 'coach'
+
+      const teamSpan = document.createElement('span')
+      teamSpan.className = 'team'
+      teamSpan.style.display = 'none'
+
+      if (s.coachNickName || s.coachType) {
+        const cName = s.coachNickName || ''
+        if (cName) coachSpan.textContent = ` & ${cName}`
+        headerRow.appendChild(coachSpan)
+
+        renderTeamIcons(teamSpan, s.coachType || '', 'team-icon')
+        if (teamSpan.childElementCount > 0)
+          teamSpan.style.display = 'inline-flex'
+        headerRow.appendChild(teamSpan)
+      }
+
+      const detailRow = document.createElement('div')
+      detailRow.className = 'book-card-2-row-row'
+
+      const dtWrap = document.createElement('div')
+      dtWrap.className = 'book-card-2-row-date-time'
+
+      const dateEl = document.createElement('div')
+      dateEl.className = 'book-card-2-row-date'
+      const d = parseApiDate(s.bookingDate)
+      dateEl.textContent = isNaN(+d)
+        ? s.bookingDate || ''
+        : format(d, 'dd MMM yy', { locale: enUS })
+
+      const divEl = document.createElement('div')
+      divEl.className = 'book-card-2-row-divider'
+      divEl.textContent = '|'
+
+      const timeEl = document.createElement('div')
+      timeEl.className = 'book-card-2-row-time'
+      timeEl.textContent = s.timeName || ''
+
+      dtWrap.appendChild(dateEl)
+      dtWrap.appendChild(divEl)
+      dtWrap.appendChild(timeEl)
+
+      const amountEl = document.createElement('div')
+      amountEl.className = 'book-card-2-row-amount'
+      amountEl.textContent = fmtNumber(s.totalAmount)
+
+      detailRow.appendChild(dtWrap)
+      detailRow.appendChild(amountEl)
+
+      card.appendChild(headerRow)
+      card.appendChild(detailRow)
+      list.appendChild(card)
+    })
+
+    groupWrap.appendChild(list)
+    container.appendChild(groupWrap)
+  })
 }
 
 function renderLocation() {
@@ -421,46 +605,6 @@ function updateSelectedType() {
   modalState.selectedType = rate?.type || ''
 }
 
-function parseTeamType(raw) {
-  const s = String(raw).trim().toLowerCase()
-  const m = s.match(/\d+/) // ดึงเลขแรกถ้ามี (รองรับ "3", "x5", "5pcs")
-  if (m) return { kind: 'count', count: Math.max(0, Number(m[0])) }
-  if (s === 'knocker') return { kind: 'knocker' }
-  return { kind: 'none' }
-}
-
-function renderTeamIcons(container, raw, baseClass) {
-  if (!container) return
-  container.querySelectorAll(`.${baseClass}`).forEach((el) => el.remove())
-
-  const res = parseTeamType(raw)
-  const show = () => {
-    container.style.display =
-      container.tagName === 'SPAN' ? 'inline-flex' : 'flex'
-  }
-  const hide = () => {
-    container.style.display = 'none'
-  }
-
-  if (res.kind === 'count' && res.count > 0) {
-    const frag = document.createDocumentFragment()
-    for (let i = 0; i < res.count; i++) {
-      const ic = document.createElement('div')
-      ic.classList.add(baseClass)
-      frag.appendChild(ic)
-    }
-    container.appendChild(frag)
-    show()
-  } else if (res.kind === 'knocker') {
-    const ic = document.createElement('div')
-    ic.classList.add(baseClass, 'knocker')
-    container.appendChild(ic)
-    show()
-  } else {
-    hide()
-  }
-}
-
 function openCoachModal({ slot = null, coach, cardEl, itemEl }) {
   const overlay = document.querySelector('.coach-container')
   if (!overlay) return
@@ -515,8 +659,7 @@ function openCoachModal({ slot = null, coach, cardEl, itemEl }) {
 
     const label = document.createElement('div')
     label.className = 'coach-modal-amount'
-    label.textContent = r.type || '' // แสดงชื่อแพ็กแทนจำนวนเงิน
-
+    label.textContent = r.type || ''
     tag.appendChild(team)
     tag.appendChild(label)
     tagWrap?.appendChild(tag)
@@ -642,17 +785,36 @@ function bindSelectTeamFilter() {
   container.dataset.bound = '1'
 }
 
+function hasCoachId() {
+  const v = Storage?.profileData?.coachId
+  return (
+    v !== undefined &&
+    v !== null &&
+    String(v).trim() !== '' &&
+    String(v) !== '0'
+  )
+}
+
+function toggleBookingCards() {
+  const userCard = document.querySelector('.booking-court.user')
+  const coachCard = document.querySelector('.booking-court.coach')
+  const sec = document.querySelector('.coach-section')
+  const showCoach = hasCoachId()
+
+  if (userCard) userCard.style.display = showCoach ? 'none' : 'flex'
+  if (coachCard) coachCard.style.display = showCoach ? 'flex' : 'none'
+  if (sec) sec.style.display = showCoach ? 'none' : 'block'
+}
+
 function initHome() {
   console.log('in')
   routingPage()
 
   const locationContainer = document.querySelector('.location-container')
   const dashboardHeader = document.querySelector('.dashboard-header')
-  if (
-    Storage.profileData.currentLocation.locId != null &&
-    Storage.profileData.currentLocation.locId != ''
-  ) {
-    dashboardHeader.innerHTML = `<div><span class="location-icon"></span>  ${Storage.profileData.currentLocation.name}</div>`
+
+  if (Storage?.profileData?.currentLocation?.locId) {
+    dashboardHeader.innerHTML = `<div><span class="location-icon"></span> ${Storage.profileData.currentLocation.name}</div>`
   }
 
   dashboardHeader.addEventListener('click', () => {
@@ -664,6 +826,7 @@ function initHome() {
   renderCoach()
   bindSelectTeamFilter()
   bindCoachOutsideCloseOnce()
+  toggleBookingCards()
 }
 
 let coachDocHandlerBound = false
@@ -691,14 +854,25 @@ function bindCoachOutsideCloseOnce() {
 function routingPage() {
   const headerProfile = document.querySelector('.header-profile')
   const walletTotalBtn = document.querySelector('.wallet-total-btn')
-  const bookingCourt = document.querySelector('.booking-court')
+  const bookingCourtUser = document.querySelector('.booking-court.user')
+  const btnFindCourt = document.querySelector('.coach-btn.find-court')
+  const btnCoachBooking = document.querySelector('.coach-btn.coach-booking')
+  const btnCoachCheckin = document.querySelector('.coach-btn.coach-checkin')
   const coachSelectHeader = document.querySelector('.coach-select-header')
   const pending = document.querySelector('.booking-history-btn.pending')
   const unpaid = document.querySelector('.booking-history-btn.unpaid')
+  const review = document.querySelector('.review')
 
   headerProfile.onclick = () => safePush({ route: '/updateprofile' })
   walletTotalBtn.onclick = () => safePush({ route: '/topup' })
-  bookingCourt.onclick = () => safePush({ route: '/booking' })
+  review.onclick = () => safePush({ route: '/coach/review' })
+  if (bookingCourtUser)
+    bookingCourtUser.onclick = () => safePush({ route: '/booking' })
+  if (btnFindCourt) btnFindCourt.onclick = () => safePush({ route: '/booking' })
+  if (btnCoachBooking)
+    btnCoachBooking.onclick = () => safePush({ route: '/coach/booking' })
+  if (btnCoachCheckin)
+    btnCoachCheckin.onclick = () => safePush({ route: '/coach/check-in' })
   pending.onclick = () => safePush({ route: '/booking/history?tap=2' })
   unpaid.onclick = () => safePush({ route: '/booking/history?tap=1' })
   coachSelectHeader.onclick = () => safePush({ route: '/booking/coach' })

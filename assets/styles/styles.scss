@@ -103,6 +103,32 @@
           @extend .prompt-light;
           @include fontstyle(2.5, $textread-color, right, 1);
         }
+        .gap,
+        .review {
+          @include height(4);
+        }
+        .review {
+          @include padding2(0, 8);
+          @include margin4(0, 0, 0, -2.75);
+          @include border-radius(4);
+          @include flex(center, center, 0.5);
+          background-color: $primary-color;
+          @extend .prompt-light;
+          @include fontstyle(2.5, $textread-light-color, center, 0.9);
+          &::before {
+            content: '';
+            @include padding2(2, 2);
+            display: block;
+            @include backgroundimg(
+              1,
+              '/assets/images/star.svg',
+              0% 0%,
+              contain
+            );
+            @include height(4);
+            @include width(4);
+          }
+        }
       }
 
       .courses {
@@ -303,6 +329,63 @@
         50% calc(2 * var(--perwidth)),
         contain
       );
+    }
+    &.coach {
+      @include flex(center, center);
+      .coach-btn {
+        @include width(0, 35%);
+        border-left: calc((0.25 * var(--perwidth))) dashed $textread-light-color;
+        .coach-btn-icon {
+          @include margin4(0, 0, 2, 0);
+        }
+        &.find-court {
+          border-left: none;
+          .coach-btn-icon {
+            @include height(8);
+            filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(319deg)
+              brightness(102%) contrast(101%);
+            @include backgroundimg(
+              2.2,
+              '/assets/images/courts.svg',
+              50% 50%,
+              contain
+            );
+          }
+        }
+
+        &.coach-booking {
+          .coach-btn-icon {
+            @include height(8);
+            filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(319deg)
+              brightness(102%) contrast(101%);
+            @include backgroundimg(
+              2.2,
+              '/assets/images/courses.svg',
+              50% 50%,
+              contain
+            );
+          }
+        }
+
+        &.coach-checkin {
+          .coach-btn-icon {
+            @include height(8);
+            filter: invert(0%) sepia(100%) saturate(0%) hue-rotate(319deg)
+              brightness(102%) contrast(101%);
+            @include backgroundimg(
+              2.2,
+              '/assets/images/checkin.svg',
+              50% 50%,
+              contain
+            );
+          }
+        }
+        @extend .prompt-light;
+        @include fontstyle(4, $textread-light-color, center, 1);
+        .coach-btn-text-2 {
+          @extend .prompt-semibold;
+        }
+      }
     }
   }
 }

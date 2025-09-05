@@ -54,7 +54,7 @@
   font-style: normal;
 }
 
-.prompt-regular, #containerBG .or-divider::before, #containerBG .input-bottom, #containerBG, .book-card-single-row .book-card-single-row-left .book-card-single-row-text span, .book-card-single-row {
+.prompt-regular, #containerBG .or-divider::before, #containerBG .input-bottom, #containerBG, .book-card-single-row .book-card-single-row-left .book-card-single-row-divider, .book-card-single-row .book-card-single-row-left .book-card-single-row-text span, .book-card-single-row, .book-card-2-row .book-card-2-row-row.location {
   font-family: "Prompt", sans-serif;
   font-weight: 400;
   font-style: normal;
@@ -334,6 +334,12 @@ body {
   align-items: center;
   gap: calc(0 * var(--perwidth));
 }
+.book-card-2-row .book-card-2-row-row.location {
+  font-size: calc(2.5 * var(--perwidth));
+  color: #b5b5b5;
+  text-align: left;
+  line-height: 1.5;
+}
 .book-card-2-row .book-card-2-row-row.header {
   display: flex;
   justify-content: flex-start;
@@ -359,6 +365,21 @@ body {
   background-position: 50% 50%;
   background-repeat: no-repeat;
   background-size: contain;
+  position: relative;
+  filter: invert(50%) sepia(11%) saturate(11%) hue-rotate(20deg) brightness(92%) contrast(85%);
+}
+.book-card-2-row .book-card-2-row-row.header .team .team-icon.knocker::before {
+  content: "";
+  background-color: #333333;
+  filter: invert(50%) sepia(11%) saturate(11%) hue-rotate(20deg) brightness(92%) contrast(85%);
+  width: calc(1.5 * var(--perwidth) + 0%);
+  height: calc(1.5 * var(--perwidth) + 0%);
+  position: absolute;
+  top: auto;
+  right: calc(-1 * var(--perwidth));
+  bottom: calc(0 * var(--perwidth));
+  left: auto;
+  border-radius: calc(4 * var(--perwidth) + 0%);
 }
 .book-card-2-row .book-card-2-row-row .book-card-2-row-date-time {
   display: flex;

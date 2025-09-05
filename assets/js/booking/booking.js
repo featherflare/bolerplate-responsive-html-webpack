@@ -474,11 +474,12 @@ function renderTime() {
 
 function renderCourt() {
   const courtBody = document.getElementById('courtBody')
-  console.log(selectedLocation.locId)
+  const isCrystal = selectedLocation?.locId === 'C1'
+
   const html = courtCon
     .map(
       (court, idx) =>
-        `<div class="court-box ${selectedLocation.locId === 'C1' ? 'crystal-sport' : 'default'}" data-id="${court.courtId}" data-index="${idx}">
+        `<div class="court-box ${isCrystal ? 'crystal-sport' : 'default'}" data-id="${court.courtId}" data-index="${idx}">
             <div class="bg"></div>
             <div class="court-text">${court.name}</div>
         </div>`
@@ -726,11 +727,11 @@ export function initBooking() {
   const valTime = selectTime.querySelector('.button')
   const valCourt = selectCourt.querySelector('.button')
 
-  if (
-    Storage.profileData.currentLocation.locId != null &&
-    Storage.profileData.currentLocation.locId != ''
-  ) {
-    selectLocation.innerHTML = `<div><span class="location-icon"></span>  ${Storage.profileData.currentLocation.name}</div>`
+  const currentLoc = Storage?.profileData?.currentLocation
+  if (currentLoc?.locId) {
+    selectLocation.innerHTML = `<div><span class="location-icon"></span> ${currentLoc.name}</div>`
+  } else {
+    selectLocation.innerHTML = `<div><span class="location-icon"></span> Select location</div>`
   }
 
   selectLocation.addEventListener('click', () => {
@@ -908,14 +909,13 @@ export function initBooking() {
       timeIDs.push(time.id)
     })
 
-    if (Storage.profileData.currentLocation.locId === 'C0') {
+    const currLocId = Storage?.profileData?.currentLocation?.locId
+    if (currLocId === 'C0' || !currLocId) {
       locationID = locationCon
         .filter((loc) => loc.locId !== 'C0')
         .map((loc) => loc.locId)
     } else {
-      const matchedLoc = locationCon.find(
-        (loc) => loc.locId === Storage.profileData.currentLocation.locId
-      )
+      const matchedLoc = locationCon.find((loc) => loc.locId === currLocId)
       if (matchedLoc) {
         locationID.push(matchedLoc.locId)
       }
@@ -979,7 +979,7 @@ async function loadProfile() {
 async function loadStaticVal() {
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   const service = new NetworkService()
-  const myLocId = Storage.profileData.currentLocation.locId
+  const myLocId = Storage?.profileData?.currentLocation?.locId ?? null
 
   try {
     const response = await service.getMethod({
@@ -990,10 +990,21 @@ async function loadStaticVal() {
 
     locationCon = response
     if (locationCon && Array.isArray(locationCon)) {
-      const selectedLo = locationCon.find((lo) => lo.locId === myLocId)
+      const selectedLo = myLocId
+        ? locationCon.find((lo) => lo.locId === myLocId)
+        : null
       console.log(selectedLo)
-      selectedLocation = selectedLo
+      selectedLocation = selectedLo || null
       renderLocation()
+
+      if (myLocId === null || !selectedLo) {
+        const locationContainer = document.querySelector('.location-container')
+        const selectLocationEl = document.querySelector('.select-location')
+        if (selectLocationEl) {
+          selectLocationEl.innerHTML = `<div><span class="location-icon"></span> Select location</div>`
+        }
+        requestAnimationFrame(() => locationContainer?.classList.add('show'))
+      }
     }
   } catch (error) {
     console.error('Login failed:', error)
@@ -1027,7 +1038,7 @@ async function loadStaticVal() {
 
   try {
     const selectCourt = document.querySelector('.select-court')
-    if (myLocId != 'C0') {
+    if (myLocId && myLocId !== 'C0') {
       selectCourt.style.display = 'flex'
       let param
       if (myLocId != null && myLocId != '') {
