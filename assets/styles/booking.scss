@@ -233,7 +233,7 @@
           background-color: $primary-color;
           box-shadow: $button-shadow;
           color: #fff;
-          @include absolute(auto, auto, 10, auto);
+          @include absolute(auto, auto, 18, auto);
           left: 50%;
           transform: translateX(-50%);
         }

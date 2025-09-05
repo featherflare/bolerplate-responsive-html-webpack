@@ -1,17 +1,18 @@
 import NetworkAPI from '../assets/js/api/networkapi.js'
 import NetworkService from '../assets/js/api/networkservice.js'
 import Cookie from '../assets/js/util/cookie.js'
+import { openCoachModal } from '../assets/js/util/modal/coach-modal.js'
+import { renderTeamIcons } from '../assets/js/util/renderIconCoach.js'
 import { push } from '../assets/js/util/router.js'
 import Storage from '../assets/js/util/storage.js'
+import { format } from 'date-fns'
+import { enUS } from 'date-fns/locale'
 
 console.log('test')
 let selectedLocation
 let locationCon
-
 let coachCon
-
 let currentCoachList = []
-
 let homeDocHandlerBound = false
 let homeDocHandler = null
 
@@ -162,46 +163,6 @@ function fmtNumber(n) {
   return new Intl.NumberFormat('th-TH', { minimumFractionDigits: 0 }).format(
     intFrom(n)
   )
-}
-
-function parseTeamType(raw) {
-  const s = String(raw).trim().toLowerCase()
-  const m = s.match(/\d+/) // ดึงเลขแรกถ้ามี (รองรับ "3", "x5", "5pcs")
-  if (m) return { kind: 'count', count: Math.max(0, Number(m[0])) }
-  if (s === 'knocker') return { kind: 'knocker' }
-  return { kind: 'none' }
-}
-
-function renderTeamIcons(container, raw, baseClass) {
-  if (!container) return
-  container.querySelectorAll(`.${baseClass}`).forEach((el) => el.remove())
-
-  const res = parseTeamType(raw)
-  const show = () => {
-    container.style.display =
-      container.tagName === 'SPAN' ? 'inline-flex' : 'flex'
-  }
-  const hide = () => {
-    container.style.display = 'none'
-  }
-
-  if (res.kind === 'count' && res.count > 0) {
-    const frag = document.createDocumentFragment()
-    for (let i = 0; i < res.count; i++) {
-      const ic = document.createElement('div')
-      ic.classList.add(baseClass)
-      frag.appendChild(ic)
-    }
-    container.appendChild(frag)
-    show()
-  } else if (res.kind === 'knocker') {
-    const ic = document.createElement('div')
-    ic.classList.add(baseClass, 'knocker')
-    container.appendChild(ic)
-    show()
-  } else {
-    hide()
-  }
 }
 
 function parseApiDate(v) {
@@ -521,10 +482,25 @@ function renderCoach(sourceList) {
       const idx = Number(card.dataset.index)
       const coach = currentCoachList?.[idx]
       if (!coach) return
-      openCoachModal({ coach, cardEl: null, itemEl: card })
+      const defaultIdx =
+        Array.isArray(coach.coachRate) && coach.coachRate.length > 1 ? 1 : 0
+      openCoachModal({ coach, defaultIndex: defaultIdx, showAmount: true })
+        .then(({ coachId, type, coachMeta }) => {
+          sessionStorage.setItem(
+            'prefetchCoach',
+            JSON.stringify({
+              coachId: String(coachId),
+              coachType: String(type || ''),
+              coachMeta,
+            })
+          )
+          safePush({ route: '/booking/coach' })
+        })
+        .catch(() => {})
     })
     listEl.dataset.boundClick = '1'
   }
+
   function setActivePage(index) {
     currentPage = index
     const offsetPercent = -(index * 100)
@@ -582,155 +558,6 @@ function bindHomeOutsideCloseOnce() {
 
   document.addEventListener('click', homeDocHandler, true)
   homeDocHandlerBound = true
-}
-
-const modalState = {
-  cardEl: null,
-  itemEl: null,
-  rates: [],
-  activeRateIndex: null,
-  selectedType: '',
-  currentCoach: null,
-}
-
-function setActiveRate(overlay, idx) {
-  modalState.activeRateIndex = idx
-  overlay.querySelectorAll('.coach-modal-tag-team').forEach((el, i) => {
-    el.classList.toggle('active', i === idx)
-  })
-}
-
-function updateSelectedType() {
-  const rate = modalState.rates?.[modalState.activeRateIndex]
-  modalState.selectedType = rate?.type || ''
-}
-
-function openCoachModal({ slot = null, coach, cardEl, itemEl }) {
-  const overlay = document.querySelector('.coach-container')
-  if (!overlay) return
-
-  modalState.cardEl = cardEl || null
-  modalState.itemEl = itemEl || null
-  modalState.currentCoach = coach || null
-
-  const teamEl = overlay.querySelector('.coach-modal-profile-team')
-  const imgEl = overlay.querySelector('.coach-modal-profile-img')
-  const nameEl = overlay.querySelector('.coach-modal-profile-data-name')
-  const nickEl = overlay.querySelector('.coach-modal-profile-data-nickname')
-  const positionEl = overlay.querySelector('.coach-modal-profile-data-position')
-  const team2El = overlay.querySelector('.coach-modal-profile-data-team')
-  const amtEl = overlay.querySelector('.coach-modal-profile-amount')
-  const tagWrap = overlay.querySelector('.coach-modal-tag')
-  const selectBtn = overlay.querySelector('.coach-modal-btn')
-
-  const teamName = coach.coachTeam || ''
-
-  if (teamEl) {
-    teamEl.textContent = teamName
-
-    teamEl.setAttribute('id', teamName)
-  }
-  if (imgEl)
-    imgEl.style.backgroundImage = coach.coachImg
-      ? `url("${coach.coachImg}")`
-      : ''
-  if (nameEl) nameEl.textContent = coach.coachName || ''
-  if (nickEl) nickEl.textContent = coach.coachNickName || ''
-  if (team2El) team2El.textContent = coach.coachTeam || ''
-  if (positionEl)
-    positionEl.style.display = coach.isHeadCoach ? 'block' : 'none'
-
-  tagWrap && (tagWrap.innerHTML = '')
-  const rates = Array.isArray(coach?.coachRate) ? coach.coachRate : []
-  modalState.rates = rates
-  const defaultIdx = rates.length > 1 ? 1 : 0
-
-  rates.forEach((r, i) => {
-    const tag = document.createElement('div')
-    tag.className = 'coach-modal-tag-team'
-    tag.dataset.rateIndex = String(i)
-    tag.dataset.type = r.type || ''
-
-    const team = document.createElement('div')
-    team.className = 'coach-modal-team'
-    if (typeof renderTeamIcons === 'function') {
-      renderTeamIcons(team, r.type, 'coach-modal-team-icon')
-    }
-
-    const label = document.createElement('div')
-    label.className = 'coach-modal-amount'
-    label.textContent = r.type || ''
-    tag.appendChild(team)
-    tag.appendChild(label)
-    tagWrap?.appendChild(tag)
-  })
-
-  setActiveRate(overlay, defaultIdx)
-  updateSelectedType()
-
-  if (!overlay.dataset.boundRateClick) {
-    overlay.addEventListener('click', (ev) => {
-      const tag = ev.target.closest('.coach-modal-tag-team')
-      if (!tag) return
-      const idx = Number(tag.dataset.rateIndex)
-      setActiveRate(overlay, idx)
-      updateSelectedType()
-    })
-    overlay.dataset.boundRateClick = '1'
-  }
-
-  if (!overlay.dataset.boundSelect) {
-    const selectBtn = overlay.querySelector('.coach-modal-btn')
-    selectBtn?.addEventListener('click', () => {
-      const coachId = String(modalState.currentCoach?.coachId || '')
-      const type = modalState.selectedType || modalState.rates?.[0]?.type || ''
-      if (!coachId) {
-        closeCoachModal()
-        return
-      }
-
-      closeCoachModal()
-    })
-    overlay.dataset.boundSelect = '1'
-  }
-
-  if (!overlay.dataset.boundOutside) {
-    const contentSelectors = [
-      '.coach-modal-profile',
-      '.coach-modal-tag-header',
-      '.coach-modal-tag',
-      '.coach-modal-btn',
-      '.coach-container',
-    ].join(',')
-
-    overlay.addEventListener(
-      'click',
-      (ev) => {
-        const isInsideContent = ev.target.closest(contentSelectors)
-        if (!isInsideContent) {
-          closeCoachModal()
-        }
-      },
-      true
-    )
-
-    if (!overlay.dataset.boundEsc) {
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && overlay.classList.contains('show')) {
-          closeCoachModal()
-        }
-      })
-      overlay.dataset.boundEsc = '1'
-    }
-
-    overlay.dataset.boundOutside = '1'
-  }
-
-  overlay.classList.add('show')
-}
-
-function closeCoachModal() {
-  document.querySelector('.coach-container')?.classList.remove('show')
 }
 
 function normalizeTeamName(txt) {
@@ -825,30 +652,7 @@ function initHome() {
 
   renderCoach()
   bindSelectTeamFilter()
-  bindCoachOutsideCloseOnce()
   toggleBookingCards()
-}
-
-let coachDocHandlerBound = false
-let coachDocHandler = null
-
-function bindCoachOutsideCloseOnce() {
-  if (coachDocHandlerBound) return
-
-  coachDocHandler = (e) => {
-    const overlay = document.querySelector('.coach-container')
-    if (!overlay?.classList.contains('show')) return
-
-    const inside = e.target.closest(
-      '.coach-container .coach-modal-profile, ' +
-        '.coach-container .coach-modal-tag, ' +
-        '.coach-container .coach-modal-btn'
-    )
-    if (!inside) closeCoachModal()
-  }
-
-  document.addEventListener('click', coachDocHandler, true)
-  coachDocHandlerBound = true
 }
 
 function routingPage() {

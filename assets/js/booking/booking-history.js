@@ -5,6 +5,7 @@ import { push } from '../util/router.js'
 import Cookie from '../util/cookie.js'
 import { format } from 'date-fns'
 import { enUS } from 'date-fns/locale'
+import { renderTeamIcons } from '../util/renderIconCoach.js'
 
 let hasInited = false
 let currentTap = null
@@ -23,7 +24,8 @@ async function getBookingUnpaid() {
     bookingUnpaidList.length = 0
     bookingUnpaidList.push(...response)
 
-    const listEl = document.querySelector('.booking-history-group-list')
+    const unpaidGroup = document.querySelector('.booking-history-group.unpaid')
+    const listEl = unpaidGroup.querySelector('.booking-history-group-list')
 
     renderSlotsToListWithCoach(listEl, bookingUnpaidList)
   } catch (error) {
@@ -42,9 +44,12 @@ async function getBookingPending() {
     })
     console.log('Pending:', response)
 
-    const listEl = document.querySelector('.booking-history-group-list')
+    const pendingGroup = document.querySelector(
+      '.booking-history-group.pending'
+    )
+    const listEl = pendingGroup.querySelector('.booking-history-group-list')
 
-    renderSlotsToListWithCoach(listEl, response)
+    renderPendingGroups(listEl, response)
   } catch (error) {
     console.error('Pending failed:', error)
     pushToLogin()
@@ -61,7 +66,10 @@ async function getBookingHistory() {
     })
     console.log('History:', response)
 
-    const listEl = document.querySelector('.booking-history-group-list')
+    const successGroup = document.querySelector(
+      '.booking-history-group.success'
+    )
+    const listEl = successGroup.querySelector('.booking-history-group-list')
 
     renderSlotsToListWithCoach(listEl, response)
   } catch (error) {
@@ -108,46 +116,6 @@ function updateSummary() {
   if (selBtn) {
     selBtn.textContent = areAllSelected() ? 'Unselect all' : 'Select all'
   }
-}
-
-function renderTeamIcons(container, raw, baseClass) {
-  if (!container) return
-  container.querySelectorAll(`.${baseClass}`).forEach((el) => el.remove())
-
-  const res = parseTeamType(raw)
-  const show = () => {
-    container.style.display =
-      container.tagName === 'SPAN' ? 'inline-flex' : 'flex'
-  }
-  const hide = () => {
-    container.style.display = 'none'
-  }
-
-  if (res.kind === 'count' && res.count > 0) {
-    const frag = document.createDocumentFragment()
-    for (let i = 0; i < res.count; i++) {
-      const ic = document.createElement('div')
-      ic.classList.add(baseClass)
-      frag.appendChild(ic)
-    }
-    container.appendChild(frag)
-    show()
-  } else if (res.kind === 'knocker') {
-    const ic = document.createElement('div')
-    ic.classList.add(baseClass, 'knocker')
-    container.appendChild(ic)
-    show()
-  } else {
-    hide()
-  }
-}
-
-function parseTeamType(raw) {
-  const s = String(raw).trim().toLowerCase()
-  const m = s.match(/\d+/) // ดึงเลขแรกถ้ามี (รองรับ "3", "x5", "5pcs")
-  if (m) return { kind: 'count', count: Math.max(0, Number(m[0])) }
-  if (s === 'knocker') return { kind: 'knocker' }
-  return { kind: 'none' }
 }
 
 function removeSlotByKey(slotKey) {
@@ -345,6 +313,122 @@ function renderSlotsToListWithCoach(listEl, slots) {
 
   updateSummary()
 }
+
+function parseApiDate(v) {
+  const s = String(v || '').trim()
+  if (!s) return new Date(NaN)
+
+  let m = s.match(
+    /^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2})(?::(\d{2}))?)?$/
+  )
+  if (m) {
+    const [, dd, MM, yyyy, hh = '00', mm = '00', ss = '00'] = m
+    return new Date(+yyyy, +MM - 1, +dd, +hh, +mm, +ss)
+  }
+
+  m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/)
+  if (m) {
+    const [, yyyy, MM, dd, hh = '00', mm = '00', ss = '00'] = m
+    return new Date(+yyyy, +MM - 1, +dd, +hh, +mm, +ss)
+  }
+
+  return new Date(s)
+}
+
+function renderPendingGroups(listEl, groups) {
+  console.log('in')
+  listEl.innerHTML = ''
+
+  const data = Array.isArray(groups) ? groups : []
+
+  data.forEach((g) => {
+    const card = document.createElement('div')
+    card.className = 'booking-history-card'
+    card.dataset.kind = 'pending'
+    card.dataset.paymentRef = String(g.paymentRef || '')
+    card.dataset.totalAmount = String(intFrom(g.totalAmount))
+
+    const row = document.createElement('div')
+    row.className = 'book-card-2-row'
+
+    const location = document.createElement('div')
+    location.className = 'book-card-2-row-row location'
+    location.textContent = `Group Ref : ${g.paymentRef || ''}`
+    row.appendChild(location)
+
+    const header = document.createElement('div')
+    header.className = 'book-card-2-row-row header'
+    header.append(`${g.title}`)
+
+    const courtSpan = document.createElement('span')
+    courtSpan.className = 'court'
+    // courtSpan.textContent = ` ${uniqueCourtCount} Courts`
+    // header.appendChild(courtSpan)
+
+    const coachSpan = document.createElement('span')
+    coachSpan.className = 'coach'
+    if (g.description) coachSpan.textContent = ` / ${g.description}`
+    header.appendChild(coachSpan)
+
+    row.appendChild(header)
+
+    const detail = document.createElement('div')
+    detail.className = 'book-card-2-row-row'
+
+    const dtWrap = document.createElement('div')
+    dtWrap.className = 'book-card-2-row-date-time'
+
+    const dateEl = document.createElement('div')
+    dateEl.className = 'book-card-2-row-date'
+    dateEl.textContent = 'Created :'
+
+    const div1 = document.createElement('div')
+    div1.className = 'book-card-2-row-divider'
+    // div1.textContent = '|'
+
+    const timeEl = document.createElement('div')
+    timeEl.className = 'book-card-2-row-time'
+    const d = parseApiDate(g.createdDate)
+    timeEl.textContent = isNaN(+d)
+      ? g.createdDate || ''
+      : format(d, 'dd MMM yy', { locale: enUS })
+
+    const amount = document.createElement('div')
+    amount.className = 'book-card-2-row-amount'
+    amount.textContent = fmtNumber(intFrom(g.totalAmount))
+
+    const close = document.createElement('div')
+    close.className = 'book-card-2-row-close'
+
+    dtWrap.appendChild(dateEl)
+    dtWrap.appendChild(div1)
+    dtWrap.appendChild(timeEl)
+
+    detail.appendChild(dtWrap)
+    detail.appendChild(amount)
+
+    row.appendChild(detail)
+    row.appendChild(close)
+    card.appendChild(row)
+
+    listEl.appendChild(card)
+  })
+
+  if (!listEl.dataset.boundClickPending) {
+    listEl.addEventListener('click', async (ev) => {
+      const card = ev.target.closest('.booking-history-card')
+      if (!card || card.dataset.kind !== 'pending') return
+
+      if (ev.target.closest('.book-card-2-row-close')) {
+        const paymentRef = card.dataset.paymentRef
+        await sendAPIToRemoveItem({ paymentRef })
+        card.remove()
+      }
+    })
+    listEl.dataset.boundClickPending = '1'
+  }
+}
+
 function areAllSelected() {
   const rows = document.querySelectorAll(
     '.booking-history-card .book-card-2-row'
@@ -413,19 +497,24 @@ function wireSummaryButtons() {
   bottom.dataset.boundClick = '1'
 }
 
-async function sendAPIToRemoveItem({ transRef, bookingCode }) {
+async function sendAPIToRemoveItem({ transRef, bookingCode, paymentRef }) {
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   const service = new NetworkService()
 
-  let param
-  param = NetworkAPI.queryStringFromJson({
-    transRef: transRef,
-    bookingCode: bookingCode,
-  })
-
   try {
+    let apiUrl = ''
+    if (paymentRef) {
+      const param = NetworkAPI.queryStringFromJson({ paymentRef })
+      apiUrl = NetworkAPI.sendCancelPayment + param
+    } else {
+      const param = NetworkAPI.queryStringFromJson({
+        transRef: transRef,
+        bookingCode: bookingCode,
+      })
+      apiUrl = NetworkAPI.sendCancelBooking + param
+    }
     const response = await service.postMethod({
-      api: NetworkAPI.sendCancelBooking + param,
+      api: apiUrl,
       header: { Authorization: `bearer ${accessToken}` },
     })
     console.log('Response:', response)
@@ -493,6 +582,7 @@ function tapSelected(tap) {
   const pendingGroup = document.querySelector('.booking-history-group.pending')
   const successGroup = document.querySelector('.booking-history-group.success')
   const hisList = document.querySelector('.booking-history-list')
+  const bottom = document.querySelector('.booking-history-bottom')
 
   allText.forEach((el) => {
     el.classList.remove('select')
@@ -506,18 +596,21 @@ function tapSelected(tap) {
     hisList.classList.remove('nobottom')
     unpaid?.classList.add('select')
     unpaidGroup.style.display = 'block'
+    bottom.style.display = 'block'
     if (box) box.style.left = 'calc(0.75 * var(--perwidth))'
     getBookingUnpaid()
   } else if (tap === '2') {
     hisList.classList.add('nobottom')
     pending?.classList.add('select')
     pendingGroup.style.display = 'block'
+    bottom.style.display = 'none'
     if (box) box.style.left = 'calc(29.5 * var(--perwidth))'
     getBookingPending()
   } else {
     hisList.classList.add('nobottom')
     success?.classList.add('select')
     successGroup.style.display = 'block'
+    bottom.style.display = 'none'
     if (box) box.style.left = 'calc(58.25 * var(--perwidth))'
     getBookingHistory()
   }

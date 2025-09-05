@@ -32,6 +32,7 @@
         @include fontstyle(3.5, $textread-color, center, 1);
       }
       .input-box {
+        position: relative;
         @include margin4(5, 0, 0, 0);
         .login-input {
           @include margin2(0, 10);

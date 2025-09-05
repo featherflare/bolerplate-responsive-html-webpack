@@ -806,7 +806,7 @@ body {
   position: absolute;
   top: auto;
   right: auto;
-  bottom: calc(10 * var(--perwidth));
+  bottom: calc(18 * var(--perwidth));
   left: auto;
   left: 50%;
   transform: translateX(-50%);

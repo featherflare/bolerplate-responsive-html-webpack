@@ -524,6 +524,7 @@ body {
   line-height: 1;
 }
 #containerBG .login-top .input-login .input-box {
+  position: relative;
   margin: calc(5 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
 }
 #containerBG .login-top .input-login .input-box .login-input {

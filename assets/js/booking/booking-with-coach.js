@@ -5,29 +5,28 @@ import { push } from '../util/router.js'
 import Cookie from '../util/cookie.js'
 import { format } from 'date-fns'
 import { enUS } from 'date-fns/locale'
+import { renderTeamIcons } from '../util/renderIconCoach.js'
+import { openCoachModal } from '../util/modal/coach-modal.js'
 
 //--------------------------- Coach Select Section ------------------------------//
-
 let coachCon
 let currentCoachList = []
-
 let coachDocHandlerBound = false
 let coachDocHandler = null
 
 async function getCoachList() {
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   const service = new NetworkService()
-
   try {
     const response = await service.getMethod({
       api: NetworkAPI.getCoachList,
       header: { Authorization: `bearer ${accessToken}` },
     })
-    console.log('Response:', response)
-
     coachCon = response
     setTimeout(() => {
-      initBookingWithCoach()
+      if (!maybeStartWithPrefetch()) {
+        initBookingWithCoach()
+      }
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
@@ -36,217 +35,58 @@ async function getCoachList() {
 }
 
 const modalState = {
-  cardEl: null,
-  itemEl: null,
-  rates: [],
-  activeRateIndex: null,
-  selectedType: '',
   currentCoach: null,
 }
 
-function setActiveRate(overlay, idx) {
-  modalState.activeRateIndex = idx
-  overlay.querySelectorAll('.coach-modal-tag-team').forEach((el, i) => {
-    el.classList.toggle('active', i === idx)
-  })
-}
+function maybeStartWithPrefetch() {
+  try {
+    const raw = sessionStorage.getItem('prefetchCoach')
+    if (!raw) return false
+    sessionStorage.removeItem('prefetchCoach')
 
-function updateSelectedType() {
-  const rate = modalState.rates?.[modalState.activeRateIndex]
-  modalState.selectedType = rate?.type || ''
-}
+    const pre = JSON.parse(raw) || {}
+    const coachId = String(pre.coachId || '')
+    if (!coachId) return false
 
-function parseTeamType(raw) {
-  const s = String(raw).trim().toLowerCase()
-  const m = s.match(/\d+/) // ดึงเลขแรกถ้ามี (รองรับ "3", "x5", "5pcs")
-  if (m) return { kind: 'count', count: Math.max(0, Number(m[0])) }
-  if (s === 'knocker') return { kind: 'knocker' }
-  return { kind: 'none' }
-}
+    const meta = pre.coachMeta || {}
+    const coachType = String(pre.coachType || '')
 
-function renderTeamIcons(container, raw, baseClass) {
-  if (!container) return
-  container.querySelectorAll(`.${baseClass}`).forEach((el) => el.remove())
-
-  const res = parseTeamType(raw)
-  const show = () => {
-    container.style.display =
-      container.tagName === 'SPAN' ? 'inline-flex' : 'flex'
-  }
-  const hide = () => {
-    container.style.display = 'none'
-  }
-
-  if (res.kind === 'count' && res.count > 0) {
-    const frag = document.createDocumentFragment()
-    for (let i = 0; i < res.count; i++) {
-      const ic = document.createElement('div')
-      ic.classList.add(baseClass)
-      frag.appendChild(ic)
-    }
-    container.appendChild(frag)
-    show()
-  } else if (res.kind === 'knocker') {
-    const ic = document.createElement('div')
-    ic.classList.add(baseClass, 'knocker')
-    container.appendChild(ic)
-    show()
-  } else {
-    hide()
-  }
-}
-
-function openCoachModal({ slot = null, coach, cardEl, itemEl }) {
-  const overlay = document.querySelector('.coach-container')
-  if (!overlay) return
-
-  modalState.cardEl = cardEl || null
-  modalState.itemEl = itemEl || null
-  modalState.currentCoach = coach || null
-
-  const teamEl = overlay.querySelector('.coach-modal-profile-team')
-  const imgEl = overlay.querySelector('.coach-modal-profile-img')
-  const nameEl = overlay.querySelector('.coach-modal-profile-data-name')
-  const nickEl = overlay.querySelector('.coach-modal-profile-data-nickname')
-  const positionEl = overlay.querySelector('.coach-modal-profile-data-position')
-  const team2El = overlay.querySelector('.coach-modal-profile-data-team')
-  const amtEl = overlay.querySelector('.coach-modal-profile-amount')
-  const tagWrap = overlay.querySelector('.coach-modal-tag')
-  const selectBtn = overlay.querySelector('.coach-modal-btn')
-
-  const teamName = coach.coachTeam || ''
-
-  if (teamEl) {
-    teamEl.textContent = teamName
-
-    teamEl.setAttribute('id', teamName)
-  }
-  if (imgEl)
-    imgEl.style.backgroundImage = coach.coachImg
-      ? `url("${coach.coachImg}")`
-      : ''
-  if (nameEl) nameEl.textContent = coach.coachName || ''
-  if (nickEl) nickEl.textContent = coach.coachNickName || ''
-  if (team2El) team2El.textContent = coach.coachTeam || ''
-  if (positionEl)
-    positionEl.style.display = coach.isHeadCoach ? 'block' : 'none'
-
-  tagWrap && (tagWrap.innerHTML = '')
-  const rates = Array.isArray(coach?.coachRate) ? coach.coachRate : []
-  modalState.rates = rates
-  const defaultIdx = rates.length > 1 ? 1 : 0
-
-  rates.forEach((r, i) => {
-    const tag = document.createElement('div')
-    tag.className = 'coach-modal-tag-team'
-    tag.dataset.rateIndex = String(i)
-    tag.dataset.type = r.type || ''
-
-    const team = document.createElement('div')
-    team.className = 'coach-modal-team'
-    if (typeof renderTeamIcons === 'function') {
-      renderTeamIcons(team, r.type, 'coach-modal-team-icon')
+    selectedCoachMeta = {
+      coachId,
+      coachName: meta.coachName || '',
+      coachNickName: meta.coachNickName || '',
+      coachTeam: meta.coachTeam || '',
+      coachImg: meta.coachImg || '',
+      isHeadCoach: !!meta.isHeadCoach,
+      coachType,
     }
 
-    const label = document.createElement('div')
-    label.className = 'coach-modal-amount'
-    label.textContent = r.type || '' // แสดงชื่อแพ็กแทนจำนวนเงิน
-
-    tag.appendChild(team)
-    tag.appendChild(label)
-    tagWrap?.appendChild(tag)
-  })
-
-  setActiveRate(overlay, defaultIdx)
-  updateSelectedType()
-
-  if (!overlay.dataset.boundRateClick) {
-    overlay.addEventListener('click', (ev) => {
-      const tag = ev.target.closest('.coach-modal-tag-team')
-      if (!tag) return
-      const idx = Number(tag.dataset.rateIndex)
-      setActiveRate(overlay, idx)
-      updateSelectedType()
-    })
-    overlay.dataset.boundRateClick = '1'
-  }
-
-  if (!overlay.dataset.boundSelect) {
-    const selectBtn = overlay.querySelector('.coach-modal-btn')
-    selectBtn?.addEventListener('click', async () => {
-      const coachId = String(modalState.currentCoach?.coachId || '')
-      const type = modalState.selectedType || modalState.rates?.[0]?.type || ''
-      if (!coachId) {
-        closeCoachModal()
-        return
-      }
-
-      selectedCoachMeta = {
-        coachId,
-        coachName: coach.coachName || '',
-        coachNickName: coach.coachNickName || '',
-        coachTeam: coach.coachTeam || '',
-        coachImg: coach.coachImg || '',
-        isHeadCoach: !!coach.isHeadCoach,
-        coachType: type,
-      }
-
-      await searchByCoach(coachId)
-
-      closeCoachModal()
-    })
-    overlay.dataset.boundSelect = '1'
-  }
-
-  if (!overlay.dataset.boundOutside) {
-    const contentSelectors = [
-      '.coach-modal-profile',
-      '.coach-modal-tag-header',
-      '.coach-modal-tag',
-      '.coach-modal-btn',
-      '.coach-container',
-    ].join(',')
-
-    overlay.addEventListener(
-      'click',
-      (ev) => {
-        const isInsideContent = ev.target.closest(contentSelectors)
-        if (!isInsideContent) {
-          closeCoachModal()
-        }
-      },
-      true
-    )
-
-    if (!overlay.dataset.boundEsc) {
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && overlay.classList.contains('show')) {
-          closeCoachModal()
-        }
-      })
-      overlay.dataset.boundEsc = '1'
+    const found = (coachCon || []).find((c) => String(c.coachId) === coachId)
+    modalState.currentCoach = found || {
+      coachId,
+      coachName: meta.coachName || '',
+      coachNickName: meta.coachNickName || '',
+      coachTeam: meta.coachTeam || '',
+      coachImg: meta.coachImg || '',
+      isHeadCoach: !!meta.isHeadCoach,
     }
 
-    overlay.dataset.boundOutside = '1'
+    searchByCoach(coachId)
+    return true
+  } catch (e) {
+    console.warn('prefetchCoach parse failed', e)
+    return false
   }
-
-  overlay.classList.add('show')
-}
-
-function closeCoachModal() {
-  document.querySelector('.coach-container')?.classList.remove('show')
 }
 
 function normalizeTeamName(txt) {
   const s = String(txt || '')
     .trim()
     .toUpperCase()
-
   if (s === 'ALL') return 'ALL'
   if (s.replace(/\s+/g, '') === 'SMASHIT') return 'SMASH IT'
   if (s === 'CRYSTAL') return 'CRYSTAL'
   if (s === 'TTA') return 'TTA'
-
   return s
 }
 
@@ -294,100 +134,31 @@ function bindSelectTeamFilter() {
 
 function bindCoachOutsideCloseOnce() {
   if (coachDocHandlerBound) return
-
   coachDocHandler = (e) => {
     const overlay = document.querySelector('.coach-container')
     if (!overlay?.classList.contains('show')) return
-
     const inside = e.target.closest(
       '.coach-container .coach-modal-profile, ' +
         '.coach-container .coach-modal-tag, ' +
         '.coach-container .coach-modal-btn'
     )
-    if (!inside) closeCoachModal()
+    if (!inside) overlay.classList.remove('show') // central modal ก็ปิดเองได้ แต่กันซ้ำ ๆ
   }
-
   document.addEventListener('click', coachDocHandler, true)
   coachDocHandlerBound = true
 }
 
-function renderCoach(sourceList) {
-  const listEl = document.querySelector('.booking-with-coach-select-coach-list')
-  if (!listEl) return
-
-  const list = Array.isArray(sourceList) ? sourceList : coachCon || []
-  currentCoachList = list
-
-  listEl.innerHTML = ''
-
-  if (list.length === 0) {
-    listEl.innerHTML = `<div class="coach-empty">ไม่พบโค้ชในทีมนี้</div>`
-    return
-  }
-
-  const frag = document.createDocumentFragment()
-  list.forEach((c, i) => {
-    const card = document.createElement('div')
-    card.className = 'booking-with-coach-select-coach-card'
-    card.dataset.index = String(i)
-
-    const imgUrl = (c.coachImg || '').replace(/"/g, '&quot;')
-
-    card.innerHTML = `
-      <div class="booking-with-coach-select-coach-profile">
-        <div class="booking-with-coach-select-coach-profile-bg"></div>
-        <div class="booking-with-coach-select-coach-profile-team">${c.coachTeam ?? ''}</div>
-        <div class="booking-with-coach-select-coach-profile-img" style="background-image:url('${imgUrl}');"></div>
-      </div>
-      <div class="booking-with-coach-select-coach-fullname">${c.coachName ?? ''}</div>
-      <div class="booking-with-coach-select-coach-nickname">${c.coachNickName ?? ''}</div>
-    `
-    frag.appendChild(card)
-  })
-
-  listEl.appendChild(frag)
-  if (!listEl.dataset.boundClick) {
-    listEl.addEventListener('click', (e) => {
-      const card = e.target.closest('.booking-with-coach-select-coach-card')
-      if (!card || !listEl.contains(card)) return
-
-      listEl
-        .querySelectorAll('.booking-with-coach-select-coach-card.select')
-        .forEach((el) => el.classList.remove('select'))
-      card.classList.add('select')
-
-      const idx = Number(card.dataset.index)
-      const coach = currentCoachList?.[idx]
-      if (!coach) return
-
-      openCoachModal({ coach, cardEl: null, itemEl: card })
-    })
-    listEl.dataset.boundClick = '1'
-  }
-}
-
-function initBookingWithCoach() {
-  renderCoach()
-  bindSelectTeamFilter()
-  bindCoachOutsideCloseOnce()
-  setBackBtn(1)
-}
-
-//--------------------------- Date Select Section ------------------------------//
 let selectedCoachMeta = null
-
 let coachSearchData = []
 let lastSearchParams = { limit: 20 }
 
 const pagesByCoachId = {}
 const lastPageByCoachId = {}
 const seenSlotsByCoachId = {}
-
 const slotMapByCoachId = {}
 const coachMetaById = {}
 const selectedSlots = []
 const selectedSlotKeysByCoachId = {}
-
 let summaryRowEl = null
 let summaryRefs = null
 
@@ -404,7 +175,6 @@ async function searchByCoach(coachId, page = 1, limit = 20) {
     Object.keys(pagesByCoachId).forEach((k) => delete pagesByCoachId[k])
     Object.keys(lastPageByCoachId).forEach((k) => delete lastPageByCoachId[k])
     Object.keys(seenSlotsByCoachId).forEach((k) => delete seenSlotsByCoachId[k])
-
     clearAllSelections()
   }
 
@@ -414,20 +184,14 @@ async function searchByCoach(coachId, page = 1, limit = 20) {
     const response = await service.postMethod({
       api: NetworkAPI.getBookingSearchbycoach,
       header: { Authorization: `bearer ${accessToken}` },
-      body: {
-        page,
-        limit,
-        coachId: coachId,
-      },
+      body: { page, limit, coachId },
     })
-    console.log('Response:', response)
     const pageObj = pageFrom(response)
     coachSearchData = [pageObj]
     pagesByCoachId[coachId] = Number.isFinite(pageObj.currentPage)
       ? pageObj.currentPage
       : 1
     lastPageByCoachId[coachId] = !!pageObj.lastPage
-
     setTimeout(() => {
       initSelectDate()
     }, 0)
@@ -443,7 +207,6 @@ function renderSelectedCoachHeader(meta) {
     '.booking-with-coach-select-time-coach-profile'
   )
   if (!root) return
-
   const imgEl = root.querySelector(
     '.booking-with-coach-select-time-coach-profile-img'
   )
@@ -466,20 +229,12 @@ function renderSelectedCoachHeader(meta) {
       : ''
     imgEl.style.backgroundImage = url ? `url("${url}")` : ''
   }
-
   if (nameEl) nameEl.textContent = meta.coachName || ''
   if (nickEl) nickEl.textContent = meta.coachNickName || ''
-
   if (posEl) {
-    if (meta.isHeadCoach) {
-      posEl.style.display = 'block'
-      posEl.textContent = 'H'
-    } else {
-      posEl.style.display = 'none'
-      posEl.textContent = ''
-    }
+    posEl.style.display = meta.isHeadCoach ? 'block' : 'none'
+    posEl.textContent = meta.isHeadCoach ? 'H' : ''
   }
-
   if (teamEl) {
     const teamName = meta.coachTeam
       ? `@${normalizeTeamName(meta.coachTeam)}`
@@ -492,18 +247,11 @@ async function fetchBookingPageForCoach(coachId, page) {
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   const service = new NetworkService()
   const { limit } = lastSearchParams
-
   const res = await service.postMethod({
     api: NetworkAPI.getBookingSearchbycoach,
     header: { Authorization: `bearer ${accessToken}` },
-    body: {
-      page,
-      limit,
-      coachId: coachId,
-    },
+    body: { page, limit, coachId },
   })
-  console.log('Response:', res)
-
   const pageObj = pageFrom(res)
   return pageObj
 }
@@ -550,13 +298,7 @@ function buildSummaryRowFrom(slot) {
   t4.textContent = slot.courtAmount
   summaryRow.appendChild(t4)
 
-  summaryRefs = {
-    dateEl: t1,
-    timeEl: t2,
-    courtEl: t3,
-    amountEl: t4,
-  }
-
+  summaryRefs = { dateEl: t1, timeEl: t2, courtEl: t3, amountEl: t4 }
   return summaryRow
 }
 
@@ -564,7 +306,6 @@ function updateSummaryRowFrom(slot) {
   if (!summaryRowEl || !summaryRefs) return
   summaryRowEl.dataset.coachId = slot.__coachId || slot.coachId || ''
   summaryRowEl.dataset.slotKeyDisplayed = slot.__slotKey || slotKey(slot)
-
   summaryRefs.dateEl.innerHTML = `${format(new Date(slot.date), 'dd MMM.', { locale: enUS })}<span>${format(new Date(slot.date), '(eee)', { locale: enUS })}</span>`
   summaryRefs.timeEl.textContent = slot.timeName
   summaryRefs.courtEl.textContent = slot.courtName
@@ -604,9 +345,7 @@ function ensureSummaryShown() {
     bottom.insertBefore(summaryRowEl, selectBtn)
   } else {
     const currentKey = summaryRowEl.dataset.slotKeyDisplayed
-    if (currentKey !== newKey) {
-      updateSummaryRowFrom(first)
-    }
+    if (currentKey !== newKey) updateSummaryRowFrom(first)
   }
 
   summaryRowEl.setAttribute('data-count-select', String(selectedSlots.length))
@@ -631,7 +370,6 @@ function appendSlotsToList(listEl, slots, coachId) {
   const seen = seenSlotsByCoachId[coachId]
   const slotMap = slotMapByCoachId[coachId]
   const selectedSet = selectedSlotKeysByCoachId[coachId]
-
   const before = seen.size
 
   slots.forEach((book) => {
@@ -660,7 +398,6 @@ function appendSlotsToList(listEl, slots, coachId) {
 
     row.dataset.coachId = coachId
     row.dataset.slotKey = key
-
     row.tabIndex = 0
     row.setAttribute('role', 'button')
 
@@ -677,7 +414,6 @@ function appendSlotsToList(listEl, slots, coachId) {
 
     t3.innerHTML = book.courtName
     left.appendChild(t3)
-
     row.appendChild(left)
 
     t4.classList.add('medium')
@@ -700,7 +436,6 @@ function appendSlotsToList(listEl, slots, coachId) {
 
 function initSelectDate() {
   setBackBtn(2)
-
   renderSelectedCoachHeader(selectedCoachMeta)
 
   const group = document.querySelector(
@@ -713,26 +448,24 @@ function initSelectDate() {
   const coach = coachSearchData[0]
   const coachId = coach.coachId || modalState.currentCoach?.coachId
   if (!coachId) {
-    console.warn('No coachId found in coachSearchData[0]')
+    console.warn('No coachId found')
     return
   }
 
   ensureCoachState(coachId)
-
   coachMetaById[coachId] = {
     coachId,
     coachName: coach.coachName || modalState.currentCoach?.coachName,
     coachNickName:
       coach.coachNickName || modalState.currentCoach?.coachNickName,
     coachTeam: coach.coachTeam || modalState.currentCoach?.coachTeam,
-    coachType: selectedCoachMeta?.coachType || modalState.selectedType || '',
+    coachType: selectedCoachMeta?.coachType || '',
   }
 
   const list = document.createElement('div')
   list.classList.add('booking-with-coach-select-time-coach-group-list')
 
   header.innerHTML = `<div class="icon"></div>${coach.locName} <span class="place">${coach.locAddress}</span>`
-
   appendSlotsToList(list, coach.slots || [], coachId)
 
   const loadMore = document.createElement('div')
@@ -746,7 +479,6 @@ function initSelectDate() {
   pagesByCoachId[coachId] = Number.isFinite(coach.currentPage)
     ? coach.currentPage
     : 1
-
   lastPageByCoachId[coachId] = !!coach.lastPage
   if (lastPageByCoachId[coachId]) loadMore.style.display = 'none'
 
@@ -758,7 +490,6 @@ function initSelectDate() {
   const listWrap = document.querySelector(
     '.booking-with-coach-select-time-coach-list'
   )
-
   bottom.style.display = 'none'
   listWrap.style.height = 'calc(141 * var(--perwidth) + 0.1px)'
 
@@ -774,10 +505,7 @@ function initSelectDate() {
       const slot = slotMapByCoachId[coachId]?.get(key)
       const coachMeta = coachMetaById[coachId] || { coachId }
       const chosenType =
-        coachMeta?.coachType ||
-        selectedCoachMeta?.coachType ||
-        modalState.selectedType ||
-        ''
+        coachMeta?.coachType || selectedCoachMeta?.coachType || ''
 
       if (clickedRow.classList.contains('select')) {
         clickedRow.classList.remove('select')
@@ -806,7 +534,6 @@ function initSelectDate() {
       '.booking-with-coach-select-time-coach-group-list-loading'
     )
     if (!btn) return
-
     const coachId = btn.getAttribute('data-coach-id')
     if (!coachId) return
     ensureCoachState(coachId)
@@ -829,7 +556,6 @@ function initSelectDate() {
         return
       }
       appendSlotsToList(listEl, pageObj.slots, coachId)
-
       const reported = Number.isFinite(pageObj.currentPage)
         ? pageObj.currentPage
         : nextPage
@@ -855,26 +581,20 @@ function initSelectDate() {
     if (sendindBtn) {
       sessionStorage.setItem('selectCoachFrom', 'select')
       const payload = buildBookingPayload()
-      console.log(payload)
-      console.log(JSON.stringify(payload, null, 2))
       confirmBooking(payload)
-      // TODO: fetch coach detail ถ้าต้องใช้ต่อ
     }
   })
 }
 
 function buildBookingPayload() {
   const mobile = Storage?.profileData?.mobile
-
   const payload = []
   selectedSlots.forEach((slot) => {
     const obj = {}
-    const add = (key, val) => {
-      if (val == null) return
-      const s = String(val).trim()
-      if (s !== '') obj[key] = s
+    const add = (k, v) => {
+      const s = (v ?? '').toString().trim()
+      if (s) obj[k] = s
     }
-
     add('mobileNo', mobile)
     add('bookingDate', slot.date)
     add('locId', slot.locId)
@@ -882,10 +602,8 @@ function buildBookingPayload() {
     add('timeId', slot.timeId)
     add('coachId', slot.coachId)
     add('coachType', slot.coachType)
-
     payload.push(obj)
   })
-
   return payload
 }
 
@@ -894,7 +612,6 @@ function clearAllSelections() {
   Object.keys(selectedSlotKeysByCoachId).forEach((k) =>
     selectedSlotKeysByCoachId[k].clear?.()
   )
-
   document
     .querySelectorAll(
       '.booking-with-coach-select-time-coach-group .book-card-single-row.select'
@@ -911,7 +628,6 @@ function clearAllSelections() {
     bottom.style.display = 'none'
     listWrap.style.height = 'calc(141 * var(--perwidth) + 0.1px)'
   }
-
   if (summaryRowEl) {
     summaryRowEl.remove()
     summaryRowEl = null
@@ -1308,18 +1024,15 @@ async function confirmBooking(payload) {
 }
 
 //--------------------------- Default Section ------------------------------//
-
 function pushToLogin() {
   push({ route: '/login' })
 }
-
 function pushToHome() {
   window.scrollTo(0, 0)
   push({ route: '/' })
 }
 
 function setBackBtn(step) {
-  console.log('in2')
   const bookingWithCoachSelectCoach = document.querySelector(
     '.booking-with-coach-select-coach'
   )
@@ -1329,28 +1042,96 @@ function setBackBtn(step) {
   const bookingWithCoachConfirm = document.querySelector(
     '.booking-with-coach-confirm'
   )
-
   const backBtn = document.querySelector('.appbar-back')
 
   if (step === 1) {
     bookingWithCoachSelectCoach.style.display = 'block'
     bookingWithCoachSelectTime.style.display = 'none'
     bookingWithCoachConfirm.style.display = 'none'
-
     backBtn.onclick = pushToHome
   } else if (step === 2) {
     bookingWithCoachSelectCoach.style.display = 'none'
     bookingWithCoachSelectTime.style.display = 'block'
     bookingWithCoachConfirm.style.display = 'none'
-
     backBtn.onclick = () => setBackBtn(1)
   } else {
     bookingWithCoachSelectCoach.style.display = 'none'
     bookingWithCoachSelectTime.style.display = 'none'
     bookingWithCoachConfirm.style.display = 'block'
-
     backBtn.onclick = pushToHome
   }
+}
+
+function renderCoach(sourceList) {
+  const listEl = document.querySelector('.booking-with-coach-select-coach-list')
+  if (!listEl) return
+  const list = Array.isArray(sourceList) ? sourceList : coachCon || []
+  currentCoachList = list
+  listEl.innerHTML = ''
+  if (list.length === 0) {
+    listEl.innerHTML = `<div class="coach-empty">ไม่พบโค้ชในทีมนี้</div>`
+    return
+  }
+
+  const frag = document.createDocumentFragment()
+  list.forEach((c, i) => {
+    const card = document.createElement('div')
+    card.className = 'booking-with-coach-select-coach-card'
+    card.dataset.index = String(i)
+    const imgUrl = (c.coachImg || '').replace(/"/g, '&quot;')
+    card.innerHTML = `
+      <div class="booking-with-coach-select-coach-profile">
+        <div class="booking-with-coach-select-coach-profile-bg"></div>
+        <div class="booking-with-coach-select-coach-profile-team">${c.coachTeam ?? ''}</div>
+        <div class="booking-with-coach-select-coach-profile-img" style="background-image:url('${imgUrl}');"></div>
+      </div>
+      <div class="booking-with-coach-select-coach-fullname">${c.coachName ?? ''}</div>
+      <div class="booking-with-coach-select-coach-nickname">${c.coachNickName ?? ''}</div>
+    `
+    frag.appendChild(card)
+  })
+  listEl.appendChild(frag)
+
+  if (!listEl.dataset.boundClick) {
+    listEl.addEventListener('click', (e) => {
+      const card = e.target.closest('.booking-with-coach-select-coach-card')
+      if (!card || !listEl.contains(card)) return
+      listEl
+        .querySelectorAll('.booking-with-coach-select-coach-card.select')
+        .forEach((el) => el.classList.remove('select'))
+      card.classList.add('select')
+
+      const idx = Number(card.dataset.index)
+      const coach = currentCoachList?.[idx]
+      if (!coach) return
+      modalState.currentCoach = coach
+
+      const defaultIdx =
+        Array.isArray(coach.coachRate) && coach.coachRate.length > 1 ? 1 : 0
+      openCoachModal({ coach, defaultIndex: defaultIdx, showAmount: true })
+        .then(({ coachId, type, coachMeta }) => {
+          selectedCoachMeta = {
+            coachId,
+            coachName: coachMeta.coachName,
+            coachNickName: coachMeta.coachNickName,
+            coachTeam: coachMeta.coachTeam,
+            coachImg: coachMeta.coachImg,
+            isHeadCoach: coachMeta.isHeadCoach,
+            coachType: type,
+          }
+          return searchByCoach(coachId)
+        })
+        .catch(() => {})
+    })
+    listEl.dataset.boundClick = '1'
+  }
+}
+
+function initBookingWithCoach() {
+  renderCoach()
+  bindSelectTeamFilter()
+  bindCoachOutsideCloseOnce()
+  setBackBtn(1)
 }
 
 export default getCoachList
