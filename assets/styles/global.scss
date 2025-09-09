@@ -1,11 +1,11 @@
 :root {
   --perwidth: 1dvw;
 
-  @media (max-aspect-ratio: 1/2.1) {
+  @media (max-aspect-ratio: 1/1.9) {
     --perwidth: 1dvw;
   }
 
-  @media (min-aspect-ratio: 1/2.1) {
+  @media (min-aspect-ratio: 1/1.9) {
     --perwidth: calc((100dvh * 1 / 2.1) / 100);
   }
 }
@@ -191,11 +191,11 @@ body {
   background-color: $background-color;
   box-shadow: $screen-shadow;
   min-height: 100%;
-  @media (max-aspect-ratio: 1/2.1) {
+  @media (max-aspect-ratio: 1/1.9) {
     width: 100dvw;
   }
 
-  @media (min-aspect-ratio: 1/2.1) {
+  @media (min-aspect-ratio: 1/1.9) {
     width: calc(100dvh * 1 / 2.1);
     margin: 0 auto;
   }
