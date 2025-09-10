@@ -319,7 +319,6 @@ function renderSlotsToListWithCoach(listEl, slots) {
         const coach = (slot?.coach || [])[coachIdx]
         if (!coach) return
 
-        // ใช้โมดัลกลาง แล้วอัปเดต UI ตามผลลัพธ์
         openCoachModal({ coach, defaultIndex: 0, showAmount: true })
           .then(({ type, amountInt, coachId }) => {
             const headerEl = card.querySelector('.book-card-2-row-row.header')
@@ -332,19 +331,35 @@ function renderSlotsToListWithCoach(listEl, slots) {
               if (teamSpan) headerEl?.insertBefore(coachSpan, teamSpan)
               else headerEl?.appendChild(coachSpan)
             }
+
+            const groupEl =
+              item
+                .closest('.booking-select-coach-select-list')
+                ?.querySelector('.booking-select-coach-select-list-group') ||
+              item.parentElement
+            groupEl
+              .querySelectorAll(
+                '.booking-select-coach-select-list-detail.select'
+              )
+              .forEach((el) => el.classList.remove('select'))
+
             coachSpan.textContent = ` & Coach ${item.textContent.trim()}`
-            if (teamSpan) renderTeamIcons(teamSpan, type, 'team-icon')
-            if (teamSpan) teamSpan.style.display = 'inline-flex'
+            if (teamSpan) {
+              renderTeamIcons(teamSpan, type, 'team-icon')
+              teamSpan.style.display = 'inline-flex'
+            }
 
             card.dataset.coachId = String(coachId || '')
             card.dataset.coachType = String(type || '')
             const base = intFrom(card.dataset.baseAmount)
             const total = base + (amountInt ?? 0)
             card.dataset.coachAmount = String(amountInt ?? 0)
+
             const cardAmountEl = card.querySelector('.book-card-2-row-amount')
             if (cardAmountEl) cardAmountEl.textContent = String(total)
-            updateSummary()
+
             item.classList.add('select')
+            updateSummary()
           })
           .catch(() => {})
       },

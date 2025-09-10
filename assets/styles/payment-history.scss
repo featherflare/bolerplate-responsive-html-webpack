@@ -1,14 +1,16 @@
 @import 'global';
 .container {
   position: relative;
-  overflow: visible !important;
+  overflow-y: visible !important;
+  overflow-x: hidden;
   @include margin4(10, 0, 0, 0);
   height: calc(100dvh - 36 * var(--perwidth)) !important;
   .payment-history-main {
     position: relative;
     @include height(-26, 100%);
     @include padding4(10, 0, 0, 0);
-    overflow: visible;
+    overflow-y: visible;
+    overflow-x: hidden;
     &-profile {
       &-img {
         @include absolute(-10, auto, auto, 34);
@@ -55,7 +57,8 @@
 
     &-list {
       @include height(157, 0.1px);
-      overflow: auto;
+      overflow-y: auto;
+      overflow-x: hidden;
       scrollbar-width: none;
       -ms-overflow-style: none;
       &::-webkit-scrollbar {

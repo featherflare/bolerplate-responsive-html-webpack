@@ -28,18 +28,19 @@ function fmtPerHour(n) {
 
 function ensureOverlay() {
   if (!overlay) {
-    overlay = document.querySelector('.coach-container')
-    if (!overlay) throw new Error('Missing .coach-container in DOM')
+    overlay =
+      document.getElementById('coachModal') ||
+      document.querySelector('.coach-modal')
+    if (!overlay) throw new Error('Missing .coach-modal in DOM')
   }
   if (!bound) {
-    // เลือก rate
+    // เลือก rate (event delegation ที่ overlay)
     overlay.addEventListener(
       'click',
       (ev) => {
         const tag = ev.target.closest('.coach-modal-tag-team')
-        if (tag && overlay.contains(tag)) {
+        if (tag && overlay.contains(tag))
           setActive(Number(tag.dataset.rateIndex || 0))
-        }
       },
       true
     )
@@ -64,14 +65,23 @@ function ensureOverlay() {
       close('resolve', payload)
     })
 
-    // ปิดเมื่อคลิกนอก content
+    // ปิดเมื่อคลิก backdrop
+    overlay
+      .querySelector('.coach-modal-backdrop')
+      ?.addEventListener('click', () => {
+        close('reject', new Error('cancel'))
+      })
+
+    // (ทางเลือก) เผื่อมีคลิกนอกกล่องที่ไม่ใช่ backdrop
     overlay.addEventListener(
       'click',
       (ev) => {
-        const inside = ev.target.closest(
-          '.coach-modal-profile, .coach-modal-tag, .coach-modal-btn'
-        )
-        if (!inside) close('reject', new Error('cancel'))
+        if (!ev.target.closest('.coach-container')) {
+          // ป้องกันปิดซ้ำ ถ้าเป็น backdrop ก็โดน handler ข้างบนแล้ว
+          if (!ev.target.classList.contains('coach-modal-backdrop')) {
+            close('reject', new Error('cancel'))
+          }
+        }
       },
       true
     )
@@ -82,6 +92,7 @@ function ensureOverlay() {
         close('reject', new Error('cancel'))
       }
     })
+
     bound = true
   }
 }
@@ -157,17 +168,14 @@ function updateAmountDisplay() {
     amtEl.textContent = ''
     return
   }
-  if (state.showAmount) {
-    amtEl.textContent = fmtPerHour(intFrom(rate.amount))
-  } else {
-    amtEl.textContent = rate.type || ''
-  }
+  amtEl.textContent = state.showAmount
+    ? fmtPerHour(intFrom(rate.amount))
+    : rate.type || ''
 }
 
 function close(kind, value) {
   if (!overlay) return
-  overlay.classList.remove('show')
-  // เคลียร์ state ที่ต้องเคลียร์รอบหน้า
+  overlay.classList.remove('show') // ปิด wrapper
   const wrap = q('.coach-modal-tag')
   if (wrap) wrap.innerHTML = ''
   if (kind === 'resolve' && typeof state.resolve === 'function')
@@ -197,8 +205,7 @@ export function openCoachModal({
   buildRateTags(state.rates)
   setActive(state.activeIndex)
 
-  overlay.classList.add('show')
-
+  overlay.classList.add('show') // เปิด wrapper (จะทำให้ .coach-container เลื่อนขึ้น)
   return new Promise((resolve, reject) => {
     state.resolve = resolve
     state.reject = reject

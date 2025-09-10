@@ -56,7 +56,8 @@
         @include flex(start, start, 3);
         flex-wrap: wrap;
         @include height(0, calc(87% + 0.01px));
-        overflow: auto;
+        overflow-y: auto;
+        overflow-x: hidden;
         scrollbar-width: none;
         -ms-overflow-style: none;
         &::-webkit-scrollbar {
@@ -197,7 +198,8 @@
 
         &-list {
           @include height(103, 0.1px);
-          overflow: auto;
+          overflow-y: auto;
+          overflow-x: hidden;
           scrollbar-width: none;
           -ms-overflow-style: none;
           &::-webkit-scrollbar {
@@ -290,7 +292,8 @@
           @include width(0, 100%);
           @include padding4(0.25, 0, 0, 0);
           @include height(119.5, 0.1px);
-          overflow: auto;
+          overflow-y: auto;
+          overflow-x: hidden;
           scrollbar-width: none;
           -ms-overflow-style: none;
           .booking-with-coach-confirm-card {
@@ -438,214 +441,231 @@
   }
 }
 
-.coach-container {
-  z-index: 10;
+.coach-modal {
   position: fixed;
-  @include width(88);
-  @extend .prompt-semibold;
-  margin: auto;
-  background: #fff;
-  @include padding4(10, 6, 20, 6);
-  @include border-radius4(10, 10, 0, 0);
-  filter: drop-shadow(0px -4px 8px rgba(0, 0, 0, 0.15));
-  backdrop-filter: blur(20.5px);
-  bottom: calc(-180 * var(--perwidth));
-  transition: bottom 0.3s ease;
+  inset: 0;
+  display: none;
+  z-index: 9999;
 
   &.show {
-    bottom: 0;
+    display: block;
+    .coach-container {
+      bottom: 0;
+    }
   }
 
-  .coach-modal-profile {
-    background-color: #fff;
-    overflow: hidden;
-    @include border-radius4(0, 0, 4, 4);
-    position: relative;
-    @include height(40);
-    .coach-modal-profile-bg {
+  .coach-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0);
+  }
+
+  .coach-container {
+    position: fixed;
+    @include width(88);
+    @extend .prompt-semibold;
+    margin: auto;
+    background: #fff;
+    @include padding4(10, 6, 20, 6);
+    @include border-radius4(10, 10, 0, 0);
+    filter: drop-shadow(0px -4px 8px rgba(0, 0, 0, 0.15));
+    backdrop-filter: blur(20.5px);
+    bottom: calc(-180 * var(--perwidth));
+    transition: bottom 0.3s ease;
+    left: 50%;
+    transform: translateX(-50%);
+
+    .coach-modal-profile {
+      background-color: #fff;
+      overflow: hidden;
+      @include border-radius4(0, 0, 4, 4);
+      position: relative;
       @include height(40);
-      @include width(48);
-      @include border-radius(4);
-      filter: grayscale(100%) opacity(0.4);
-      @include backgroundimg(1.2, '/assets/images/bg-og.png', 50% 35%, 120%);
-    }
-    .coach-modal-profile-team {
-      @include height(40);
-      @include width(32);
-      @extend .prompt-bold;
-      @include absolute(2, auto, auto, 20);
-      @include fontstyle(9, $primary-color, right, 1);
-      white-space: break-spaces;
-      word-wrap: normal;
-      overflow-wrap: anywhere;
-      &#TTA {
-        @include absolute(2, auto, auto, 13);
-        @include fontstyle(15, $primary-color, right, 1);
+      .coach-modal-profile-bg {
+        @include height(40);
+        @include width(48);
+        @include border-radius(4);
+        filter: grayscale(100%) opacity(0.4);
+        @include backgroundimg(1.2, '/assets/images/bg-og.png', 50% 35%, 120%);
       }
-      &#CRYSTAL {
-        @include absolute(8, auto, auto, 20);
-        @include fontstyle(7, $primary-color, right, 1);
+      .coach-modal-profile-team {
+        @include height(40);
+        @include width(32);
+        @extend .prompt-bold;
+        @include absolute(2, auto, auto, 20);
+        @include fontstyle(9, $primary-color, right, 1);
+        white-space: break-spaces;
+        word-wrap: normal;
+        overflow-wrap: anywhere;
+        &#TTA {
+          @include absolute(2, auto, auto, 13);
+          @include fontstyle(15, $primary-color, right, 1);
+        }
+        &#CRYSTAL {
+          @include absolute(8, auto, auto, 20);
+          @include fontstyle(7, $primary-color, right, 1);
+        }
       }
-    }
-    .coach-modal-profile-img {
-      @include absolute(auto, auto, 0, 1);
-      @include height(40);
-      @include backgroundimg(0.7, '/assets/images/tammy.png', 50% 25%, 200%);
-    }
-    .coach-modal-profile-data {
-      @include absolute(auto, 0, 0);
-      @include flex(center, center, 5);
-      @include width(60);
-      .coach-modal-profile-data-detail {
-        position: relative;
-        @extend .prompt-semibold;
-        .coach-modal-profile-data-name {
-          @extend .prompt-light;
-          @include fontstyle(4.5, $textread-color, left, 1.15);
-        }
-        .coach-booking-book-user-gap {
-          @include height(4);
-          @include padding2(2.5, 2);
-        }
-        .coach-modal-profile-data-review {
+      .coach-modal-profile-img {
+        @include absolute(auto, auto, 0, 1);
+        @include height(40);
+        @include backgroundimg(0.7, '/assets/images/tammy.png', 50% 25%, 200%);
+      }
+      .coach-modal-profile-data {
+        @include absolute(auto, 0, 0);
+        @include flex(center, center, 5);
+        @include width(60);
+        .coach-modal-profile-data-detail {
           position: relative;
-          @include height(4);
-          @include padding2(0, 2);
-          @include margin4(1, 0, 0, 0);
-          @include border-radius(100);
-          background-color: $border-color;
-          @include flex(center, center);
-          .coach-modal-profile-data-review-star {
+          @extend .prompt-semibold;
+          .coach-modal-profile-data-name {
+            @extend .prompt-light;
+            @include fontstyle(4.5, $textread-color, left, 1.15);
+          }
+          .coach-booking-book-user-gap {
             @include height(4);
-            @include width(4);
-            @include backgroundimg(
-              1,
-              '/assets/images/star.svg',
-              0% 0%,
-              contain
-            );
-            &.half {
+            @include padding2(2.5, 2);
+          }
+          .coach-modal-profile-data-review {
+            position: relative;
+            @include height(4);
+            @include padding2(0, 2);
+            @include margin4(1, 0, 0, 0);
+            @include border-radius(100);
+            background-color: $border-color;
+            @include flex(center, center);
+            .coach-modal-profile-data-review-star {
               @include height(4);
-              @include width(2);
-              @include margin4(0, 2, 0, 0);
+              @include width(4);
               @include backgroundimg(
-                0.5,
+                1,
                 '/assets/images/star.svg',
                 0% 0%,
-                cover
+                contain
               );
+              &.half {
+                @include height(4);
+                @include width(2);
+                @include margin4(0, 2, 0, 0);
+                @include backgroundimg(
+                  0.5,
+                  '/assets/images/star.svg',
+                  0% 0%,
+                  cover
+                );
+              }
+            }
+          }
+          .coach-modal-profile-data-position {
+            @include width(6.75);
+            @include border-radius(100);
+            background-color: $primary-color;
+            @include fontstyle(4.5, #fff, center, 1.5);
+          }
+        }
+        .coach-modal-profile-data-divider {
+          @extend .prompt-light;
+          @include fontstyle(0.5, $placeholder-color, center, 22);
+          @include width(0.5);
+          @include height(9);
+          background-color: $placeholder-color;
+        }
+      }
+      .coach-modal-profile-amount {
+        @include absolute(6, 0);
+        @include margin4(5, 0, 0, 0);
+        @include border-radius(10);
+        @include flex(center, center, 2.5);
+        @extend .prompt-regular;
+        @include fontstyle(3.5, $primary-color, center, 1);
+        margin-top: calc(4 * var(--perwidth));
+        margin-left: auto;
+        margin-right: auto;
+        width: min-content;
+        word-wrap: normal;
+        white-space: nowrap;
+        @include padding2(2.5, 4);
+        background-color: $placeholder-color;
+        box-shadow: $button-shadow;
+        color: #fff;
+      }
+    }
+    .coach-modal-tag-header {
+      @include margin4(6, 0, 0, 0);
+      @extend .prompt-light;
+      @include fontstyle(3.5, $placeholder-color, left, 1);
+    }
+    .coach-modal-tag {
+      @include height(11);
+      position: relative;
+      @include flex(space-between, center);
+      @include border(0.3, $border-color);
+      @include border-radius(3);
+      overflow: hidden;
+      width: fit-content;
+      @include margin4(0, 0, 6, 0);
+      .coach-modal-tag-team {
+        @extend .prompt-light;
+        @include fontstyle(4, $textread-medium-color);
+        border-left: 1px solid $border-color;
+        @include padding2(2.5, 2.5);
+        .coach-modal-team {
+          @include padding4(1, 2.75, 1, 2);
+          @include border-radius(4);
+          @include flex(center, center);
+          @include height(3, 0.01px);
+          .coach-modal-team-icon {
+            @include width(3);
+            @include height(3);
+            @include margin4(0, -0.75, 0, 0);
+            @include backgroundimg(
+              1,
+              '/assets/images/person.svg',
+              50% 50%,
+              contain
+            );
+            position: relative;
+            filter: invert(50%) sepia(11%) saturate(11%) hue-rotate(20deg)
+              brightness(92%) contrast(85%);
+            &.knocker::before {
+              content: '';
+              background-color: $textread-color;
+              filter: invert(50%) sepia(11%) saturate(11%) hue-rotate(20deg)
+                brightness(92%) contrast(85%);
+              @include width(1.5);
+              @include height(1.5);
+              @include absolute(auto, -1, 0);
+              @include border-radius(4);
             }
           }
         }
-        .coach-modal-profile-data-position {
-          @include width(6.75);
-          @include border-radius(100);
+
+        &.active {
+          color: $textread-light-color;
           background-color: $primary-color;
-          @include fontstyle(4.5, #fff, center, 1.5);
+          .coach-modal-team-icon {
+            filter: invert(8%) sepia(0%) saturate(0%) hue-rotate(0deg)
+              brightness(1000%) contrast(1800%);
+          }
         }
       }
-      .coach-modal-profile-data-divider {
-        @extend .prompt-light;
-        @include fontstyle(0.5, $placeholder-color, center, 22);
-        @include width(0.5);
-        @include height(9);
-        background-color: $placeholder-color;
-      }
     }
-    .coach-modal-profile-amount {
-      @include absolute(6, 0);
+    .coach-modal-btn {
       @include margin4(5, 0, 0, 0);
       @include border-radius(10);
       @include flex(center, center, 2.5);
-      @extend .prompt-regular;
-      @include fontstyle(3.5, $primary-color, center, 1);
+      @extend .prompt-semibold;
+      @include fontstyle(4.5, $primary-color, center, 1);
       margin-top: calc(4 * var(--perwidth));
       margin-left: auto;
       margin-right: auto;
       width: min-content;
       word-wrap: normal;
       white-space: nowrap;
-      @include padding2(2.5, 4);
-      background-color: $placeholder-color;
+      @include padding2(3.5, 16);
+      background-color: $primary-color;
       box-shadow: $button-shadow;
       color: #fff;
     }
-  }
-  .coach-modal-tag-header {
-    @include margin4(6, 0, 0, 0);
-    @extend .prompt-light;
-    @include fontstyle(3.5, $placeholder-color, left, 1);
-  }
-  .coach-modal-tag {
-    @include height(11);
-    position: relative;
-    @include flex(space-between, center);
-    @include border(0.3, $border-color);
-    @include border-radius(3);
-    overflow: hidden;
-    width: fit-content;
-    @include margin4(0, 0, 6, 0);
-    .coach-modal-tag-team {
-      @extend .prompt-light;
-      @include fontstyle(4, $textread-medium-color);
-      border-left: 1px solid $border-color;
-      @include padding2(2.5, 3);
-      .coach-modal-team {
-        @include padding4(1, 2.75, 1, 2);
-        @include border-radius(4);
-        @include flex(center, center);
-        @include height(3, 0.01px);
-        .coach-modal-team-icon {
-          @include width(3);
-          @include height(3);
-          @include margin4(0, -0.75, 0, 0);
-          @include backgroundimg(
-            1,
-            '/assets/images/person.svg',
-            50% 50%,
-            contain
-          );
-          position: relative;
-          filter: invert(50%) sepia(11%) saturate(11%) hue-rotate(20deg)
-            brightness(92%) contrast(85%);
-          &.knocker::before {
-            content: '';
-            background-color: $textread-color;
-            filter: invert(50%) sepia(11%) saturate(11%) hue-rotate(20deg)
-              brightness(92%) contrast(85%);
-            @include width(1.5);
-            @include height(1.5);
-            @include absolute(auto, -1, 0);
-            @include border-radius(4);
-          }
-        }
-      }
-
-      &.active {
-        color: $textread-light-color;
-        background-color: $primary-color;
-        .coach-modal-team-icon {
-          filter: invert(8%) sepia(0%) saturate(0%) hue-rotate(0deg)
-            brightness(1000%) contrast(1800%);
-        }
-      }
-    }
-  }
-  .coach-modal-btn {
-    @include margin4(5, 0, 0, 0);
-    @include border-radius(10);
-    @include flex(center, center, 2.5);
-    @extend .prompt-semibold;
-    @include fontstyle(4.5, $primary-color, center, 1);
-    margin-top: calc(4 * var(--perwidth));
-    margin-left: auto;
-    margin-right: auto;
-    width: min-content;
-    word-wrap: normal;
-    white-space: nowrap;
-    @include padding2(3.5, 16);
-    background-color: $primary-color;
-    box-shadow: $button-shadow;
-    color: #fff;
   }
 }

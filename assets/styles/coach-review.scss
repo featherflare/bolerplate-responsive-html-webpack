@@ -14,7 +14,8 @@
       @include padding4(0, 0, 2, 0);
     }
     .coach-review-list {
-      overflow: auto;
+      overflow-y: auto;
+      overflow-x: hidden;
       .coach-review-box {
         .coach-review-card {
           position: relative;

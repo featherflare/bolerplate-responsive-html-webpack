@@ -326,59 +326,68 @@
     <div class="court-container">
       <div id="courtBody" class="court-body"></div>
     </div>
-    <div class="coach-container">
-      <div class="coach-modal-profile">
-        <div class="coach-modal-profile-bg"></div>
-        <div class="coach-modal-profile-team">TTA</div>
-        <div class="coach-modal-profile-img"></div>
-        <div class="coach-modal-profile-data">
-          <div class="coach-modal-profile-data-detail">
-            <div class="booking-with-coach-select-time-gap"></div>
-            <div class="coach-modal-profile-data-name">Pongnarit I.</div>
-            <div class="coach-modal-profile-data-nickname">Coach Home</div>
+
+    <div id="coachModal" class="coach-modal" aria-hidden="true">
+      <div class="coach-modal-backdrop"></div>
+      <div
+        class="coach-container"
+        role="dialog"
+        aria-modal="true"
+        tabindex="-1"
+      >
+        <div class="coach-modal-profile">
+          <div class="coach-modal-profile-bg"></div>
+          <div class="coach-modal-profile-team">TTA</div>
+          <div class="coach-modal-profile-img"></div>
+          <div class="coach-modal-profile-data">
+            <div class="coach-modal-profile-data-detail">
+              <div class="booking-with-coach-select-time-gap"></div>
+              <div class="coach-modal-profile-data-name">Pongnarit I.</div>
+              <div class="coach-modal-profile-data-nickname">Coach Home</div>
+            </div>
+            <div class="coach-modal-profile-data-divider">|</div>
+            <div class="coach-modal-profile-data-detail">
+              <div class="coach-modal-profile-data-position">H</div>
+              <div class="coach-modal-profile-data-team">@SMASH IT</div>
+            </div>
           </div>
-          <div class="coach-modal-profile-data-divider">|</div>
-          <div class="coach-modal-profile-data-detail">
-            <div class="coach-modal-profile-data-position">H</div>
-            <div class="coach-modal-profile-data-team">@SMASH IT</div>
+          <div class="coach-modal-profile-amount">500 Bth./Hr</div>
+        </div>
+        <div class="coach-modal-tag-header">Group Size</div>
+        <div class="coach-modal-tag">
+          <div class="coach-modal-tag-team">
+            <div class="coach-modal-team">
+              <div class="coach-modal-team-icon"></div>
+            </div>
+            <div class="coach-modal-amount">1</div>
+          </div>
+          <div class="coach-modal-tag-team active">
+            <div class="coach-modal-team">
+              <div class="coach-modal-team-icon"></div>
+              <div class="coach-modal-team-icon"></div>
+            </div>
+            <div class="coach-modal-amount">2</div>
+          </div>
+          <div class="coach-modal-tag-team">
+            <div class="coach-modal-team">
+              <div class="coach-modal-team-icon"></div>
+              <div class="coach-modal-team-icon"></div>
+              <div class="coach-modal-team-icon"></div>
+            </div>
+            <div class="coach-modal-amount">3</div>
+          </div>
+          <div class="coach-modal-tag-team">
+            <div class="coach-modal-team">
+              <div class="coach-modal-team-icon"></div>
+              <div class="coach-modal-team-icon"></div>
+              <div class="coach-modal-team-icon"></div>
+              <div class="coach-modal-team-icon"></div>
+            </div>
+            <div class="coach-modal-amount">1</div>
           </div>
         </div>
-        <div class="coach-modal-profile-amount">500 Bth./Hr</div>
+        <div class="coach-modal-btn">Select</div>
       </div>
-      <div class="coach-modal-tag-header">Group Size</div>
-      <div class="coach-modal-tag">
-        <div class="coach-modal-tag-team">
-          <div class="coach-modal-team">
-            <div class="coach-modal-team-icon"></div>
-          </div>
-          <div class="coach-modal-amount">1</div>
-        </div>
-        <div class="coach-modal-tag-team active">
-          <div class="coach-modal-team">
-            <div class="coach-modal-team-icon"></div>
-            <div class="coach-modal-team-icon"></div>
-          </div>
-          <div class="coach-modal-amount">2</div>
-        </div>
-        <div class="coach-modal-tag-team">
-          <div class="coach-modal-team">
-            <div class="coach-modal-team-icon"></div>
-            <div class="coach-modal-team-icon"></div>
-            <div class="coach-modal-team-icon"></div>
-          </div>
-          <div class="coach-modal-amount">3</div>
-        </div>
-        <div class="coach-modal-tag-team">
-          <div class="coach-modal-team">
-            <div class="coach-modal-team-icon"></div>
-            <div class="coach-modal-team-icon"></div>
-            <div class="coach-modal-team-icon"></div>
-            <div class="coach-modal-team-icon"></div>
-          </div>
-          <div class="coach-modal-amount">1</div>
-        </div>
-      </div>
-      <div class="coach-modal-btn">Select</div>
     </div>
   </body>
 </html>

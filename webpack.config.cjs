@@ -26,6 +26,7 @@ module.exports = {
   output: {
     filename: 'assets/js/[name].bundle.js',
     path: path.resolve(__dirname, 'dist'),
+    publicPath: '/',
     clean: true, // Clean the dist folder on each build
   },
   devServer: {
@@ -61,7 +62,7 @@ module.exports = {
         },
         { from: /^\/payment$/, to: '/screen/payment/payment.html' },
         {
-          from: /^\/payment\/history$$/,
+          from: /^\/payment\/history$/,
           to: '/screen/payment/payment-history.html',
         },
         { from: /^\/proclass$/, to: '/screen/proclass/proclass.html' },

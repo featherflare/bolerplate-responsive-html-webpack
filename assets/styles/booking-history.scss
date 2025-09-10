@@ -57,7 +57,8 @@
       }
       .booking-history-list {
         @include height(0, calc(67% + 0.01px));
-        overflow: auto;
+        overflow-y: auto;
+        overflow-x: hidden;
         scrollbar-width: none;
         -ms-overflow-style: none;
         &::-webkit-scrollbar {

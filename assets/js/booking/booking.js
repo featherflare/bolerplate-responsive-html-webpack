@@ -175,30 +175,21 @@ function attachCalendarEvent() {
   const selectDate = document.querySelector('.select-date')
   const valDate = selectDate.querySelector('.button')
 
-  calendarBody.addEventListener('click', (e) => {
+  calendarBody.onclick = (e) => {
     e.stopPropagation()
-
     const cell = e.target.closest('td') || e.target.closest('.year-cell')
     if (!cell) return
-
     if (mode === 'month') {
       const dateStr = cell.getAttribute('data-date')
       if (!dateStr) return
       const date = startOfDay(new Date(dateStr))
-
       const isInRange = allowedDates.some((d) => isSameDay(d, date))
       if (!isInRange) return
 
       const index = selectedDates.findIndex((d) => isSameDay(d, date))
-      if (index > -1) {
-        selectedDates.splice(index, 1)
-        console.log('Deselected:', date)
-      } else {
-        selectedDates.push(date)
-        console.log('Selected:', date)
-      }
+      if (index > -1) selectedDates.splice(index, 1)
+      else selectedDates.push(date)
 
-      console.log('Selected Dates:', selectedDates)
       if (selectedDates.length > 0) {
         valDate.innerHTML = formatSelectedDates()
         valDate.setAttribute('data-selected', JSON.stringify(selectedDates))
@@ -216,22 +207,17 @@ function attachCalendarEvent() {
       }
 
       updateBookingButtonVisibility()
-      setTimeout(() => {
-        renderMonth()
-      }, 0)
+      setTimeout(() => renderMonth(), 0)
     } else {
       const selectedYear = parseInt(cell.dataset.year, 10)
       currentDate = new Date(selectedYear, currentDate.getMonth(), 1)
       mode = 'month'
       render()
     }
-  })
+  }
 
-  document
-    .querySelector('.calendar-container')
-    ?.addEventListener('click', (e) => {
-      e.stopPropagation()
-    })
+  const calCont = document.querySelector('.calendar-container')
+  if (calCont) calCont.onclick = (e) => e.stopPropagation()
 
   // Calendar Controls
   document.getElementById('prevMonth').onclick = () => {
@@ -320,7 +306,7 @@ function renderLocation() {
     dot.className = 'dot'
     if (i === 0) dot.classList.add('active')
     dot.dataset.page = i
-    dot.addEventListener('click', () => setActivePage(i))
+    dot.onclick = () => setActivePage(i)
     dotContainer.appendChild(dot)
   }
 
@@ -371,7 +357,7 @@ function renderLocation() {
     }
   }
 
-  document.getElementById('locationBody').addEventListener('click', (e) => {
+  locationBody.onclick = (e) => {
     const box = e.target.closest('.location-box')
     if (!box) return
 
@@ -380,17 +366,15 @@ function renderLocation() {
       selectedLocation = locationCon[parseInt(index)]
       console.log('Selected Location:', selectedLocation)
 
-      // ✅ แสดงผลใน select-location UI
       const selectLocation = document.querySelector('.select-location')
       selectLocation.innerHTML = `
       <div><span class="location-icon"></span> ${selectedLocation.name}</div>
     `
 
       changelocation()
-      // ✅ ปิด location UI กลับหน้าหลัก
       document.querySelector('.location-container')?.classList.remove('show')
     }
-  })
+  }
 }
 
 function renderTime() {
@@ -406,22 +390,14 @@ function renderTime() {
   timeBody.innerHTML = `${html}
     <div class="time-btn">Add</div>`
 
-  document.querySelector('.time-btn').addEventListener('click', (e) => {
-    const calendarContainer = document.querySelector('.calendar-container')
-    const locationContainer = document.querySelector('.location-container')
-    const timeContainer = document.querySelector('.time-container')
-    const courtContainer = document.querySelector('.court-container')
-    calendarContainer.classList.remove('show')
-    locationContainer.classList.remove('show')
-    timeContainer.classList.remove('show')
-    courtContainer.classList.remove('show')
-    calendarContainer.classList.remove('show')
-    locationContainer.classList.remove('show')
-    timeContainer.classList.remove('show')
-    courtContainer.classList.remove('show')
+  onClick(document.querySelector('.time-btn'), () => {
+    document.querySelector('.calendar-container')?.classList.remove('show')
+    document.querySelector('.location-container')?.classList.remove('show')
+    document.querySelector('.time-container')?.classList.remove('show')
+    document.querySelector('.court-container')?.classList.remove('show')
   })
 
-  document.getElementById('timeBody').addEventListener('click', (e) => {
+  timeBody.onclick = (e) => {
     const timeText = e.target.closest('.time-text')
     if (!timeText) return
 
@@ -469,7 +445,7 @@ function renderTime() {
     }
 
     updateBookingButtonVisibility()
-  })
+  }
 }
 
 function renderCourt() {
@@ -489,23 +465,15 @@ function renderCourt() {
   courtBody.innerHTML = `${html}
     <div class="court-btn">Add</div>`
 
-  document.querySelector('.court-btn').addEventListener('click', (e) => {
-    const calendarContainer = document.querySelector('.calendar-container')
-    const locationContainer = document.querySelector('.location-container')
-    const timeContainer = document.querySelector('.time-container')
-    const courtContainer = document.querySelector('.court-container')
-    calendarContainer.classList.remove('show')
-    locationContainer.classList.remove('show')
-    timeContainer.classList.remove('show')
-    courtContainer.classList.remove('show')
-    calendarContainer.classList.remove('show')
-    locationContainer.classList.remove('show')
-    timeContainer.classList.remove('show')
-    courtContainer.classList.remove('show')
+  onClick(document.querySelector('.court-btn'), () => {
+    document.querySelector('.calendar-container')?.classList.remove('show')
+    document.querySelector('.location-container')?.classList.remove('show')
+    document.querySelector('.time-container')?.classList.remove('show')
+    document.querySelector('.court-container')?.classList.remove('show')
   })
 
   // Occupation & Channel Selection
-  document.getElementById('courtBody').addEventListener('click', (e) => {
+  courtBody.onclick = (e) => {
     const courtBox = e.target.closest('.court-box')
     if (!courtBox) return
 
@@ -546,7 +514,7 @@ function renderCourt() {
     }
 
     updateBookingButtonVisibility()
-  })
+  }
 }
 
 function renderMonth() {
@@ -594,15 +562,11 @@ function renderMonth() {
     </table>
     <div class="calendar-btn">Add</div>`
 
-  document.querySelector('.calendar-btn').addEventListener('click', (e) => {
-    const calendarContainer = document.querySelector('.calendar-container')
-    const locationContainer = document.querySelector('.location-container')
-    const timeContainer = document.querySelector('.time-container')
-    const courtContainer = document.querySelector('.court-container')
-    calendarContainer.classList.remove('show')
-    locationContainer.classList.remove('show')
-    timeContainer.classList.remove('show')
-    courtContainer.classList.remove('show')
+  onClick(document.querySelector('.calendar-btn'), () => {
+    document.querySelector('.calendar-container')?.classList.remove('show')
+    document.querySelector('.location-container')?.classList.remove('show')
+    document.querySelector('.time-container')?.classList.remove('show')
+    document.querySelector('.court-container')?.classList.remove('show')
   })
 }
 
@@ -645,6 +609,20 @@ function updateBookingButtonVisibility() {
     if (bookingSelectFilter.style.display !== 'none')
       bookingSelectFilter.style.display = hasAllSelections ? 'flex' : 'block'
   }
+
+  const filterBox = document.querySelector('.booking-court-box')
+  const divider = document.querySelector('.booking-divider')
+  const recommendList = document.querySelector(
+    '.recommend-booking-location-list'
+  )
+  const hideFilterSection = selectedSlots.length > 0
+
+  if (filterBox) filterBox.style.display = hideFilterSection ? 'none' : ''
+  if (divider) divider.style.display = hideFilterSection ? 'none' : ''
+  if (divider)
+    recommendList.style.height = hideFilterSection
+      ? 'calc(1 * var(--perwidth) + 0.1px + 63dvh)'
+      : 'calc(1 * var(--perwidth) + 0.1px + 39dvh)'
 }
 
 function resetAllSlotState() {
@@ -653,6 +631,102 @@ function resetAllSlotState() {
   Object.keys(selectedSlotKeysByLocId).forEach((k) =>
     selectedSlotKeysByLocId[k].clear?.()
   )
+}
+
+function onClick(el, handler) {
+  if (el) el.onclick = handler
+}
+
+let _outsideBound = false
+
+function installOutsideClickOnce() {
+  if (_outsideBound) return
+  document.addEventListener('click', onOutsideClick)
+  _outsideBound = true
+}
+function onOutsideClick(e) {
+  const calendarContainer = document.querySelector('.calendar-container')
+  const locationContainer = document.querySelector('.location-container')
+  const timeContainer = document.querySelector('.time-container')
+  const courtContainer = document.querySelector('.court-container')
+  const selectLocation = document.querySelector('.select-location')
+  const selectDate = document.querySelector('.select-date')
+  const selectTime = document.querySelector('.select-time')
+  const selectCourt = document.querySelector('.select-court')
+
+  if (
+    !calendarContainer ||
+    !locationContainer ||
+    !timeContainer ||
+    !courtContainer ||
+    !selectLocation ||
+    !selectDate ||
+    !selectTime ||
+    !selectCourt
+  )
+    return
+
+  const valDate = selectDate.querySelector('.button')
+  const valTime = selectTime.querySelector('.button')
+  const valCourt = selectCourt.querySelector('.button')
+
+  const isClickInside =
+    selectLocation.contains(e.target) ||
+    selectDate.contains(e.target) ||
+    selectTime.contains(e.target) ||
+    selectCourt.contains(e.target) ||
+    calendarContainer.contains(e.target) ||
+    locationContainer.contains(e.target) ||
+    timeContainer.contains(e.target) ||
+    courtContainer.contains(e.target)
+
+  if (!isClickInside) {
+    if (selectedLocation) {
+      selectLocation.innerHTML = `<div><span class="location-icon"></span> ${selectedLocation.name}</div>`
+    }
+    if (selectedDates.length > 0) {
+      valDate.innerHTML = formatSelectedDates()
+    } else {
+      valDate.innerHTML = ''
+      valDate.style.backgroundImage = 'url(/assets/images/add.svg)'
+      valDate.style.backgroundPosition = '50% 50%'
+      valDate.style.backgroundRepeat = 'no-repeat'
+      valDate.style.backgroundSize = 'contain'
+      valDate.style.width = 'calc(9 * var(--perwidth) + 0%)'
+      valDate.style.aspectRatio = '1'
+    }
+    if (selectedTime.length > 0) {
+      valTime.innerHTML = selectedTime
+        .map((t) => t.name.replace(/\:00/g, '').replace('-', '–'))
+        .join(', ')
+    } else {
+      valTime.innerHTML = ''
+      valTime.style.backgroundImage = 'url(/assets/images/add.svg)'
+      valTime.style.backgroundPosition = '50% 50%'
+      valTime.style.backgroundRepeat = 'no-repeat'
+      valTime.style.backgroundSize = 'contain'
+      valTime.style.width = 'calc(9 * var(--perwidth) + 0%)'
+      valTime.style.aspectRatio = '1'
+    }
+    if (selectedCourt.length > 0) {
+      valCourt.innerHTML = selectedCourt.map((t) => t.name).join(', ')
+    } else {
+      valCourt.innerHTML = ''
+      valCourt.style.backgroundImage = 'url(/assets/images/add.svg)'
+      valCourt.style.backgroundPosition = '50% 50%'
+      valCourt.style.backgroundRepeat = 'no-repeat'
+      valCourt.style.backgroundSize = 'contain'
+      valCourt.style.width = 'calc(9 * var(--perwidth) + 0%)'
+      valCourt.style.aspectRatio = '1'
+    }
+
+    calendarContainer.classList.remove('show')
+    locationContainer.classList.remove('show')
+    timeContainer.classList.remove('show')
+    courtContainer.classList.remove('show')
+
+    updateBookingButtonVisibility()
+  }
 }
 
 export function initBooking() {
@@ -723,103 +797,33 @@ export function initBooking() {
   const selectDate = document.querySelector('.select-date')
   const selectTime = document.querySelector('.select-time')
   const selectCourt = document.querySelector('.select-court')
-  const valDate = selectDate.querySelector('.button')
-  const valTime = selectTime.querySelector('.button')
-  const valCourt = selectCourt.querySelector('.button')
 
-  const currentLoc = Storage?.profileData?.currentLocation
-  if (currentLoc?.locId) {
-    selectLocation.innerHTML = `<div><span class="location-icon"></span> ${currentLoc.name}</div>`
-  } else {
-    selectLocation.innerHTML = `<div><span class="location-icon"></span> Select location</div>`
-  }
-
-  selectLocation.addEventListener('click', () => {
+  onClick(selectLocation, () => {
     calendarContainer.classList.remove('show')
     locationContainer.classList.add('show')
     timeContainer.classList.remove('show')
     courtContainer.classList.remove('show')
   })
-
-  selectDate.addEventListener('click', () => {
+  onClick(selectDate, () => {
     calendarContainer.classList.add('show')
     locationContainer.classList.remove('show')
     timeContainer.classList.remove('show')
     courtContainer.classList.remove('show')
   })
-
-  selectTime.addEventListener('click', () => {
+  onClick(selectTime, () => {
     calendarContainer.classList.remove('show')
     locationContainer.classList.remove('show')
     timeContainer.classList.add('show')
     courtContainer.classList.remove('show')
   })
-
-  selectCourt.addEventListener('click', () => {
+  onClick(selectCourt, () => {
     calendarContainer.classList.remove('show')
     locationContainer.classList.remove('show')
     timeContainer.classList.remove('show')
     courtContainer.classList.add('show')
   })
 
-  document.addEventListener('click', (e) => {
-    const isClickInside =
-      selectLocation.contains(e.target) ||
-      selectDate.contains(e.target) ||
-      selectTime.contains(e.target) ||
-      selectCourt.contains(e.target) ||
-      calendarContainer.contains(e.target) ||
-      locationContainer.contains(e.target) ||
-      timeContainer.contains(e.target) ||
-      courtContainer.contains(e.target)
-    if (!isClickInside) {
-      if (selectedLocation !== '' && selectedLocation !== null)
-        selectLocation.innerHTML = `
-      <div><span class="location-icon"></span> ${selectedLocation.name}</div>`
-      if (selectedDates.length > 0) {
-        valDate.innerHTML = formatSelectedDates()
-      } else {
-        valDate.innerHTML = ''
-        valDate.style.backgroundImage = 'url(/assets/images/add.svg)'
-        valDate.style.backgroundPosition = '50% 50%'
-        valDate.style.backgroundRepeat = 'no-repeat'
-        valDate.style.backgroundSize = 'contain'
-        valDate.style.width = 'calc(9 * var(--perwidth) + 0%)'
-        valDate.style.aspectRatio = '1'
-      }
-      if (selectedTime.length > 0) {
-        valTime.innerHTML = selectedTime
-          .map((t) => t.name.replace(/\:00/g, '').replace('-', '–'))
-          .join(', ')
-      } else {
-        valTime.innerHTML = ''
-        valTime.style.backgroundImage = 'url(/assets/images/add.svg)'
-        valTime.style.backgroundPosition = '50% 50%'
-        valTime.style.backgroundRepeat = 'no-repeat'
-        valTime.style.backgroundSize = 'contain'
-        valTime.style.width = 'calc(9 * var(--perwidth) + 0%)'
-        valTime.style.aspectRatio = '1'
-      }
-      if (selectedCourt.length > 0) {
-        valCourt.innerHTML = selectedCourt.map((t) => t.name).join(', ')
-      } else {
-        valCourt.innerHTML = ''
-        valCourt.style.backgroundImage = 'url(/assets/images/add.svg)'
-        valCourt.style.backgroundPosition = '50% 50%'
-        valCourt.style.backgroundRepeat = 'no-repeat'
-        valCourt.style.backgroundSize = 'contain'
-        valCourt.style.width = 'calc(9 * var(--perwidth) + 0%)'
-        valCourt.style.aspectRatio = '1'
-      }
-
-      calendarContainer.classList.remove('show')
-      locationContainer.classList.remove('show')
-      timeContainer.classList.remove('show')
-      courtContainer.classList.remove('show')
-
-      updateBookingButtonVisibility()
-    }
-  })
+  installOutsideClickOnce()
 
   resetAllSlotState()
 
@@ -851,7 +855,7 @@ export function initBooking() {
     recommendedBookingLocationGroup.appendChild(list)
   })
 
-  recommendedBookingLocationGroup.addEventListener('click', async (ev) => {
+  recommendedBookingLocationGroup.onclick = async (ev) => {
     const clickedRow = ev.target.closest?.('.book-card-single-row')
     if (clickedRow) {
       const locId = ensureLocState(String(clickedRow.dataset.locId))
@@ -881,18 +885,17 @@ export function initBooking() {
       }
       return
     }
-  })
+  }
 
   const recommendedBookingBtn = document.querySelector('.recommend-booking-btn')
-
-  recommendedBookingBtn.addEventListener('click', () => {
+  onClick(recommendedBookingBtn, () => {
     console.log(selectedSlots)
     sessionStorage.setItem('selectCoachFrom', 'booking')
     getCoachDetail(selectedSlots)
   })
 
   const bookingBtnSubmit = document.querySelector('.booking-btn-submit')
-  bookingBtnSubmit.addEventListener('click', () => {
+  onClick(bookingBtnSubmit, () => {
     let dateList = []
     let courtIDs = []
     let timeIDs = []
@@ -1085,22 +1088,74 @@ async function loadStaticVal() {
   }
 }
 
+function __clearObject(obj) {
+  Object.keys(obj).forEach((k) => delete obj[k])
+}
+function hardResetAfterLocationChange() {
+  selectedDates.length = 0
+  selectedCourt.length = 0
+  selectedTime.length = 0
+  selectedSlots.length = 0
+
+  Object.keys(seenSlotsByLocId).forEach((k) => seenSlotsByLocId[k]?.clear?.())
+  Object.keys(slotMapByLocId).forEach((k) => slotMapByLocId[k]?.clear?.())
+  Object.keys(selectedSlotKeysByLocId).forEach((k) =>
+    selectedSlotKeysByLocId[k]?.clear?.()
+  )
+
+  __clearObject(pagesByLocId)
+  __clearObject(lastPageByLocId)
+  __clearObject(seenSlotsByLocId)
+  __clearObject(slotMapByLocId)
+  __clearObject(selectedSlotKeysByLocId)
+  __clearObject(locMetaById)
+
+  document
+    .querySelectorAll(
+      '.recommend-booking-location-group .book-card-single-row.select'
+    )
+    .forEach((el) => el.classList.remove('select'))
+
+  const resetAddStyle = (el) => {
+    if (!el) return
+    el.innerHTML = ''
+    el.style.background = ''
+    el.style.backgroundImage = 'url(/assets/images/add.svg)'
+    el.style.backgroundPosition = '50% 50%'
+    el.style.backgroundRepeat = 'no-repeat'
+    el.style.backgroundSize = 'contain'
+    el.style.width = 'calc(9 * var(--perwidth) + 0%)'
+    el.style.aspectRatio = '1'
+  }
+
+  resetAddStyle(document.querySelector('.select-date .button'))
+  resetAddStyle(document.querySelector('.select-time .button'))
+  resetAddStyle(document.querySelector('.select-court .button'))
+
+  const recGroup = document.querySelector('.recommend-booking-location-group')
+  if (recGroup) recGroup.innerHTML = ''
+
+  updateBookingButtonVisibility()
+}
+
 function clearAllEventListeners() {
-  // ล้าง location
   const location = document.getElementById('locationBody')
   location?.replaceWith(location.cloneNode(true))
 
-  // ล้าง time
   const time = document.getElementById('timeBody')
   time?.replaceWith(time.cloneNode(true))
 
-  // ล้าง court
   const court = document.getElementById('courtBody')
   court?.replaceWith(court.cloneNode(true))
+
+  const rec = document.querySelector('.recommend-booking-location-group')
+  rec?.replaceWith(rec.cloneNode(true))
 }
 
 async function changelocation() {
   clearAllEventListeners()
+  hardResetAfterLocationChange()
+
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   const service = new NetworkService()
 
@@ -1113,6 +1168,8 @@ async function changelocation() {
       header: { Authorization: `bearer ${accessToken}` },
     })
     console.log('Response:', response)
+
+    sessionStorage.setItem('clearBookingSelections', '1')
 
     setTimeout(async () => {
       loadProfile()
