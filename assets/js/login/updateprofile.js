@@ -37,7 +37,7 @@ function renderChannel() {
   if (!channelBody) return console.error('❌ channelBody not found')
 
   const html = registerCon.channel
-    .map((channel) => `<div class="channel-text">${channel.chanValue}</div>`)
+    .map((channel) => `<div class="channel-text">${channel.chan_value}</div>`)
     .join('')
 
   channelBody.innerHTML = `<div class="channel-divider"></div>${html}`
@@ -51,7 +51,7 @@ function renderOccupation() {
   const html = registerCon.occupation
     .map(
       (occupation) =>
-        `<div class="occupation-text">${occupation.ocptValue}</div>`
+        `<div class="occupation-text">${occupation.ocpt_value}</div>`
     )
     .join('')
 
@@ -120,6 +120,114 @@ function renderYear() {
   calendarBody.innerHTML = `<div class="year-grid">${html}</div>`
 }
 
+function installRequiredValidation() {
+  const form = document.querySelector('form')
+  if (!form) return
+
+  const requiredBoxes = [...form.querySelectorAll('.input-box.require')]
+
+  function ensureErrorText(box) {
+    let msg = box.querySelector('.error-text')
+    if (!msg) {
+      msg = document.createElement('div')
+      msg.className = 'error-text'
+      // แทรกใต้ input หรือท้าย box (รองรับ gender)
+      const input = box.querySelector('.input-field')
+      if (input && input.parentElement === box) {
+        input.insertAdjacentElement('afterend', msg)
+      } else {
+        box.appendChild(msg)
+      }
+    }
+    return msg
+  }
+
+  function updateOne(box, { showMessageOnInvalid = false } = {}) {
+    // ---- gender: เช็คเฉพาะ radio และใส่ error ที่ .radio-custom ----
+    if (box.classList.contains('gender')) {
+      const picked = [...form.querySelectorAll('input[name="gender"]')].some(
+        (r) => r.checked
+      )
+      box
+        .querySelectorAll('.radio-custom')
+        .forEach((dot) => dot.classList.toggle('error', !picked))
+
+      // ไม่ทำกรอบใหญ่ที่ box สำหรับ gender
+      box.classList.remove('error')
+
+      const msg = ensureErrorText(box)
+      if (!picked && showMessageOnInvalid) {
+        msg.textContent = 'Please select your gender.'
+        msg.style.display = 'block'
+      } else if (picked) {
+        msg.textContent = ''
+        msg.style.display = 'none'
+      }
+      return picked
+    }
+
+    // ---- ช่องทั่วไป: ข้าม readonly ----
+    const input = box.querySelector('.input-field')
+    if (!input) return true
+    if (input.readOnly) {
+      box.classList.remove('error')
+      const msg = ensureErrorText(box)
+      msg.textContent = ''
+      msg.style.display = 'none'
+      return true
+    }
+
+    const val = (input.value || '').trim()
+    const valid = !!val
+
+    // ใส่ .error ที่ "กล่องที่มี .require เท่านั้น"
+    box.classList.toggle('error', !valid)
+
+    const msg = ensureErrorText(box)
+    if (!valid && showMessageOnInvalid) {
+      // ข้อความเริ่มต้น ถ้าอยาก custom ราย field ค่อยเช็ค id แล้วเปลี่ยนข้อความได้
+      msg.textContent = 'This field is required.'
+      msg.style.display = 'block'
+    }
+    if (valid) {
+      msg.textContent = ''
+      msg.style.display = 'none'
+    }
+
+    return valid
+  }
+
+  // เคลียร์ error ของช่องเมื่อแก้ไข
+  requiredBoxes.forEach((box) => {
+    const input = box.querySelector('.input-field')
+    if (box.classList.contains('gender')) return // gender เคลียร์ผ่าน change ของ radio ด้านล่าง
+    if (input && !input.readOnly) {
+      const clear = () => updateOne(box, { showMessageOnInvalid: false })
+      input.addEventListener('input', clear)
+      input.addEventListener('change', clear)
+    }
+  })
+  form.querySelectorAll('input[name="gender"]').forEach((radio) => {
+    radio.addEventListener('change', () => {
+      const box = form.querySelector('.input-box.require.gender')
+      if (box) updateOne(box, { showMessageOnInvalid: false })
+    })
+  })
+
+  // ตรวจทุกช่อง (เปิดข้อความด้วย)
+  function validateAllAndShowMessages() {
+    let ok = true
+    requiredBoxes.forEach((box) => {
+      const pass = updateOne(box, { showMessageOnInvalid: true })
+      if (!pass) ok = false
+    })
+    return ok
+  }
+
+  // expose ไว้เรียกตอน submit
+  window.__validateRequiredAndShow = validateAllAndShowMessages
+}
+
 // Calendar Controls
 document.getElementById('prevMonth').onclick = () => {
   mode === 'month'
@@ -135,7 +243,7 @@ document.getElementById('nextMonth').onclick = () => {
   render()
 }
 
-monthYear.onclick = () => {
+document.getElementById('monthYear').onclick = () => {
   mode === 'month'
     ? ((yearBase =
         currentDate.getFullYear() - (currentDate.getFullYear() % 12)),
@@ -207,6 +315,8 @@ async function initUpdateProfile() {
     calendarContainer.classList.remove('show')
   })
 
+  installRequiredValidation()
+
   document.addEventListener('click', (e) => {
     const isClickInside =
       calendarContainer.contains(e.target) ||
@@ -219,6 +329,10 @@ async function initUpdateProfile() {
       dateInput.value = format(selectedDate, 'yyyy-MM-dd')
       occupationInput.value = selectedOccupation
       howdidyouhearaboutusInput.value = selectedChannel
+
+      dateInput.dispatchEvent(new Event('change'))
+      occupationInput.dispatchEvent(new Event('change'))
+      howdidyouhearaboutusInput.dispatchEvent(new Event('change'))
 
       calendarContainer.classList.remove('show')
       occupationContainer.classList.remove('show')
@@ -235,7 +349,13 @@ async function initUpdateProfile() {
   })
 
   form.addEventListener('submit', async (e) => {
-    e.preventDefault() // ป้องกันการ reload หน้า
+    e.preventDefault()
+    const ok =
+      (window.__validateRequiredAndShow &&
+        window.__validateRequiredAndShow()) ??
+      true
+    if (!ok) return
+
     updateprofile()
   })
 
@@ -558,6 +678,7 @@ async function loadProfile() {
       birthday: response.birthday,
       channel: response.channel,
       currentLocation: response.currentLocation,
+      coachId: response.coachId,
       email: response.email,
       gender: response.gender,
       lineId: response.lineId,

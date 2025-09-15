@@ -607,7 +607,7 @@ function updateBookingButtonVisibility() {
 
   if (bookingSelectFilter) {
     if (bookingSelectFilter.style.display !== 'none')
-      bookingSelectFilter.style.display = hasAllSelections ? 'flex' : 'block'
+      bookingSelectFilter.style.display = hasAllSelections ? 'block' : 'block'
   }
 
   const filterBox = document.querySelector('.booking-court-box')
@@ -621,8 +621,8 @@ function updateBookingButtonVisibility() {
   if (divider) divider.style.display = hideFilterSection ? 'none' : ''
   if (divider)
     recommendList.style.height = hideFilterSection
-      ? 'calc(1 * var(--perwidth) + 0.1px + 63dvh)'
-      : 'calc(1 * var(--perwidth) + 0.1px + 39dvh)'
+      ? 'calc(-69 * var(--perwidth) + 100dvh)'
+      : 'calc(-130 * var(--perwidth) + 100dvh)'
 }
 
 function resetAllSlotState() {
@@ -927,8 +927,8 @@ export function initBooking() {
     console.log(courtIDs)
     console.log(timeIDs)
     console.log(locationID)
-    const backBtn = document.querySelector('.appbar-back')
-    backBtn.removeEventListener('click', pushToHome)
+    // const backBtn = document.querySelector('.appbar-back')
+    // backBtn.removeEventListener('click', pushToHome)
     searchBookingData(dateList, courtIDs, locationID, timeIDs)
   })
 }
@@ -950,6 +950,7 @@ async function loadProfile() {
       birthday: response.birthday,
       channel: response.channel,
       currentLocation: response.currentLocation,
+      coachId: response.coachId,
       email: response.email,
       gender: response.gender,
       lineId: response.lineId,

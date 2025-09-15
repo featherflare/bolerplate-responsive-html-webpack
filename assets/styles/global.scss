@@ -1,12 +1,12 @@
 :root {
   --perwidth: 1dvw;
 
-  @media (max-aspect-ratio: 1/1.8) {
+  @media (max-aspect-ratio: 1/1.7) {
     --perwidth: 1dvw;
   }
 
-  @media (min-aspect-ratio: 1/1.8) {
-    --perwidth: calc((100dvh * 1 / 1.8) / 100);
+  @media (min-aspect-ratio: 1/1.7) {
+    --perwidth: calc((100svh * 1 / 1.7) / 100);
   }
 }
 
@@ -188,15 +188,18 @@ html {
 }
 
 body {
+  overflow-y: auto;
+  overflow-x: hidden;
   background-color: $background-color;
   box-shadow: $screen-shadow;
   min-height: 100%;
-  @media (max-aspect-ratio: 1/1.8) {
+  @media (max-aspect-ratio: 1/1.7) {
     width: 100dvw;
+    margin: 0;
   }
 
-  @media (min-aspect-ratio: 1/1.8) {
-    width: calc(100dvh * 1 / 1.8);
+  @media (min-aspect-ratio: 1/1.7) {
+    width: calc(100dvh * 1 / 1.7);
     margin: 0 auto;
   }
 }
@@ -361,6 +364,12 @@ body {
   line-height: $lineheight;
 }
 
+.error-text {
+  @extend .prompt-light;
+  @include fontstyle(2.5, $red-color);
+  @include padding4(1, 0, 0, 0);
+}
+
 .containerBG {
   height: 100%;
   background-color: $primary-color;
@@ -399,6 +408,7 @@ body {
       @include absolute(auto, 0, -48, 0);
       @include width(100);
       aspect-ratio: 3/4;
+      background-color: #fff;
       .BG-img-1 {
         z-index: 0;
         @include absolute(-28, 0);
@@ -419,10 +429,13 @@ body {
         @include width(80, calc(8 * var(--perwidth)));
         @include backgroundimg(
           0.75,
-          '/assets/images/footer-bg-2.png',
+          '/assets/images/bg-2.png',
           50% 50%,
           contain
         );
+        mix-blend-mode: luminosity;
+        opacity: 0.5;
+        transform: rotate(180deg) scaleX(-1);
       }
       .BG-img-3 {
         z-index: 0;
@@ -455,6 +468,7 @@ body {
 }
 
 .book-card-2-row {
+  overflow: hidden;
   position: relative;
   @include border-radius(4);
   @include margin4(0, 0, 5, 0);
@@ -481,6 +495,7 @@ body {
       @include fontstyle(2.5, $placeholder-color, left, 1.5);
     }
     &.header {
+      width: 100%;
       @extend .prompt-bold;
       @include flex(flex-start, center, 2);
       .court {
@@ -532,15 +547,17 @@ body {
     }
   }
   .book-card-2-row-close {
+    @include margin1(2.5);
     @include width(2.5);
-    @include absolute(2.5, 2.5);
+    @include absolute(0, 0);
     @include backgroundimg(1, '/assets/images/close.svg', 50% 50%, contain);
   }
   &.select {
     background-color: $textread-light-color;
     .book-card-2-row-close {
-      @include width(0);
-      @include absolute(2.5, 2.5);
+      @include margin1(2.5);
+      @include width(2.5);
+      @include absolute(0, 0);
       @include backgroundimg(1, '/assets/images/close.svg', 50% 50%, contain);
     }
   }

@@ -18,11 +18,12 @@
       }
       .payment-method-type {
         @include flex(space-between, center);
-        row-gap: calc((4 * var(--perwidth)));
+        row-gap: calc((2 * var(--perwidth)));
         flex-wrap: wrap;
         @include padding4(6, 0, 4, 0);
         .payment-method-type-box {
           position: relative;
+          overflow: hidden;
           @include border(0.25, transparent);
           @include border-radius(4);
           background: $border-color;
@@ -34,7 +35,7 @@
             @include absolute(-0, -0);
             @include margin1(-0.25);
             @include border-radius(4);
-            @include border(0.25, transparent);
+            // @include border(0.25, transparent);
             background:
               linear-gradient(45deg, #fff, #ffffff00) border-box,
               linear-gradient($border-color, $border-color) padding-box;
@@ -47,11 +48,11 @@
             @include height(0, 100%);
             @include width(0, 100%);
           }
-          @include width(-10, 50%);
+          @include width(-9, 50%);
           @include padding2(4, 4);
-          @include flex(space-between, flex-start, 6);
+          @include flex(space-between, flex-end, 0);
           @include height(-6, 100%);
-          flex-direction: column;
+          flex-direction: row-reverse;
           .payment-method-type-box-row {
             @include flex(space-between, stretch);
             @include width(0, 100%);
@@ -79,11 +80,11 @@
           }
           .payment-method-type-box-amount {
             @extend .prompt-regular;
+            white-space: nowrap;
             @include fontstyle(3.25, $textread-color, left, 1);
           }
           &.selected {
             background: $primary-color;
-            @include fontstyle(4.5, #fff, left, 1);
             .payment-method-type-box-title,
             .payment-method-type-box-amount {
               color: #fff;
@@ -178,7 +179,7 @@
       .payment-QR-img {
         margin-left: auto;
         margin-right: auto;
-        @include width(80);
+        @include width(70);
         @include backgroundimg(
           1,
           '/assets/images/arrowleft.svg',
@@ -194,12 +195,12 @@
       .payment-QR-text {
         @extend .prompt-medium;
         @include fontstyle(4, $textread-color, center, 1);
-        @include padding4(0, 0, 3, 0);
+        @include padding4(0, 0, 2, 0);
       }
       .payment-QR-amount {
         @extend .prompt-medium;
         @include fontstyle(6.5, $textread-color, center, 1);
-        @include padding4(0, 0, 3, 0);
+        @include padding4(0, 0, 2, 0);
       }
       .payment-QR-expire {
         @extend .prompt-light;
@@ -211,7 +212,7 @@
         @include flex(center, center, 2.5);
         @extend .prompt-semibold;
         @include fontstyle(4.5, $primary-color, right, 1);
-        margin-top: calc(4 * var(--perwidth));
+        margin-top: calc(0 * var(--perwidth));
         margin-left: auto;
         margin-right: auto;
         width: min-content;
@@ -231,7 +232,7 @@
         background-color: $textread-light-color;
         @include border(0.25, $border-color);
         @include border-radius(4);
-        @include padding4(3, 10, 7, 10);
+        @include padding4(0, 10, 3, 10);
         @include margin4(0, 0, 5, 0);
         box-shadow: $button-shadow;
         @extend .prompt-light;

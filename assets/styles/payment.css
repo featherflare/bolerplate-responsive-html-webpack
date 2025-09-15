@@ -1,14 +1,14 @@
 :root {
   --perwidth: 1dvw;
 }
-@media (max-aspect-ratio: 1/1.8) {
+@media (max-aspect-ratio: 1/1.7) {
   :root {
     --perwidth: 1dvw;
   }
 }
-@media (min-aspect-ratio: 1/1.8) {
+@media (min-aspect-ratio: 1/1.7) {
   :root {
-    --perwidth: calc((100dvh * 1 / 1.8) / 100);
+    --perwidth: calc((100svh * 1 / 1.7) / 100);
   }
 }
 
@@ -24,7 +24,7 @@
   font-style: normal;
 }
 
-.prompt-light, .container .payment-QR .payment-QR-bottom .payment-QR-card, .container .payment-QR .payment-QR-top .payment-QR-expire, .container .payment-method .payment-method-bottom .payment-method-card, .container .payment-method .payment-method-top .payment-method-remark .payment-method-remark-detail, .book-card-2-row {
+.prompt-light, .container .payment-QR .payment-QR-bottom .payment-QR-card, .container .payment-QR .payment-QR-top .payment-QR-expire, .container .payment-method .payment-method-bottom .payment-method-card, .container .payment-method .payment-method-top .payment-method-remark .payment-method-remark-detail, .book-card-2-row, .error-text {
   font-family: "Prompt", sans-serif;
   font-weight: 300;
   font-style: normal;
@@ -132,20 +132,31 @@ html {
 }
 
 body {
+  overflow-y: auto;
+  overflow-x: hidden;
   background-color: #c7c7c7;
   box-shadow: 0px 11px 23px 0px rgba(0, 0, 0, 0.1019607843), 0px 42px 42px 0px rgba(0, 0, 0, 0.0901960784), 0px 95px 57px 0px rgba(0, 0, 0, 0.0509803922), 0px 168px 67px 0px rgba(0, 0, 0, 0.0117647059), 0px 263px 74px 0px rgba(0, 0, 0, 0);
   min-height: 100%;
 }
-@media (max-aspect-ratio: 1/1.8) {
+@media (max-aspect-ratio: 1/1.7) {
   body {
     width: 100dvw;
+    margin: 0;
   }
 }
-@media (min-aspect-ratio: 1/1.8) {
+@media (min-aspect-ratio: 1/1.7) {
   body {
-    width: 55.5555555556dvh;
+    width: 58.8235294118dvh;
     margin: 0 auto;
   }
+}
+
+.error-text {
+  font-size: calc(2.5 * var(--perwidth));
+  color: #ef1414;
+  text-align: center;
+  line-height: normal;
+  padding: calc(1 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
 }
 
 .containerBG {
@@ -208,6 +219,7 @@ body {
   left: calc(0 * var(--perwidth));
   width: calc(100 * var(--perwidth) + 0%);
   aspect-ratio: 3/4;
+  background-color: #fff;
 }
 .containerBG .container .BG-img .BG-img-1 {
   z-index: 0;
@@ -235,10 +247,13 @@ body {
   margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(16 * var(--perwidth) + 0%);
   width: calc(80 * var(--perwidth) + 8 * var(--perwidth));
   aspect-ratio: 0.75;
-  background-image: url("/assets/images/footer-bg-2.png");
+  background-image: url("/assets/images/bg-2.png");
   background-position: 50% 50%;
   background-repeat: no-repeat;
   background-size: contain;
+  mix-blend-mode: luminosity;
+  opacity: 0.5;
+  transform: rotate(180deg) scaleX(-1);
 }
 .containerBG .container .BG-img .BG-img-3 {
   z-index: 0;
@@ -272,6 +287,7 @@ body {
 }
 
 .book-card-2-row {
+  overflow: hidden;
   position: relative;
   border-radius: calc(4 * var(--perwidth) + 0%);
   margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
@@ -315,6 +331,7 @@ body {
   line-height: 1.5;
 }
 .book-card-2-row .book-card-2-row-row.header {
+  width: 100%;
   display: flex;
   justify-content: flex-start;
   align-items: center;
@@ -368,10 +385,11 @@ body {
   line-height: 1.5;
 }
 .book-card-2-row .book-card-2-row-close {
+  margin: calc(2.5 * var(--perwidth) + 0%);
   width: calc(2.5 * var(--perwidth) + 0%);
   position: absolute;
-  top: calc(2.5 * var(--perwidth));
-  right: calc(2.5 * var(--perwidth));
+  top: calc(0 * var(--perwidth));
+  right: calc(0 * var(--perwidth));
   bottom: auto;
   left: auto;
   aspect-ratio: 1;
@@ -384,10 +402,11 @@ body {
   background-color: #f3f3f3;
 }
 .book-card-2-row.select .book-card-2-row-close {
-  width: calc(0 * var(--perwidth) + 0%);
+  margin: calc(2.5 * var(--perwidth) + 0%);
+  width: calc(2.5 * var(--perwidth) + 0%);
   position: absolute;
-  top: calc(2.5 * var(--perwidth));
-  right: calc(2.5 * var(--perwidth));
+  top: calc(0 * var(--perwidth));
+  right: calc(0 * var(--perwidth));
   bottom: auto;
   left: auto;
   aspect-ratio: 1;
@@ -508,24 +527,25 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: calc(0 * var(--perwidth));
-  row-gap: calc(4 * var(--perwidth));
+  row-gap: calc(2 * var(--perwidth));
   flex-wrap: wrap;
   padding: calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(4 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
 }
 .container .payment-method .payment-method-top .payment-method-type .payment-method-type-box {
   position: relative;
+  overflow: hidden;
   border: calc(0.25 * var(--perwidth)) solid transparent;
   border-radius: calc(4 * var(--perwidth) + 0%);
   background: #dddddd;
   box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.1490196078);
-  width: calc(-10 * var(--perwidth) + 50%);
+  width: calc(-9 * var(--perwidth) + 50%);
   padding: calc(4 * var(--perwidth) + 0%) calc(4 * var(--perwidth) + 0%);
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: calc(6 * var(--perwidth));
+  align-items: flex-end;
+  gap: calc(0 * var(--perwidth));
   height: calc(-6 * var(--perwidth) + 100%);
-  flex-direction: column;
+  flex-direction: row-reverse;
 }
 .container .payment-method .payment-method-top .payment-method-type .payment-method-type-box::before {
   content: "";
@@ -538,7 +558,6 @@ body {
   left: auto;
   margin: calc(-0.25 * var(--perwidth) + 0%);
   border-radius: calc(4 * var(--perwidth) + 0%);
-  border: calc(0.25 * var(--perwidth)) solid transparent;
   background: linear-gradient(45deg, #fff, rgba(255, 255, 255, 0)) border-box, linear-gradient(#dddddd, #dddddd) padding-box;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: destination-out;
@@ -574,6 +593,7 @@ body {
   stroke: black;
 }
 .container .payment-method .payment-method-top .payment-method-type .payment-method-type-box .payment-method-type-box-amount {
+  white-space: nowrap;
   font-size: calc(3.25 * var(--perwidth));
   color: #333333;
   text-align: left;
@@ -581,10 +601,6 @@ body {
 }
 .container .payment-method .payment-method-top .payment-method-type .payment-method-type-box.selected {
   background: #10183f;
-  font-size: calc(4.5 * var(--perwidth));
-  color: #fff;
-  text-align: left;
-  line-height: 1;
 }
 .container .payment-method .payment-method-top .payment-method-type .payment-method-type-box.selected .payment-method-type-box-title,
 .container .payment-method .payment-method-top .payment-method-type .payment-method-type-box.selected .payment-method-type-box-amount {
@@ -710,7 +726,7 @@ body {
 .container .payment-QR .payment-QR-top .payment-QR-img {
   margin-left: auto;
   margin-right: auto;
-  width: calc(80 * var(--perwidth) + 0%);
+  width: calc(70 * var(--perwidth) + 0%);
   aspect-ratio: 1;
   background-image: url("/assets/images/arrowleft.svg");
   background-position: 0% 50%;
@@ -729,14 +745,14 @@ body {
   color: #333333;
   text-align: center;
   line-height: 1;
-  padding: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(3 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  padding: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
 }
 .container .payment-QR .payment-QR-top .payment-QR-amount {
   font-size: calc(6.5 * var(--perwidth));
   color: #333333;
   text-align: center;
   line-height: 1;
-  padding: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(3 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  padding: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
 }
 .container .payment-QR .payment-QR-top .payment-QR-expire {
   font-size: calc(4 * var(--perwidth));
@@ -755,7 +771,7 @@ body {
   color: #10183f;
   text-align: right;
   line-height: 1;
-  margin-top: calc(4 * var(--perwidth));
+  margin-top: calc(0 * var(--perwidth));
   margin-left: auto;
   margin-right: auto;
   width: -moz-min-content;
@@ -776,7 +792,7 @@ body {
   background-color: #f3f3f3;
   border: calc(0.25 * var(--perwidth)) solid #dddddd;
   border-radius: calc(4 * var(--perwidth) + 0%);
-  padding: calc(3 * var(--perwidth) + 0%) calc(10 * var(--perwidth) + 0%) calc(7 * var(--perwidth) + 0%) calc(10 * var(--perwidth) + 0%);
+  padding: calc(0 * var(--perwidth) + 0%) calc(10 * var(--perwidth) + 0%) calc(3 * var(--perwidth) + 0%) calc(10 * var(--perwidth) + 0%);
   margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
   box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.1490196078);
   font-size: calc(4.5 * var(--perwidth));

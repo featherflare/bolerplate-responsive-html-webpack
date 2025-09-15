@@ -32,7 +32,7 @@
           <div class="coach-booking-list-book-header">Your Booking List</div>
           <div class="coach-booking-list-book-select-all">Select all</div>
           <div class="coach-booking-list-book-list">
-            <div class="book-card-2-row">
+            <!-- <div class="book-card-2-row">
               <div class="book-card-2-row-row header">
                 Court : <span>North & Coach Tammy</span>
               </div>
@@ -63,7 +63,7 @@
                 <div class="book-card-2-row-amount">0</div>
               </div>
               <div class="book-card-2-row-close"></div>
-            </div>
+            </div> -->
           </div>
           <div class="coach-booking-list-book-btn">Add Booking</div>
           <div class="coach-booking-list-book-btn fit">Confirm Booking</div>
@@ -109,7 +109,7 @@
               </div>
             </div>
             <form class="coach-booking-book-user-form">
-              <div class="input-box require readonly">
+              <div class="input-box require">
                 <label class="input-label" for="mobilenumber"
                   >Customer Mobile number</label
                 >
@@ -119,13 +119,12 @@
                   name="mobilenumber"
                   placeholder="Input Field"
                   type="text"
-                  readonly
                 />
               </div>
               <div class="input-box require">
                 <p>Court</p>
                 <div class="court-list">
-                  <input
+                  <!-- <input
                     class="check"
                     type="checkbox"
                     id="north1"
@@ -156,7 +155,7 @@
                     name="North-4"
                     value="North-4"
                   />
-                  <label class="label" for="north4">North-4</label>
+                  <label class="label" for="north4">North-4</label> -->
                 </div>
               </div>
               <div class="input-box require date">
@@ -211,13 +210,14 @@
         </section>
         <section class="coach-booking-book-suggest">
           <div class="coach-booking-book-suggest-container">
-            <div class="coach-booking-book-suggest-header">
-              Recommended Court
-            </div>
+            <div class="coach-booking-book-suggest-header">Suggest Court</div>
             <div class="coach-booking-book-suggest-select-all">Select all</div>
             <div class="coach-booking-book-suggest-list">
               <div class="coach-booking-book-suggest-group">
-                <div class="coach-booking-book-suggest-group-list">
+                <div class="coach-booking-book-suggest-group-header">
+                  test <span class="place">test</span>
+                </div>
+                <!-- <div class="coach-booking-book-suggest-group-list">
                   <div class="book-card-single-row">
                     <div class="book-card-single-row-left">
                       <div class="book-card-single-row-text">26 Jun(Mon)</div>
@@ -228,12 +228,12 @@
                     </div>
                     <div class="book-card-single-row-text medium">600</div>
                   </div>
-                </div>
+                </div> -->
               </div>
             </div>
           </div>
           <div class="coach-booking-book-suggest-bottom">
-            <div class="book-card-single-row multi" data-count-select="2">
+            <!-- <div class="book-card-single-row multi" data-count-select="2">
               <div class="book-card-single-row-left">
                 <div class="book-card-single-row-text">26 Jun(Mon)</div>
                 <div class="book-card-single-row-divider">|</div>
@@ -242,58 +242,14 @@
                 <div class="book-card-single-row-text bold">North2</div>
               </div>
               <div class="book-card-single-row-text medium">600</div>
-            </div>
+            </div> -->
             <div class="coach-booking-book-suggest-select-btn">Next</div>
           </div>
         </section>
         <section class="coach-booking-summary-book">
           <div class="coach-booking-summary-top">
-            <div class="coach-booking-summary-list">
-              <div class="book-card-2-row">
-                <div class="book-card-2-row-row header">
-                  Court : <span class="court"> North</span>
-                  <span class="coach"> & Coach Tammy</span>
-                  <span class="team">
-                    <div class="team-icon"></div>
-                    <div class="team-icon"></div>
-                    <div class="team-icon"></div>
-                  </span>
-                </div>
-                <div class="book-card-2-row-row">
-                  <div class="book-card-2-row-date-time">
-                    <div class="book-card-2-row-date">26 June 22</div>
-                    <div class="book-card-2-row-divider">|</div>
-                    <div class="book-card-2-row-time">15.30 น.</div>
-                    <div class="book-card-2-row-divider">|</div>
-                    <div class="book-card-2-row-time">2 hr.</div>
-                  </div>
-                  <div class="book-card-2-row-amount">0</div>
-                </div>
-                <div class="book-card-2-row-close"></div>
-              </div>
-              <div class="book-card-2-row">
-                <div class="book-card-2-row-row header">
-                  Court : <span class="court"> North</span>
-                  <span class="coach"> & Coach Tammy</span>
-                  <span class="team">
-                    <div class="team-icon"></div>
-                    <div class="team-icon"></div>
-                    <div class="team-icon"></div>
-                  </span>
-                </div>
-                <div class="book-card-2-row-row">
-                  <div class="book-card-2-row-date-time">
-                    <div class="book-card-2-row-date">26 June 22</div>
-                    <div class="book-card-2-row-divider">|</div>
-                    <div class="book-card-2-row-time">15.30 น.</div>
-                    <div class="book-card-2-row-divider">|</div>
-                    <div class="book-card-2-row-time">2 hr.</div>
-                  </div>
-                  <div class="book-card-2-row-amount">0</div>
-                </div>
-                <div class="book-card-2-row-close"></div>
-              </div>
-            </div>
+            <div class="coach-booking-summary-select-all">Select all</div>
+            <div class="coach-booking-summary-list"></div>
           </div>
           <div class="coach-booking-summary-bottom">
             <div class="coach-booking-summary-col">
@@ -308,10 +264,28 @@
                 <div class="coach-booking-summary-text">Baht</div>
               </div>
             </div>
-            <div class="coach-booking-summary-btn">Proceed to Payment</div>
+            <div class="coach-booking-summary-btn">Add Booking</div>
           </div>
         </section>
       </div>
+    </div>
+    <div class="calendar-container">
+      <div class="calendar-header">
+        <button id="prevMonth"></button>
+        <span id="monthYear"></span>
+        <button id="nextMonth"></button>
+      </div>
+      <div id="calendarBody" class="calendar-body"></div>
+    </div>
+    <div class="location-container">
+      <div class="location-header">Choose Your Tennis Center.</div>
+      <div id="locationBody" class="location-body"></div>
+    </div>
+    <div class="time-container">
+      <div id="timeBody" class="time-body"></div>
+    </div>
+    <div class="package-container">
+      <div id="packageBody" class="package-body"></div>
     </div>
   </body>
 </html>

@@ -95,7 +95,7 @@ function ensureSummaryShown() {
 
   if (selectedSlots.length === 0) {
     bottom.style.display = 'none'
-    listWrap.style.height = 'calc(164 * var(--perwidth) + 0.1px)'
+    listWrap.style.height = 'calc(-46 * var(--perwidth) + 100dvh)'
     if (summaryRowEl) {
       summaryRowEl.remove()
       summaryRowEl = null
@@ -105,7 +105,7 @@ function ensureSummaryShown() {
   }
 
   bottom.style.display = 'block'
-  listWrap.style.height = 'calc(126 * var(--perwidth) + 0.1px)'
+  listWrap.style.height = 'calc(-90 * var(--perwidth) + 100dvh)'
 
   const first = selectedSlots[0]
   const newKey = first.__slotKey || slotKey(first)
@@ -226,9 +226,20 @@ function initSearchBooking() {
     '.booking-recommended-group'
   )
 
-  const bookingRecommendedGroupHeader = document.querySelector(
+  if (bookingRecommendedGroup) {
+    bookingRecommendedGroup
+      .querySelectorAll('.booking-recommended-group-list')
+      .forEach((el) => el.remove())
+  }
+
+  let bookingRecommendedGroupHeader = bookingRecommendedGroup.querySelector(
     '.booking-recommended-group-header'
   )
+  if (!bookingRecommendedGroupHeader) {
+    bookingRecommendedGroupHeader = document.createElement('div')
+    bookingRecommendedGroupHeader.className = 'booking-recommended-group-header'
+    bookingRecommendedGroup.appendChild(bookingRecommendedGroupHeader)
+  }
 
   console.log(searchData.length)
 
@@ -302,81 +313,90 @@ function initSearchBooking() {
   )
 
   bookingRecommendedBottom.style.display = 'none'
-  bookingRecommendedList.style.height = 'calc(164 * var(--perwidth) + 0.1px)'
+  bookingRecommendedList.style.height = 'calc(-46 * var(--perwidth) + 100dvh)'
 
-  bookingRecommendedGroup.addEventListener('click', async (ev) => {
-    const clickedRow = ev.target.closest?.('.book-card-single-row')
-    if (clickedRow) {
-      const locId = clickedRow.dataset.locId
-      const key = clickedRow.dataset.slotKey
-      if (!locId || !key) return
-      ensureLocState(locId)
+  if (!bookingRecommendedGroup.dataset.boundClick) {
+    bookingRecommendedGroup.addEventListener(
+      'click',
+      async (ev) => {
+        const clickedRow = ev.target.closest?.('.book-card-single-row')
+        if (clickedRow) {
+          const locId = clickedRow.dataset.locId
+          const key = clickedRow.dataset.slotKey
+          if (!locId || !key) return
+          ensureLocState(locId)
 
-      const selectedSet = selectedSlotKeysByLocId[locId]
-      const slot = slotMapByLocId[locId]?.get(key)
-      const locMeta = locMetaById[locId] || { locId }
+          const selectedSet = selectedSlotKeysByLocId[locId]
+          const slot = slotMapByLocId[locId]?.get(key)
+          const locMeta = locMetaById[locId] || { locId }
 
-      if (clickedRow.classList.contains('select')) {
-        clickedRow.classList.remove('select')
-        selectedSet.delete(key)
-        const idx = selectedSlots.findIndex(
-          (s) => s.__locId === locId && s.__slotKey === key
+          if (clickedRow.classList.contains('select')) {
+            clickedRow.classList.remove('select')
+            selectedSet.delete(key)
+            const idx = selectedSlots.findIndex(
+              (s) => s.__locId === locId && s.__slotKey === key
+            )
+            if (idx !== -1) selectedSlots.splice(idx, 1)
+          } else {
+            clickedRow.classList.add('select')
+            selectedSet.add(key)
+            selectedSlots.push({
+              ...slot,
+              ...locMeta,
+              __locId: locId,
+              __slotKey: key,
+            })
+          }
+
+          ensureSummaryShown()
+          return
+        }
+
+        const btn = ev.target.closest?.(
+          '.booking-recommended-group-list-loading'
         )
-        if (idx !== -1) selectedSlots.splice(idx, 1)
-      } else {
-        clickedRow.classList.add('select')
-        selectedSet.add(key)
-        selectedSlots.push({
-          ...slot,
-          ...locMeta,
-          __locId: locId,
-          __slotKey: key,
-        })
-      }
+        if (!btn) return
 
-      ensureSummaryShown()
-      return
-    }
+        const locId = btn.getAttribute('data-loc-id')
+        if (!locId) return
+        ensureLocState(locId)
+        if (lastPageByLocId[locId]) return
 
-    const btn = ev.target.closest?.('.booking-recommended-group-list-loading')
-    if (!btn) return
+        const listEl = btn.parentElement
+        btn.classList.add('loading')
+        const originalText = btn.innerHTML
+        btn.innerHTML = 'Loading...'
 
-    const locId = btn.getAttribute('data-loc-id')
-    if (!locId) return
-    ensureLocState(locId)
-    if (lastPageByLocId[locId]) return
+        try {
+          const nextPage = (pagesByLocId[locId] || 1) + 1
+          const data = await fetchBookingPageForLoc(locId, nextPage)
 
-    const listEl = btn.parentElement
-    btn.classList.add('loading')
-    const originalText = btn.innerHTML
-    btn.innerHTML = 'Loading...'
+          if (!data || !Array.isArray(data.slots)) {
+            btn.innerHTML = originalText
+            btn.classList.remove('loading')
+            return
+          }
 
-    try {
-      const nextPage = (pagesByLocId[locId] || 1) + 1
-      const data = await fetchBookingPageForLoc(locId, nextPage)
+          appendSlotsToList(listEl, data.slots, locId)
 
-      if (!data || !Array.isArray(data.slots)) {
-        btn.innerHTML = originalText
-        btn.classList.remove('loading')
-        return
-      }
-
-      appendSlotsToList(listEl, data.slots, locId)
-
-      pagesByLocId[locId] = data.currentPage || nextPage
-      if (data.lastPage) {
-        lastPageByLocId[locId] = true
-        btn.style.display = 'none'
-      } else {
-        btn.innerHTML = originalText
-        btn.classList.remove('loading')
-      }
-    } catch (e) {
-      console.error('Load more failed:', e)
-      btn.innerHTML = originalText
-      btn.classList.remove('loading')
-    }
-  })
+          pagesByLocId[locId] = data.currentPage || nextPage
+          if (data.lastPage) {
+            lastPageByLocId[locId] = true
+            btn.style.display = 'none'
+          } else {
+            btn.innerHTML = originalText
+            btn.classList.remove('loading')
+          }
+        } catch (e) {
+          console.error('Load more failed:', e)
+          btn.innerHTML = originalText
+          btn.classList.remove('loading')
+        }
+      },
+      { passive: true }
+    )
+    bookingRecommendedGroup.dataset.boundClick = '1'
+  }
 
   bookingRecommendedBottom.addEventListener('click', async (ev) => {
     const sendindBtn = ev.target.closest?.('.booking-recommended-select-btn')
@@ -397,6 +417,9 @@ function backToSelectFilter() {
   bookingRecommended.style.display = 'none'
   bookingSelectCoach.style.display = 'none'
   bookingSummary.style.display = 'none'
+
+  const backBtn = document.querySelector('.appbar-back')
+  if (backBtn) backBtn.onclick = pushToHome
 }
 function clearAllSelections() {
   selectedSlots.length = 0
@@ -412,7 +435,7 @@ function clearAllSelections() {
   const listWrap = document.querySelector('.booking-recommended-list')
   if (bottom && listWrap) {
     bottom.style.display = 'none'
-    listWrap.style.height = 'calc(164 * var(--perwidth) + 0.1px)'
+    listWrap.style.height = 'calc(-46 * var(--perwidth) + 100dvh)'
   }
 
   if (summaryRowEl) {
@@ -513,6 +536,14 @@ async function fetchBookingPageForLoc(locId, page) {
 
 function pushToLogin() {
   push({ route: '/login' })
+}
+
+function pushToHome() {
+  window.scrollTo(0, 0)
+  selectedDates = []
+  selectedCourt = []
+  selectedTime = []
+  push({ route: '/' })
 }
 
 export { searchBookingData, setBackBTN }

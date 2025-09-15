@@ -677,8 +677,14 @@ function routingPage() {
     btnCoachBooking.onclick = () => safePush({ route: '/coach/booking' })
   if (btnCoachCheckin)
     btnCoachCheckin.onclick = () => safePush({ route: '/coach/check-in' })
-  pending.onclick = () => safePush({ route: '/booking/history?tap=2' })
-  unpaid.onclick = () => safePush({ route: '/booking/history?tap=1' })
+  pending.onclick = () => {
+    sessionStorage.setItem('historyTap', '2')
+    safePush({ route: '/booking/history?tap=2' })
+  }
+  unpaid.onclick = () => {
+    sessionStorage.setItem('historyTap', '1')
+    safePush({ route: '/booking/history?tap=1' })
+  }
   coachSelectHeader.onclick = () => safePush({ route: '/booking/coach' })
 }
 

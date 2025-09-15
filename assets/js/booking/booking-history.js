@@ -10,6 +10,8 @@ import { renderTeamIcons } from '../util/renderIconCoach.js'
 let hasInited = false
 let currentTap = null
 
+let hasAutoSelectedUnpaid = false
+
 const bookingUnpaidList = []
 
 async function getBookingUnpaid() {
@@ -28,6 +30,7 @@ async function getBookingUnpaid() {
     const listEl = unpaidGroup.querySelector('.booking-history-group-list')
 
     renderSlotsToListWithCoach(listEl, bookingUnpaidList)
+    defaultSelectAllIfNeeded()
   } catch (error) {
     console.error('Unpaid failed:', error)
     pushToLogin()
@@ -118,6 +121,16 @@ function updateSummary() {
   }
 }
 
+function defaultSelectAllIfNeeded() {
+  if (currentTap !== '1' || hasAutoSelectedUnpaid) return
+  const rows = document.querySelectorAll(
+    '.booking-history-group.unpaid .book-card-2-row'
+  )
+  rows.forEach((row) => row.classList.add('select'))
+  hasAutoSelectedUnpaid = true
+  updateSummary()
+}
+
 function removeSlotByKey(slotKey) {
   const idx = bookingUnpaidList.findIndex(
     (s) => String(s.transRef) === String(slotKey)
@@ -165,7 +178,66 @@ function removeCoachBoxAndUpdate(card) {
   updateSummary()
 }
 
-function renderSlotsToListWithCoach(listEl, slots) {
+function showCancelAlert({ context, what, ok }) {
+  const a = new Alert()
+  if (context === 'unpaid') {
+    if (ok) {
+      a.setError({
+        header: 'Cancel Booking Successfully',
+        desc:
+          what === 'COACH'
+            ? 'ลบโค้ชออกจากรายการแล้ว'
+            : 'ท่านยกเลิก Unpaid เรียบร้อย',
+      })
+    } else {
+      a.setError({
+        header: 'Cancel Booking Failed',
+        desc:
+          what === 'COACH'
+            ? 'ไม่สามารถลบโค้ชได้ กรุณาลองใหม่อีกครั้ง'
+            : 'ไม่สามารถลบรายการคอร์ทได้ กรุณาลองใหม่อีกครั้ง',
+      })
+    }
+    return
+  }
+
+  if (context === 'pending') {
+    if (ok) {
+      a.setError({
+        header: 'Cancel Group Successfully',
+        desc: 'ยกเลิกคำสั่งชำระเงินของรายการนี้แล้ว',
+      })
+    } else {
+      a.setError({
+        header: 'Cancel Group Failed',
+        desc: 'ไม่สามารถยกเลิกรายการชำระเงินได้ กรุณาลองใหม่',
+      })
+    }
+    return
+  }
+
+  // success
+  if (ok) {
+    a.setError({
+      header: 'Cancel Successfully',
+      desc:
+        what === 'COACH'
+          ? 'ท่านยกเลิก Coach เรียบร้อยท่านจะได้รับเงินคืนผ่านช่องท่าน Wallet'
+          : 'ท่านยกเลิก Court เรียบร้อยท่านจะได้รับเงินคืนผ่านช่องท่าน Wallet',
+    })
+  } else {
+    a.setError({
+      header: 'Cancel Failed',
+      desc:
+        what === 'COACH'
+          ? 'ไม่สามารถนำโค้ชออกได้ กรุณาลองใหม่'
+          : 'ไม่สามารถยกเลิกรายการได้ กรุณาลองใหม่',
+    })
+  }
+}
+
+function renderSlotsToListWithCoach(listEl, slots, options = {}) {
+  const { selectable = true, removable = true, context = 'unpaid' } = options
   listEl.innerHTML = ''
 
   function stripCoachPrefix(name = '') {
@@ -244,6 +316,10 @@ function renderSlotsToListWithCoach(listEl, slots) {
     row.appendChild(close)
     card.appendChild(row)
 
+    if (!removable) {
+      close.style.display = 'none'
+    }
+
     if (s.coachName || s.coachNickName || s.coachType) {
       const coachBox = document.createElement('div')
       const coachHeader = document.createElement('div')
@@ -288,22 +364,42 @@ function renderSlotsToListWithCoach(listEl, slots) {
 
       if (ev.target.closest('.book-card-2-row-close')) {
         const transRef = card.dataset.transRef
-        await sendAPIToRemoveItem({ transRef, bookingCode: 'COURT' })
-        removeSlotByKey(transRef)
-        card.remove()
-        updateSummary()
+        const result = await sendAPIToRemoveItem({
+          transRef,
+          bookingCode: 'COURT',
+        })
+        showCancelAlert({
+          context: currentTap === '1' ? 'unpaid' : 'success',
+          what: 'COURT',
+          ok: !!result?.ok,
+        })
+        if (result?.ok) {
+          removeSlotByKey(transRef)
+          card.remove()
+          updateSummary()
+        }
         return
       }
 
       if (ev.target.closest('.booking-history-coach-close')) {
         const transRef = card.dataset.transRef
-        await sendAPIToRemoveItem({ transRef, bookingCode: 'COACH' })
-        removeCoachBoxAndUpdate(card)
+        const result = await sendAPIToRemoveItem({
+          transRef,
+          bookingCode: 'COACH',
+        })
+        showCancelAlert({
+          context: currentTap === '1' ? 'unpaid' : 'success',
+          what: 'COACH',
+          ok: !!result?.ok,
+        })
+        if (result?.ok) {
+          removeCoachBoxAndUpdate(card)
+        }
         return
       }
 
       const rowEl = ev.target.closest('.book-card-2-row')
-      if (rowEl) {
+      if (rowEl && currentTap === '1') {
         rowEl.classList.toggle('select')
         updateSummary()
       }
@@ -333,6 +429,11 @@ function parseApiDate(v) {
   }
 
   return new Date(s)
+}
+
+function routeToPending(paymentRef) {
+  // sessionStorage.setItem('historyTap', '2')
+  // push({ route: `/payment?paymentRef=${encodeURIComponent(paymentRef)}` })
 }
 
 function renderPendingGroups(listEl, groups) {
@@ -421,8 +522,15 @@ function renderPendingGroups(listEl, groups) {
 
       if (ev.target.closest('.book-card-2-row-close')) {
         const paymentRef = card.dataset.paymentRef
-        await sendAPIToRemoveItem({ paymentRef })
-        card.remove()
+        const result = await sendAPIToRemoveItem({ paymentRef })
+        showCancelAlert({ context: 'pending', what: 'GROUP', ok: !!result?.ok })
+        if (result?.ok) card.remove()
+        return
+      }
+
+      if (!ev.target.closest('.book-card-2-row-close')) {
+        const paymentRef = card.dataset.paymentRef
+        if (paymentRef) routeToPending(paymentRef)
       }
     })
     listEl.dataset.boundClickPending = '1'
@@ -446,6 +554,7 @@ function wireSelectAll() {
   btn.addEventListener(
     'click',
     () => {
+      if (currentTap !== '1') return
       const rows = document.querySelectorAll(
         '.booking-history-card .book-card-2-row'
       )
@@ -460,6 +569,12 @@ function wireSelectAll() {
   )
 
   btn.dataset.boundClick = '1'
+}
+
+function setSelectAllVisibility(show) {
+  const btn = document.querySelector('.booking-history-select-all')
+  if (!btn) return
+  btn.style.display = show ? '' : 'none'
 }
 
 function wireSummaryButtons() {
@@ -507,10 +622,7 @@ async function sendAPIToRemoveItem({ transRef, bookingCode, paymentRef }) {
       const param = NetworkAPI.queryStringFromJson({ paymentRef })
       apiUrl = NetworkAPI.sendCancelPayment + param
     } else {
-      const param = NetworkAPI.queryStringFromJson({
-        transRef: transRef,
-        bookingCode: bookingCode,
-      })
+      const param = NetworkAPI.queryStringFromJson({ transRef, bookingCode })
       apiUrl = NetworkAPI.sendCancelBooking + param
     }
     const response = await service.postMethod({
@@ -518,9 +630,11 @@ async function sendAPIToRemoveItem({ transRef, bookingCode, paymentRef }) {
       header: { Authorization: `bearer ${accessToken}` },
     })
     console.log('Response:', response)
+    return { ok: true, response }
   } catch (error) {
-    console.error('Login failed:', error)
+    console.error('Cancel failed:', error)
     pushToLogin()
+    return { ok: false, error }
   }
 }
 
@@ -528,15 +642,18 @@ function initBookingHistory() {
   const btn = document.querySelector('.appbar-back')
   btn.onclick = pushToHome
 
-  if (hasInited) return
-  hasInited = true
-  bindTopTabs()
-  loadData()
+  if (!hasInited) {
+    hasInited = true
+    bindTopTabs()
+    wireSummaryButtons()
+    wireSelectAll()
+  }
 
-  if (!new URLSearchParams(location.search).has('tap')) tapSelected('1')
+  const didApplyTap = loadData()
+  if (!didApplyTap && !currentTap) {
+    tapSelected('1')
+  }
 
-  wireSummaryButtons()
-  wireSelectAll()
   updateSummary()
 }
 
@@ -564,6 +681,7 @@ function bindTopTabs() {
 }
 
 function tapSelected(tap) {
+  console.log(tap)
   if (tap === currentTap) return
   currentTap = tap
 
@@ -597,6 +715,7 @@ function tapSelected(tap) {
     unpaid?.classList.add('select')
     unpaidGroup.style.display = 'block'
     bottom.style.display = 'block'
+    setSelectAllVisibility(true)
     if (box) box.style.left = 'calc(0.75 * var(--perwidth))'
     getBookingUnpaid()
   } else if (tap === '2') {
@@ -604,6 +723,7 @@ function tapSelected(tap) {
     pending?.classList.add('select')
     pendingGroup.style.display = 'block'
     bottom.style.display = 'none'
+    setSelectAllVisibility(false)
     if (box) box.style.left = 'calc(29.5 * var(--perwidth))'
     getBookingPending()
   } else {
@@ -611,12 +731,21 @@ function tapSelected(tap) {
     success?.classList.add('select')
     successGroup.style.display = 'block'
     bottom.style.display = 'none'
+    setSelectAllVisibility(false)
     if (box) box.style.left = 'calc(58.25 * var(--perwidth))'
     getBookingHistory()
   }
 }
 
 function loadData() {
+  const ssTap = sessionStorage.getItem('historyTap')
+  if (ssTap) {
+    sessionStorage.removeItem('historyTap')
+    tapSelected(ssTap)
+    history.replaceState(history.state, document.title, location.pathname)
+    return true
+  }
+
   const params = new URLSearchParams(location.search)
   if (params.has('tap')) {
     const tap = params.get('tap')
@@ -625,7 +754,9 @@ function loadData() {
     const q = params.toString()
     const newUrl = q ? `${location.pathname}?${q}` : location.pathname
     history.replaceState(history.state, document.title, newUrl)
+    return true
   }
+  return false
 }
 
 function pushToHome() {

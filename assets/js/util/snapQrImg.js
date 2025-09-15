@@ -40,7 +40,7 @@ export default class SnapQRImage {
     this.expireTime = expireTime
     this.payTo = payTo
     this.imagePaths = [
-      '/assets/images/footer-bg-2.png',
+      '/assets/images/bg-2.png',
       header,
       qrImg,
       '/assets/images/mobile.svg',

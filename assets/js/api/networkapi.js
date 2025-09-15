@@ -52,6 +52,7 @@ class NetworkAPI {
   static getCoachList = '/api/v2/coach/list'
   static getCoachAvailable = '/api/v2/coach/available'
   static getCoachSetAvailable = '/api/v2/coach/setavailable'
+  static getCoachProfile = '/api/v2/coach/profile'
 
   static getCoachCourt = '/api/v2/coach/teamcourt'
   static getCoachTime = '/api/v2/coach/inserttimetable'
@@ -74,12 +75,9 @@ class NetworkAPI {
 
   static queryStringFromJson = (json) => {
     const queryParts = []
-
     for (const key in json) {
       const value = json[key]
-
-      if (value == null) continue // skip null or undefined
-
+      if (value == null) continue
       if (Array.isArray(value)) {
         value.forEach((item, index) => {
           queryParts.push(
@@ -92,8 +90,7 @@ class NetworkAPI {
         )
       }
     }
-
-    return '?' + queryParts.join('&')
+    return queryParts.length ? '?' + queryParts.join('&') : ''
   }
 }
 

@@ -11,6 +11,13 @@ let selectBox = 'P0'
 let amountTopup = 0
 let myWalletTotal = 0
 
+const rememberedAmounts = Object.create(null)
+
+function parsePackAmount(pack) {
+  const raw = (pack?.desc || '').replace(/[^0-9.]/g, '')
+  return raw ? parseInt(raw.split('.')[0], 10) : 0
+}
+
 function initTopup({ topupPackage }) {
   const backBtn = document.querySelector('.appbar-back')
   const topupSelectType = document.querySelector('.topup-select-type')
@@ -41,8 +48,21 @@ function initTopup({ topupPackage }) {
 
   topupSelectTypeBoxs.forEach((typeBox) => {
     function handleClick(e) {
-      selectBox = typeBox.getAttribute('data-id')
-      selectedPackage(e)
+      const code = typeBox.getAttribute('data-id')
+      selectBox = code
+
+      const currentPack = topupPackage.find((p) => p.code === code)
+
+      if (rememberedAmounts[code] != null) {
+        amountTopup = rememberedAmounts[code]
+      } else if (code !== 'P0') {
+        amountTopup = parsePackAmount(currentPack)
+        rememberedAmounts[code] = amountTopup
+      } else {
+        amountTopup = rememberedAmounts['P0'] ?? amountTopup ?? 0
+      }
+
+      selectedPackage()
     }
     typeBox.removeEventListener('click', handleClick)
 
@@ -64,6 +84,8 @@ function initTopup({ topupPackage }) {
     console.log(selectBox)
     initSummary(topupPackage.find((pack) => pack.code === selectBox))
   })
+
+  checkedPackageType()
 }
 
 function initSummary(pack) {
@@ -121,7 +143,7 @@ async function sendTopup() {
     push({ route: `/payment?transaction=${response.data.transRef}` })
   } catch (error) {
     console.error('Login failed:', error)
-    // pushToLogin()
+    pushToLogin()
   }
 }
 
@@ -134,6 +156,19 @@ function initSelect() {
 
   selectBox = 'P0'
   amountTopup = 0
+  rememberedAmounts['P0'] = 0
+
+  const inputField = document.querySelector('.input-field')
+  const topupSelectCardAmount = document.querySelector(
+    '.topup-select-card-amount'
+  )
+  if (inputField) inputField.value = '+000'
+  if (topupSelectCardAmount) topupSelectCardAmount.innerHTML = '0'
+  myWalletTotal = currencyConvert(
+    parseInt(
+      (Storage?.profileData?.walletBalance || '0').toString().split('.')[0]
+    ) || 0
+  )
 
   backBtn.removeEventListener('click', initSelect)
   backBtn.addEventListener('click', pushToHome)
@@ -141,19 +176,24 @@ function initSelect() {
 
 function addAmount(selectAmount) {
   console.log(selectAmount)
-  amountTopup = amountTopup + parseInt(selectAmount)
+  amountTopup = (amountTopup || 0) + parseInt(selectAmount || '0', 10)
+
+  rememberedAmounts[selectBox] = amountTopup
+
   const inputField = document.querySelector('.input-field')
   const topupSelectCardAmount = document.querySelector(
     '.topup-select-card-amount'
   )
-  let currency = currencyConvert(amountTopup)
+  const currency = currencyConvert(amountTopup)
 
-  inputField.value = `+${currency}`
+  if (inputField) inputField.value = `+${currency}`
+  if (topupSelectCardAmount) topupSelectCardAmount.innerHTML = currency
 
-  const myWallet = parseInt(Storage.profileData.walletBalance.split('.')[0])
+  const myWallet =
+    parseInt(
+      (Storage?.profileData?.walletBalance || '0').toString().split('.')[0]
+    ) || 0
   myWalletTotal = currencyConvert(myWallet + amountTopup)
-  console.log(myWalletTotal)
-  topupSelectCardAmount.innerHTML = currency
 }
 
 function selectedPackage(e) {
@@ -179,21 +219,73 @@ function checkedPackageType() {
   )
 
   console.log(topupSelectCardAmount)
-
-  if (selectBox == 'P0') {
+  if (selectBox === 'P0') {
     topupSelectAdd.style.display = 'flex'
-    inputField.value = '+000'
-    topupSelectCardAmount.innerHTML = '0'
-    myWalletTotal = '0'
   } else {
     topupSelectAdd.style.display = 'none'
-    inputField.value = '+50,000'
-    topupSelectCardAmount.innerHTML = '50,000'
-    myWalletTotal = '50,000'
+  }
+
+  const currency = currencyConvert(amountTopup)
+  if (inputField) inputField.value = `+${currency}`
+  if (topupSelectCardAmount) topupSelectCardAmount.innerHTML = currency
+
+  const myWallet =
+    parseInt(
+      (Storage?.profileData?.walletBalance || '0').toString().split('.')[0]
+    ) || 0
+  myWalletTotal = currencyConvert(myWallet + amountTopup)
+}
+
+async function getprofile() {
+  console.log('✅ index.js default function running')
+  const accessToken = Cookie.getCookie({ key: 'accessToken' })
+  const service = new NetworkService()
+
+  try {
+    const response = await service.getMethod({
+      api: NetworkAPI.profile,
+      header: { Authorization: `bearer ${accessToken}` },
+    })
+    console.log('Response:', response)
+
+    Storage.setProfile({
+      birthday: response.birthday,
+      channel: response.channel,
+      coachId: response.coachId,
+      currentLocation: response.currentLocation,
+      coachId: response.coachId,
+      email: response.email,
+      gender: response.gender,
+      lineId: response.lineId,
+      lineuuid: response.lineuuid,
+      maxBookdate: response.maxBookdate,
+      memberId: response.memberId,
+      memberNo: response.memberNo,
+      memberTypeId: response.memberTypeId,
+      mobile: response.mobile,
+      name: response.name,
+      nickName: response.nickName,
+      occupations: response.occupations,
+      role: response.role,
+      surname: response.surname,
+      topupDays: response.topupDays,
+      totalbooking: response.totalbooking,
+      totalcoach: response.totalcoach,
+      totalcourse: response.totalcourse,
+      totalcourt: response.totalcourt,
+      walletBalance: response.walletBalance,
+      zipcode: response.zipcode,
+    })
+
+    setTimeout(() => {}, 0)
+  } catch (error) {
+    console.error('Login failed:', error)
+    push({ route: '/login' })
   }
 }
 
 async function loadPackage() {
+  await getprofile()
   console.log('✅ index.js default function running')
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   const service = new NetworkService()

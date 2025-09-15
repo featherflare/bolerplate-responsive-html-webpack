@@ -10,7 +10,7 @@ module.exports = {
     booking: './assets/js/booking/booking.js',
     'booking-history': './assets/js/booking/booking-history.js',
     'booking-with-coach': './assets/js/booking/booking-with-coach.js',
-    'coach-confirm': './assets/js/coach/coach-booking.js',
+    'coach-booking': './assets/js/coach/coach-booking.js',
     'coach-select': './assets/js/coach/coach-check-in.js',
     'coach-select-coach': './assets/js/coach/coach-review.js',
     login: './assets/js/login/login.js',

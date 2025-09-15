@@ -1,6 +1,10 @@
 @import 'global';
 
 .header {
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-touch-callout: none;
   display: block;
   position: relative;
   @include width(100);
@@ -76,9 +80,9 @@
       @include padding2(4, 0);
       .divider-vertical {
         @include dashedvertical(
-          calc(0.5 * var(--perwidth)),
+          calc(0.25 * var(--perwidth)),
           calc(28 * var(--perwidth)),
-          10px,
+          5px,
           $textread-medium-color
         );
       }
@@ -391,6 +395,10 @@
 }
 
 .coach-section {
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-touch-callout: none;
   background-color: #fff;
   @include width(-12, 100%);
   @include padding2(8, 6);
@@ -460,7 +468,7 @@
                 @include height(0, 100%);
                 @include backgroundimg(
                   0.7,
-                  '/assets/images/bg-og.png',
+                  '/assets/images/bg-2.png',
                   50% 35%,
                   270%
                 );
@@ -514,6 +522,10 @@
 }
 
 .booking-section {
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-touch-callout: none;
   background-color: #fff;
   @include width(-12, 100%);
   @include padding4(8, 6, 14, 6);
@@ -540,6 +552,7 @@
     .booking-history-group {
       @include padding4(0, 0, 3, 0);
       .booking-history-group-header {
+        @extend .prompt-light;
         @include flex(start, center);
         @include fontstyle(4, $textread-medium-color, left, 1);
         @include padding4(0, 0, 2, 0);
@@ -587,6 +600,10 @@
 }
 
 .package-section {
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-touch-callout: none;
   background-color: #fff;
   width: 100%;
   @include border-radius4(6, 6, 0, 0);
@@ -629,7 +646,7 @@
             @include height(0, 100%);
             @include backgroundimg(
               0.7,
-              '/assets/images/bg-og.png',
+              '/assets/images/bg-2.png',
               50% 35%,
               270%
             );
@@ -879,27 +896,20 @@
       @include width(100);
       aspect-ratio: 3/4;
       .footer-img-1 {
-        @include absolute(-20);
+        @include absolute(-14);
         @include margin4(0, 0, 0, 10);
         @include width(90);
-        @include backgroundimg(
-          0.75,
-          '/assets/images/footer-bg-1.png',
-          50% 50%,
-          contain
-        );
+        @include backgroundimg(0.75, '/assets/images/bg-1.png', 44% 50%, 150%);
         mix-blend-mode: luminosity;
       }
       .footer-img-2 {
-        @include absolute(0, auto, auto, 0);
+        @include absolute(8, auto, auto, 0);
         @include margin4(0, 0, 0, 10);
         @include width(90);
-        @include backgroundimg(
-          0.75,
-          '/assets/images/footer-bg-2.png',
-          50% 50%,
-          contain
-        );
+        @include backgroundimg(0.75, '/assets/images/bg-2.png', 50% 50%, 140%);
+        mix-blend-mode: luminosity;
+        opacity: 0.5;
+        transform: rotate(180deg) scaleX(-1);
       }
     }
     .footer-text {
@@ -1173,7 +1183,7 @@
         @include width(48);
         @include border-radius(4);
         filter: grayscale(100%) opacity(0.4);
-        @include backgroundimg(1.2, '/assets/images/bg-og.png', 50% 35%, 120%);
+        @include backgroundimg(1.2, '/assets/images/bg-2.png', 50% 35%, 120%);
       }
       .coach-modal-profile-team {
         @include height(40);

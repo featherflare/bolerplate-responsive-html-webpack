@@ -18,13 +18,13 @@ function setLineLogin() {
   backBtn.style.display = 'none'
   loginBottom.style.display = 'none'
 
-  loginChange.addEventListener('click', () => {
+  loginChange.onclick = (e) => {
     setLogin()
-  })
+  }
 
-  loginButton.addEventListener('click', async () => {
+  loginButton.onclick = (e) => {
     lineLogin()
-  })
+  }
 }
 
 window.addEventListener('load', function () {
@@ -131,18 +131,29 @@ function setLogin() {
   inputField.addEventListener('input', () => {
     inputField.value = inputField.value.replace(/\D/g, '').slice(0, 10)
     mobileNumber = inputField.value
-    if (mobileNumber.length === 10 && mobileNumber.startsWith('0')) {
+    if (mobileNumber.length === 10) {
       mobileNumber = mobileNumber.slice(1)
     }
     console.log(mobileNumber)
   })
 
-  loginPolicy.addEventListener('click', () => {
+  loginPolicy.onclick = (e) => {
     policyVal = loginPolicy.checked
     loginButton.disabled = false
-  })
+  }
 
-  loginButton.addEventListener('click', async () => {
+  loginButton.onclick = async (e) => {
+    e.preventDefault()
+
+    if (!policyVal) {
+      const alert = new Alert()
+      alert.setError({
+        header: 'Please accept the policy',
+        desc: 'You must accept the Privacy Policy and Terms & Conditions before continuing.',
+      })
+      return
+    }
+
     console.log('c')
     loginButton.disabled = true
     if (policyVal && mobileNumber.length >= 9) {
@@ -170,13 +181,13 @@ function setLogin() {
       })
       setOTP()
     }
-  })
+  }
 
-  loginChange.addEventListener('click', () => {
+  loginChange.onclick = (e) => {
     inputLoginM.style.display = 'none'
     inputLoginL.style.display = 'block'
     loginBottom.style.display = 'none'
-  })
+  }
 }
 
 async function sendMobileLogin({ isCheck, mobileNumber }) {

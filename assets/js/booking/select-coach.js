@@ -44,6 +44,8 @@ function backToBookingFilter() {
   const backBtn = document.querySelector('.appbar-back')
   const newBtn = backBtn.cloneNode(true)
   backBtn.replaceWith(newBtn)
+
+  newBtn.addEventListener('click', pushToHome)
 }
 
 function setBackBtn() {
@@ -313,10 +315,17 @@ function renderSlotsToListWithCoach(listEl, slots) {
           return
         }
 
-        const slotIdx = Number(card.dataset.slotIndex)
         const coachIdx = Number(item.dataset.coachIndex)
-        const slot = slots[slotIdx]
-        const coach = (slot?.coach || [])[coachIdx]
+        const key = card.dataset.slotKey
+
+        const slot = selectedSlotsWithCoach.find((s) => {
+          const k =
+            s.__slotKey || `${s.locId}|${s.date}|${s.timeId}|${s.courtId}`
+          return k === key
+        })
+        if (!slot) return
+
+        const coach = slot.coach?.[coachIdx]
         if (!coach) return
 
         openCoachModal({ coach, defaultIndex: 0, showAmount: true })
@@ -385,6 +394,14 @@ function clearAllEventListeners() {
 
 function pushToLogin() {
   push({ route: '/login' })
+}
+
+function pushToHome() {
+  window.scrollTo(0, 0)
+  selectedDates = []
+  selectedCourt = []
+  selectedTime = []
+  push({ route: '/' })
 }
 
 function getCoachDetail(selectedSlots) {

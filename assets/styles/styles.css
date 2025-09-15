@@ -1,14 +1,14 @@
 :root {
   --perwidth: 1dvw;
 }
-@media (max-aspect-ratio: 1/1.8) {
+@media (max-aspect-ratio: 1/1.7) {
   :root {
     --perwidth: 1dvw;
   }
 }
-@media (min-aspect-ratio: 1/1.8) {
+@media (min-aspect-ratio: 1/1.7) {
   :root {
-    --perwidth: calc((100dvh * 1 / 1.8) / 100);
+    --perwidth: calc((100svh * 1 / 1.7) / 100);
   }
 }
 
@@ -24,11 +24,11 @@
   font-style: normal;
 }
 
-.prompt-light, .coach-modal .coach-container .coach-modal-tag .coach-modal-tag-team, .coach-modal .coach-container .coach-modal-tag-header, .coach-modal .coach-container .coach-modal-profile .coach-modal-profile-data .coach-modal-profile-data-divider, .coach-modal .coach-container .coach-modal-profile .coach-modal-profile-data .coach-modal-profile-data-detail .coach-modal-profile-data-name, .location-container .location-body, .package-section .footer .footer-bar span, .package-section .footer .footer-text .footer-text-2, .package-section .footer .footer-text .footer-text-1 span, .package-section .package-padding .proclass-list .proclass-card, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-content .propack-card-detail-content-btn, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-content .propack-card-detail-content-discount-price #bath, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-content .propack-card-detail-content-full-price, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-header .propack-card-detail-header-title .propack-card-detail-header-title-name, .package-section .package-padding .propack-list .propack-card, .package-section .package-padding .pro-package-header, .booking-section .booking-history-header span, .coach-section .home-select-coach-list .home-select-coach-card .home-select-coach-fullname, .coach-section .select-team .coach-team, .coach-section .coach-select-header, .header .booking-court.coach .coach-btn, .header .booking-court .user-booking-text, .header .dashboard .wallet-row .wallet-total .wallet-total-row .wallet-total-header .wallet-total-bottom, .header .dashboard .booking-row .booking .booking-count .booking-text, .header .dashboard .booking-row .courses .review,
+.prompt-light, .coach-modal .coach-container .coach-modal-tag .coach-modal-tag-team, .coach-modal .coach-container .coach-modal-tag-header, .coach-modal .coach-container .coach-modal-profile .coach-modal-profile-data .coach-modal-profile-data-divider, .coach-modal .coach-container .coach-modal-profile .coach-modal-profile-data .coach-modal-profile-data-detail .coach-modal-profile-data-name, .location-container .location-body, .package-section .footer .footer-bar span, .package-section .footer .footer-text .footer-text-2, .package-section .footer .footer-text .footer-text-1 span, .package-section .package-padding .proclass-list .proclass-card, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-content .propack-card-detail-content-btn, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-content .propack-card-detail-content-discount-price #bath, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-content .propack-card-detail-content-full-price, .package-section .package-padding .propack-list .propack-card .propack-card-detail .propack-card-detail-header .propack-card-detail-header-title .propack-card-detail-header-title-name, .package-section .package-padding .propack-list .propack-card, .package-section .package-padding .pro-package-header, .booking-section .booking-history-list .booking-history-group .booking-history-group-header, .booking-section .booking-history-header span, .coach-section .home-select-coach-list .home-select-coach-card .home-select-coach-fullname, .coach-section .select-team .coach-team, .coach-section .coach-select-header, .header .booking-court.coach .coach-btn, .header .booking-court .user-booking-text, .header .dashboard .wallet-row .wallet-total .wallet-total-row .wallet-total-header .wallet-total-bottom, .header .dashboard .booking-row .booking .booking-count .booking-text, .header .dashboard .booking-row .courses .review,
 .header .dashboard .booking-row .coachs .review,
 .header .dashboard .booking-row .courts .review, .header .dashboard .booking-row .courses .header,
 .header .dashboard .booking-row .coachs .header,
-.header .dashboard .booking-row .courts .header, .header .dashboard .dashboard-header, .book-card-2-row {
+.header .dashboard .booking-row .courts .header, .header .dashboard .dashboard-header, .book-card-2-row, .error-text {
   font-family: "Prompt", sans-serif;
   font-weight: 300;
   font-style: normal;
@@ -138,20 +138,31 @@ html {
 }
 
 body {
+  overflow-y: auto;
+  overflow-x: hidden;
   background-color: #c7c7c7;
   box-shadow: 0px 11px 23px 0px rgba(0, 0, 0, 0.1019607843), 0px 42px 42px 0px rgba(0, 0, 0, 0.0901960784), 0px 95px 57px 0px rgba(0, 0, 0, 0.0509803922), 0px 168px 67px 0px rgba(0, 0, 0, 0.0117647059), 0px 263px 74px 0px rgba(0, 0, 0, 0);
   min-height: 100%;
 }
-@media (max-aspect-ratio: 1/1.8) {
+@media (max-aspect-ratio: 1/1.7) {
   body {
     width: 100dvw;
+    margin: 0;
   }
 }
-@media (min-aspect-ratio: 1/1.8) {
+@media (min-aspect-ratio: 1/1.7) {
   body {
-    width: 55.5555555556dvh;
+    width: 58.8235294118dvh;
     margin: 0 auto;
   }
+}
+
+.error-text {
+  font-size: calc(2.5 * var(--perwidth));
+  color: #ef1414;
+  text-align: center;
+  line-height: normal;
+  padding: calc(1 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
 }
 
 .containerBG {
@@ -214,6 +225,7 @@ body {
   left: calc(0 * var(--perwidth));
   width: calc(100 * var(--perwidth) + 0%);
   aspect-ratio: 3/4;
+  background-color: #fff;
 }
 .containerBG .container .BG-img .BG-img-1 {
   z-index: 0;
@@ -241,10 +253,13 @@ body {
   margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(16 * var(--perwidth) + 0%);
   width: calc(80 * var(--perwidth) + 8 * var(--perwidth));
   aspect-ratio: 0.75;
-  background-image: url("/assets/images/footer-bg-2.png");
+  background-image: url("/assets/images/bg-2.png");
   background-position: 50% 50%;
   background-repeat: no-repeat;
   background-size: contain;
+  mix-blend-mode: luminosity;
+  opacity: 0.5;
+  transform: rotate(180deg) scaleX(-1);
 }
 .containerBG .container .BG-img .BG-img-3 {
   z-index: 0;
@@ -278,6 +293,7 @@ body {
 }
 
 .book-card-2-row {
+  overflow: hidden;
   position: relative;
   border-radius: calc(4 * var(--perwidth) + 0%);
   margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
@@ -321,6 +337,7 @@ body {
   line-height: 1.5;
 }
 .book-card-2-row .book-card-2-row-row.header {
+  width: 100%;
   display: flex;
   justify-content: flex-start;
   align-items: center;
@@ -374,10 +391,11 @@ body {
   line-height: 1.5;
 }
 .book-card-2-row .book-card-2-row-close {
+  margin: calc(2.5 * var(--perwidth) + 0%);
   width: calc(2.5 * var(--perwidth) + 0%);
   position: absolute;
-  top: calc(2.5 * var(--perwidth));
-  right: calc(2.5 * var(--perwidth));
+  top: calc(0 * var(--perwidth));
+  right: calc(0 * var(--perwidth));
   bottom: auto;
   left: auto;
   aspect-ratio: 1;
@@ -390,10 +408,11 @@ body {
   background-color: #f3f3f3;
 }
 .book-card-2-row.select .book-card-2-row-close {
-  width: calc(0 * var(--perwidth) + 0%);
+  margin: calc(2.5 * var(--perwidth) + 0%);
+  width: calc(2.5 * var(--perwidth) + 0%);
   position: absolute;
-  top: calc(2.5 * var(--perwidth));
-  right: calc(2.5 * var(--perwidth));
+  top: calc(0 * var(--perwidth));
+  right: calc(0 * var(--perwidth));
   bottom: auto;
   left: auto;
   aspect-ratio: 1;
@@ -486,6 +505,11 @@ body {
 }
 
 .header {
+  -moz-user-select: none;
+       user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-touch-callout: none;
   display: block;
   position: relative;
   width: calc(100 * var(--perwidth) + 0%);
@@ -577,11 +601,11 @@ body {
   padding: calc(4 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
 }
 .header .dashboard .booking-row .divider-vertical {
-  width: calc(0.5 * var(--perwidth));
+  width: calc(0.25 * var(--perwidth));
   height: calc(28 * var(--perwidth));
   background-image: linear-gradient(#c1c1c1 50%, rgba(255, 255, 255, 0) 0%);
   background-position: right;
-  background-size: calc(0.5 * var(--perwidth)) 10px;
+  background-size: calc(0.25 * var(--perwidth)) 5px;
   background-repeat: repeat-y;
 }
 .header .dashboard .booking-row .courses,
@@ -909,6 +933,11 @@ body {
   background-size: contain;
 }
 .coach-section {
+  -moz-user-select: none;
+       user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-touch-callout: none;
   background-color: #fff;
   width: calc(-12 * var(--perwidth) + 100%);
   padding: calc(8 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%);
@@ -982,7 +1011,7 @@ body {
   filter: grayscale(100%) opacity(0.4);
   height: calc(0 * var(--perwidth) + 100%);
   aspect-ratio: 0.7;
-  background-image: url("/assets/images/bg-og.png");
+  background-image: url("/assets/images/bg-2.png");
   background-position: 50% 35%;
   background-repeat: no-repeat;
   background-size: 270%;
@@ -1049,6 +1078,11 @@ body {
 }
 
 .booking-section {
+  -moz-user-select: none;
+       user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-touch-callout: none;
   background-color: #fff;
   width: calc(-12 * var(--perwidth) + 100%);
   padding: calc(8 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(14 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%);
@@ -1138,6 +1172,11 @@ body {
 }
 
 .package-section {
+  -moz-user-select: none;
+       user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-touch-callout: none;
   background-color: #fff;
   width: 100%;
   border-radius: calc(6 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
@@ -1186,7 +1225,7 @@ body {
   filter: grayscale(100%) opacity(0.4);
   height: calc(0 * var(--perwidth) + 100%);
   aspect-ratio: 0.7;
-  background-image: url("/assets/images/bg-og.png");
+  background-image: url("/assets/images/bg-2.png");
   background-position: 50% 35%;
   background-repeat: no-repeat;
   background-size: 270%;
@@ -1492,32 +1531,35 @@ body {
 }
 .package-section .footer .footer-img .footer-img-1 {
   position: absolute;
-  top: calc(-20 * var(--perwidth));
+  top: calc(-14 * var(--perwidth));
   right: auto;
   bottom: auto;
   left: auto;
   margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(10 * var(--perwidth) + 0%);
   width: calc(90 * var(--perwidth) + 0%);
   aspect-ratio: 0.75;
-  background-image: url("/assets/images/footer-bg-1.png");
-  background-position: 50% 50%;
+  background-image: url("/assets/images/bg-1.png");
+  background-position: 44% 50%;
   background-repeat: no-repeat;
-  background-size: contain;
+  background-size: 150%;
   mix-blend-mode: luminosity;
 }
 .package-section .footer .footer-img .footer-img-2 {
   position: absolute;
-  top: calc(0 * var(--perwidth));
+  top: calc(8 * var(--perwidth));
   right: auto;
   bottom: auto;
   left: calc(0 * var(--perwidth));
   margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(10 * var(--perwidth) + 0%);
   width: calc(90 * var(--perwidth) + 0%);
   aspect-ratio: 0.75;
-  background-image: url("/assets/images/footer-bg-2.png");
+  background-image: url("/assets/images/bg-2.png");
   background-position: 50% 50%;
   background-repeat: no-repeat;
-  background-size: contain;
+  background-size: 140%;
+  mix-blend-mode: luminosity;
+  opacity: 0.5;
+  transform: rotate(180deg) scaleX(-1);
 }
 .package-section .footer .footer-text {
   position: absolute;
@@ -1803,7 +1845,7 @@ body {
   border-radius: calc(4 * var(--perwidth) + 0%);
   filter: grayscale(100%) opacity(0.4);
   aspect-ratio: 1.2;
-  background-image: url("/assets/images/bg-og.png");
+  background-image: url("/assets/images/bg-2.png");
   background-position: 50% 35%;
   background-repeat: no-repeat;
   background-size: 120%;

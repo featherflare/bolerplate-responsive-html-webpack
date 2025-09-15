@@ -27,14 +27,19 @@ function fmtPerHour(n) {
 }
 
 function ensureOverlay() {
-  if (!overlay) {
-    overlay =
-      document.getElementById('coachModal') ||
-      document.querySelector('.coach-modal')
-    if (!overlay) throw new Error('Missing .coach-modal in DOM')
+  const findOverlay = () =>
+    document.getElementById('coachModal') ||
+    document.querySelector('.coach-modal') ||
+    document.querySelector('.coach-container')
+
+  if (!overlay || !document.contains(overlay)) {
+    overlay = findOverlay()
+    bound = false
   }
+  if (!overlay) throw new Error('Missing .coach-modal/.coach-container in DOM')
+
   if (!bound) {
-    // เลือก rate (event delegation ที่ overlay)
+    // เลือก rate
     overlay.addEventListener(
       'click',
       (ev) => {
@@ -65,22 +70,17 @@ function ensureOverlay() {
       close('resolve', payload)
     })
 
-    // ปิดเมื่อคลิก backdrop
+    // ปิดด้วย backdrop
     overlay
       .querySelector('.coach-modal-backdrop')
-      ?.addEventListener('click', () => {
-        close('reject', new Error('cancel'))
-      })
+      ?.addEventListener('click', () => close('reject', new Error('cancel')))
 
-    // (ทางเลือก) เผื่อมีคลิกนอกกล่องที่ไม่ใช่ backdrop
+    // ปิดเมื่อคลิกนอก .coach-container
     overlay.addEventListener(
       'click',
       (ev) => {
         if (!ev.target.closest('.coach-container')) {
-          // ป้องกันปิดซ้ำ ถ้าเป็น backdrop ก็โดน handler ข้างบนแล้ว
-          if (!ev.target.classList.contains('coach-modal-backdrop')) {
-            close('reject', new Error('cancel'))
-          }
+          close('reject', new Error('cancel'))
         }
       },
       true
@@ -88,9 +88,11 @@ function ensureOverlay() {
 
     // ปิดด้วย Esc
     document.addEventListener('keydown', (e) => {
-      if (overlay.classList.contains('show') && e.key === 'Escape') {
-        close('reject', new Error('cancel'))
-      }
+      // เช็คทั้งสองตัว เผื่อ CSS ไปอิงตัวใดตัวหนึ่ง
+      const showing =
+        overlay.classList.contains('show') ||
+        overlay.querySelector('.coach-container')?.classList.contains('show')
+      if (showing && e.key === 'Escape') close('reject', new Error('cancel'))
     })
 
     bound = true
@@ -175,9 +177,11 @@ function updateAmountDisplay() {
 
 function close(kind, value) {
   if (!overlay) return
-  overlay.classList.remove('show') // ปิด wrapper
-  const wrap = q('.coach-modal-tag')
+  overlay.classList.remove('show')
+  overlay.querySelector('.coach-container')?.classList.remove('show')
+  const wrap = overlay.querySelector('.coach-modal-tag')
   if (wrap) wrap.innerHTML = ''
+
   if (kind === 'resolve' && typeof state.resolve === 'function')
     state.resolve(value)
   if (kind === 'reject' && typeof state.reject === 'function')
@@ -191,6 +195,8 @@ export function openCoachModal({
   defaultIndex = 0,
   showAmount = false,
 } = {}) {
+  console.log('in')
+
   ensureOverlay()
 
   state.coach = coach || {}
@@ -205,7 +211,10 @@ export function openCoachModal({
   buildRateTags(state.rates)
   setActive(state.activeIndex)
 
-  overlay.classList.add('show') // เปิด wrapper (จะทำให้ .coach-container เลื่อนขึ้น)
+  // ✅ ใส่ show ให้ทั้ง wrapper และ panel (กัน style ไม่ตรง)
+  overlay.classList.add('show')
+  overlay.querySelector('.coach-container')?.classList.add('show')
+
   return new Promise((resolve, reject) => {
     state.resolve = resolve
     state.reject = reject

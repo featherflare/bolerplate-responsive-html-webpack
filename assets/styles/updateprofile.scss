@@ -78,7 +78,12 @@
         @include fontstyle(3.5, $red-color, left, 1);
         @include padding4(0, 0, 0, 2);
       }
+
+      &.error .input-field {
+        @include border(0.3, $red-color);
+      }
     }
+
     .input-label {
       @extend .prompt-semibold;
       @include margin4(0, 0, 2, 0);
@@ -90,6 +95,7 @@
       @include padding1(3);
       @include width(84);
       @include border-radius(2.5);
+
       &::placeholder {
         color: $textread-medium-color;
       }
@@ -163,11 +169,15 @@
         @include width(0);
         @include height(6);
         @include border-radius(3);
-        border: calc((0.3 * var(--perwidth))) solid $border-color;
+        @include border(0.3, $border-color);
         position: relative;
         @include margin4(0, 2, 0, 0);
         @include padding1(3);
         display: block;
+
+        &.error {
+          @include border(0.3, $red-color);
+        }
 
         &::after {
           content: '';

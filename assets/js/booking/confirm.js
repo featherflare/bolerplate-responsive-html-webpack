@@ -6,10 +6,12 @@ import Cookie from '../util/cookie.js'
 import { format } from 'date-fns'
 import { th, enUS } from 'date-fns/locale'
 import { renderTeamIcons } from '../util/renderIconCoach.js'
+import Alert from '../util/alert.js'
 
 const localeMap = { th, en: enUS }
 
 const confirmBookingList = []
+let didDefaultSelectAll = false
 
 function setBackHome() {
   console.log('in2')
@@ -242,17 +244,49 @@ function renderSlotsToListWithCoach(listEl, slots) {
 
       if (ev.target.closest('.book-card-2-row-close')) {
         const transRef = card.dataset.transRef
-        await sendAPIToRemoveItem({ transRef, bookingCode: 'COURT' })
-        removeSlotByKey(transRef)
-        card.remove()
-        updateSummary()
+        const result = await sendAPIToRemoveItem({
+          transRef,
+          bookingCode: 'COURT',
+        })
+
+        if (result?.ok) {
+          new Alert().setError({
+            header: 'Cancel Booking Successfully',
+            desc: 'ท่านยกเลิก Unpaid เรียบร้อย',
+          })
+
+          removeSlotByKey(transRef)
+          card.remove()
+          updateSummary()
+        } else {
+          new Alert().setError({
+            header: 'Cancel Booking False',
+            desc: 'ไม่สามารถลบรายการคอร์ทได้ กรุณาลองใหม่อีกครั้ง',
+          })
+        }
         return
       }
 
       if (ev.target.closest('.booking-summary-coach-close')) {
         const transRef = card.dataset.transRef
-        await sendAPIToRemoveItem({ transRef, bookingCode: 'COACH' })
-        removeCoachBoxAndUpdate(card)
+        const result = await sendAPIToRemoveItem({
+          transRef,
+          bookingCode: 'COACH',
+        })
+
+        if (result?.ok) {
+          new Alert().setError({
+            header: 'Cancel Booking Successfully',
+            desc: 'ลบโค้ชออกจากรายการแล้ว',
+          })
+
+          removeCoachBoxAndUpdate(card)
+        } else {
+          new Alert().setError({
+            header: 'Cancel Booking False',
+            desc: 'ไม่สามารถลบโค้ชได้ กรุณาลองใหม่อีกครั้ง',
+          })
+        }
         return
       }
 
@@ -267,6 +301,16 @@ function renderSlotsToListWithCoach(listEl, slots) {
 
   updateSummary()
 }
+
+function applyDefaultSelectAllOnce() {
+  if (didDefaultSelectAll) return
+  document
+    .querySelectorAll('.booking-summary-card .book-card-2-row')
+    .forEach((row) => row.classList.add('select'))
+  didDefaultSelectAll = true
+  updateSummary()
+}
+
 function areAllSelected() {
   const rows = document.querySelectorAll(
     '.booking-summary-card .book-card-2-row'
@@ -351,9 +395,11 @@ async function sendAPIToRemoveItem({ transRef, bookingCode }) {
       header: { Authorization: `bearer ${accessToken}` },
     })
     console.log('Response:', response)
+    return { ok: true, response }
   } catch (error) {
     console.error('Login failed:', error)
     pushToLogin()
+    return { ok: false, error }
   }
 }
 
@@ -363,6 +409,8 @@ function initSearchBooking() {
 
   const list = document.querySelector('.booking-summary-list')
   renderSlotsToListWithCoach(list, confirmBookingList)
+
+  applyDefaultSelectAllOnce()
 
   wireSummaryButtons()
   wireSelectAll()

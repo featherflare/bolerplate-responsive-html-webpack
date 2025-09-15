@@ -55,7 +55,7 @@
         position: relative;
         @include flex(start, start, 3);
         flex-wrap: wrap;
-        @include height(0, calc(87% + 0.01px));
+        @include height(-24, 100%);
         overflow-y: auto;
         overflow-x: hidden;
         scrollbar-width: none;
@@ -83,7 +83,7 @@
               @include height(0, 100%);
               @include backgroundimg(
                 0.7,
-                '/assets/images/bg-og.png',
+                '/assets/images/bg-2.png',
                 50% 35%,
                 270%
               );
@@ -282,7 +282,9 @@
       flex-direction: column;
       @include padding2(8, 0);
       &-top {
-        @include width(0, 100%);
+        position: relative;
+        @include width(1.5, 100%);
+        @include height(-76, 100dvh);
         .booking-with-coach-confirm-select-all {
           @extend .prompt-medium;
           @include fontstyle(3.5, $textread-color, right, 1.5);
@@ -291,7 +293,7 @@
         .booking-with-coach-confirm-list {
           @include width(0, 100%);
           @include padding4(0.25, 0, 0, 0);
-          @include height(119.5, 0.1px);
+          @include height(-88, 100dvh);
           overflow-y: auto;
           overflow-x: hidden;
           scrollbar-width: none;
@@ -486,7 +488,7 @@
         @include width(48);
         @include border-radius(4);
         filter: grayscale(100%) opacity(0.4);
-        @include backgroundimg(1.2, '/assets/images/bg-og.png', 50% 35%, 120%);
+        @include backgroundimg(1.2, '/assets/images/bg-2.png', 50% 35%, 120%);
       }
       .coach-modal-profile-team {
         @include height(40);
