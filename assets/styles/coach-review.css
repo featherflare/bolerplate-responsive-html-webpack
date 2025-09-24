@@ -506,7 +506,7 @@ body {
   position: relative;
   overflow: hidden;
   padding: calc(8 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
-  height: calc(92 * var(--perwidth) + 0%);
+  height: calc(-8 * var(--perwidth) + 100%);
 }
 .container .coach-review-container .coach-review-header {
   font-size: calc(4.5 * var(--perwidth));
@@ -518,6 +518,12 @@ body {
 .container .coach-review-container .coach-review-list {
   overflow-y: auto;
   overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  height: calc(-9 * var(--perwidth) + 100%);
+}
+.container .coach-review-container .coach-review-list::-webkit-scrollbar {
+  display: none;
 }
 .container .coach-review-container .coach-review-list .coach-review-box .coach-review-card {
   position: relative;
@@ -698,7 +704,7 @@ body {
   margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(4 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
 }
 .container .coach-review-container .coach-review-list .coach-review-box .coach-review-comment .input-label {
-  margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  margin: calc(2 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(2 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
 }
 .container .coach-review-container .coach-review-list .coach-review-box .coach-review-comment .input-field {
   font-size: calc(3.5 * var(--perwidth));

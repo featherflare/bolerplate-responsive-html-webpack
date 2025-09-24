@@ -48,6 +48,9 @@ class NetworkAPI {
   static sendCancelBooking = '/api/v2/booking/cancel'
   static sendCancelPayment = '/api/v2/payment/cancel'
 
+  static getBookingReview = '/api/v2/booking/review'
+  static sendBookingSubmitReview = '/api/v2/booking/submitreview'
+
   //CoachBooking
   static getCoachList = '/api/v2/coach/list'
   static getCoachAvailable = '/api/v2/coach/available'
@@ -61,6 +64,8 @@ class NetworkAPI {
   static getCoachBookingHistory = '/api/v2/coach/bookinghistory'
   static getCoachTimetable = '/api/v2/coach/timetable'
   static getCoachSchedule = '/api/v2/coach/schedule'
+
+  static fetchCoachCheckIn = '/api/v2/coach/checkin'
 
   //Topup
   static getPackage = '/api/v2/topup/packages'

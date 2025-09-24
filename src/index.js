@@ -665,11 +665,16 @@ function routingPage() {
   const coachSelectHeader = document.querySelector('.coach-select-header')
   const pending = document.querySelector('.booking-history-btn.pending')
   const unpaid = document.querySelector('.booking-history-btn.unpaid')
-  const review = document.querySelector('.review')
+
+  const bookingRow = document.querySelector('.booking-row')
+  const booking = bookingRow.querySelector('.booking')
+  const courses = bookingRow.querySelector('.courses')
+  const coachs = bookingRow.querySelector('.coachs')
+  const courts = bookingRow.querySelector('.courts')
 
   headerProfile.onclick = () => safePush({ route: '/updateprofile' })
   walletTotalBtn.onclick = () => safePush({ route: '/topup' })
-  review.onclick = () => safePush({ route: '/coach/review' })
+  coachs.onclick = () => safePush({ route: '/coach/review' })
   if (bookingCourtUser)
     bookingCourtUser.onclick = () => safePush({ route: '/booking' })
   if (btnFindCourt) btnFindCourt.onclick = () => safePush({ route: '/booking' })
@@ -682,6 +687,18 @@ function routingPage() {
     safePush({ route: '/booking/history?tap=2' })
   }
   unpaid.onclick = () => {
+    sessionStorage.setItem('historyTap', '1')
+    safePush({ route: '/booking/history?tap=1' })
+  }
+  booking.onclick = () => {
+    sessionStorage.setItem('historyTap', '1')
+    safePush({ route: '/booking/history?tap=1' })
+  }
+  courses.onclick = () => {
+    sessionStorage.setItem('historyTap', '1')
+    safePush({ route: '/booking/history?tap=1' })
+  }
+  courts.onclick = () => {
     sessionStorage.setItem('historyTap', '1')
     safePush({ route: '/booking/history?tap=1' })
   }

@@ -7,7 +7,7 @@
     position: relative;
     overflow: hidden;
     @include padding4(8, 0, 0, 0);
-    @include height(92);
+    @include height(-8, 100%);
     .coach-review-header {
       @extend .prompt-medium;
       @include fontstyle(4.5, $textread-color, center, 1.5);
@@ -16,6 +16,12 @@
     .coach-review-list {
       overflow-y: auto;
       overflow-x: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+      @include height(-9, 100%);
       .coach-review-box {
         .coach-review-card {
           position: relative;
@@ -165,7 +171,7 @@
           @include margin4(0, 0, 4, 0);
           .input-label {
             @extend .prompt-semibold;
-            @include margin4(0, 0, 2, 0);
+            @include margin4(2, 0, 2, 0);
           }
           .input-field {
             @include fontstyle(3.5, $textread-color, left, 1);
