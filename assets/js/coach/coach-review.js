@@ -99,6 +99,10 @@ function renderCoachReviewList(items = []) {
       createEl('div', 'coach-review-card-date-time', durationText)
     )
 
+    if (img) {
+      const url = it.coachImg ? String(it.coachImg).replace(/"/g, '&quot;') : ''
+      img.style.backgroundImage = url ? `url("${url}")` : ''
+    }
     const row = createEl('div', 'coach-review-card-profile-row')
     const leftDetail = createEl('div', 'coach-review-card-profile-detail')
     leftDetail.appendChild(

@@ -48,8 +48,8 @@
               @include backgroundimg(
                 1,
                 '/assets/images/arrowleft.svg',
-                0% 50%,
-                contain
+                50% 0%,
+                200%
               );
             }
             .coach-review-card-profile-row {

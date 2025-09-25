@@ -48,7 +48,7 @@
   font-style: normal;
 }
 
-.prompt-bold, .book-card-single-row .book-card-single-row-left, .book-card-2-row .book-card-2-row-row.header {
+.prompt-bold, .container .coach-check-in-container .coach-check-in-header span, .book-card-single-row .book-card-single-row-left, .book-card-2-row .book-card-2-row-row.header {
   font-family: "Prompt", sans-serif;
   font-weight: 700;
   font-style: normal;
@@ -514,6 +514,20 @@ body {
   line-height: 1.5;
   padding: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(3 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
   border-bottom: calc(0.25 * var(--perwidth)) dashed #dddddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(0 * var(--perwidth));
+}
+.container .coach-check-in-container .coach-check-in-income-list {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  height: calc(-4 * var(--perwidth) + 100%);
+}
+.container .coach-check-in-container .coach-check-in-income-list::-webkit-scrollbar {
+  display: none;
 }
 .container .coach-check-in-container .coach-check-in-coming-checkin {
   padding: calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);

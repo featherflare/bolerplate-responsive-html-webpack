@@ -556,9 +556,9 @@ body {
   box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.1019607843), 0px 7px 7px 0px rgba(0, 0, 0, 0.0901960784), 0px 15px 9px 0px rgba(0, 0, 0, 0.0509803922), 0px 26px 10px 0px rgba(0, 0, 0, 0.0117647059), 0px 41px 11px 0px rgba(0, 0, 0, 0);
   aspect-ratio: 1;
   background-image: url("/assets/images/arrowleft.svg");
-  background-position: 0% 50%;
+  background-position: 50% 0%;
   background-repeat: no-repeat;
-  background-size: contain;
+  background-size: 200%;
 }
 .container .coach-review-container .coach-review-list .coach-review-box .coach-review-card .coach-review-card-profile .coach-review-card-profile-row {
   display: flex;

@@ -13,6 +13,20 @@
       @include fontstyle(4.5, $textread-color, center, 1.5);
       @include padding4(0, 0, 3, 0);
       border-bottom: calc((0.25 * var(--perwidth))) dashed $border-color;
+      @include flex(space-between, center);
+      span {
+        @extend .prompt-bold;
+      }
+    }
+    .coach-check-in-income-list {
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+      @include height(-4, 100%);
     }
     .coach-check-in-coming-checkin {
       @include padding4(6, 0, 0, 0);
