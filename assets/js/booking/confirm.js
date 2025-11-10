@@ -131,6 +131,7 @@ function renderSlotsToListWithCoach(listEl, slots) {
   }
 
   slots.forEach((s, slotIdx) => {
+    console.log(s)
     const card = document.createElement('div')
     const row = document.createElement('div')
     const location = document.createElement('div')
@@ -228,11 +229,11 @@ function renderSlotsToListWithCoach(listEl, slots) {
       renderTeamIcons(teamSpan, s.coachType, 'team-icon')
       teamSpan.style.display = 'inline-flex'
 
-      header.appendChild(courtSpan)
       header.appendChild(teamSpan)
-
       card.appendChild(coachBox)
     }
+
+    header.appendChild(courtSpan)
 
     listEl.appendChild(card)
   })
