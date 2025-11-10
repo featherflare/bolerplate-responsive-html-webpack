@@ -6,8 +6,6 @@ import Cookie from '../util/cookie.js'
 import { format } from 'date-fns'
 import { enUS } from 'date-fns/locale'
 import { renderTeamIcons } from '../util/renderIconCoach.js'
-
-let hasInited = false
 let currentTap = null
 
 let hasAutoSelectedUnpaid = false
@@ -28,6 +26,8 @@ async function getBookingUnpaid() {
 
     const unpaidGroup = document.querySelector('.booking-history-group.unpaid')
     const listEl = unpaidGroup.querySelector('.booking-history-group-list')
+
+    console.log(bookingUnpaidList)
 
     renderSlotsToListWithCoach(listEl, bookingUnpaidList)
     defaultSelectAllIfNeeded()
@@ -53,6 +53,7 @@ async function getBookingPending() {
     const listEl = pendingGroup.querySelector('.booking-history-group-list')
 
     renderPendingGroups(listEl, response)
+    console.log(response)
   } catch (error) {
     console.error('Pending failed:', error)
     pushToLogin()
@@ -348,11 +349,11 @@ function renderSlotsToListWithCoach(listEl, slots, options = {}) {
       renderTeamIcons(teamSpan, s.coachType, 'team-icon')
       teamSpan.style.display = 'inline-flex'
 
-      header.appendChild(courtSpan)
       header.appendChild(teamSpan)
 
       card.appendChild(coachBox)
     }
+    header.appendChild(courtSpan)
 
     listEl.appendChild(card)
   })
@@ -432,8 +433,8 @@ function parseApiDate(v) {
 }
 
 function routeToPending(paymentRef) {
-  // sessionStorage.setItem('historyTap', '2')
-  // push({ route: `/payment?paymentRef=${encodeURIComponent(paymentRef)}` })
+  sessionStorage.setItem('historyTap', '2')
+  push({ route: `/payment?paymentRef=${encodeURIComponent(paymentRef)}` })
 }
 
 function renderPendingGroups(listEl, groups) {
@@ -642,22 +643,20 @@ function initBookingHistory() {
   const btn = document.querySelector('.appbar-back')
   btn.onclick = pushToHome
 
-  if (!hasInited) {
-    hasInited = true
-    bindTopTabs()
-    wireSummaryButtons()
-    wireSelectAll()
-  }
-
   const didApplyTap = loadData()
   if (!didApplyTap && !currentTap) {
     tapSelected('1')
   }
 
+  bindTopTabs()
+  wireSummaryButtons()
+  wireSelectAll()
+
   updateSummary()
 }
 
 function bindTopTabs() {
+  console.log('in')
   const unpaid = document.querySelector('.booking-history-top-type-text.unpaid')
   const pending = document.querySelector(
     '.booking-history-top-type-text.pending'

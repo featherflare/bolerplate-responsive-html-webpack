@@ -8,6 +8,7 @@ import SnapQRImage from '../util/snapQrImg.js'
 
 let selectBox = 'QR'
 let transRef
+let paymentRef
 
 function initPayment({ paymentMethod, transDetail }) {
   const backBtn = document.querySelector('.appbar-back')
@@ -66,7 +67,7 @@ function initPayment({ paymentMethod, transDetail }) {
     console.log(selectBox)
     sendPaymentGen({
       amount: transDetail.data.totalAmount,
-      paymentRef: transDetail.data.paymentRef,
+      payRef: paymentRef ?? transDetail.data.paymentRef,
     })
   })
 }
@@ -155,6 +156,7 @@ async function loadPaymentDetail({ paymentMethod }) {
         .filter(Boolean)
     )
   )
+  paymentRef = params.get('paymentRef')
 
   try {
     const response = await service.postMethod({
@@ -173,7 +175,7 @@ async function loadPaymentDetail({ paymentMethod }) {
   }
 }
 
-async function sendPaymentGen({ amount, paymentRef }) {
+async function sendPaymentGen({ amount, payRef }) {
   console.log('✅ index.js default function running')
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   const service = new NetworkService()
@@ -185,7 +187,7 @@ async function sendPaymentGen({ amount, paymentRef }) {
       body: {
         mobileNo: Storage.profileData.mobile,
         transRef: transRef,
-        paymentRef: paymentRef,
+        paymentRef: payRef,
         paymentType: selectBox,
         amount: amount,
         callbackUrl: window.location.href,
