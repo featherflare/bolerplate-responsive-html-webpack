@@ -17,6 +17,8 @@ import {
 } from 'date-fns'
 import { th, enUS } from 'date-fns/locale'
 
+console.log('test')
+
 // ------------------------ Coach/Profile State ------------------------ //
 const coachState = { profile: null }
 

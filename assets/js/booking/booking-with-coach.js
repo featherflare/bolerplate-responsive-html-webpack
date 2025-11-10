@@ -326,7 +326,7 @@ function ensureSummaryShown() {
 
   if (selectedSlots.length === 0) {
     bottom.style.display = 'none'
-    listWrap.style.height = 'calc(-69 * var(--perwidth) + 100dvh)'
+    listWrap.style.height = 'calc(-58 * var(--perwidth) + 100dvh)'
     if (summaryRowEl) {
       summaryRowEl.remove()
       summaryRowEl = null
@@ -336,7 +336,7 @@ function ensureSummaryShown() {
   }
 
   bottom.style.display = 'block'
-  listWrap.style.height = 'calc(-113 * var(--perwidth) + 100dvh)'
+  listWrap.style.height = 'calc(-102 * var(--perwidth) + 100dvh)'
 
   const first = selectedSlots[0]
   const newKey = first.__slotKey || slotKey(first)
@@ -492,7 +492,7 @@ function initSelectDate() {
     '.booking-with-coach-select-time-coach-list'
   )
   bottom.style.display = 'none'
-  listWrap.style.height = 'calc(-69 * var(--perwidth) + 100dvh)'
+  listWrap.style.height = 'calc(-58 * var(--perwidth) + 100dvh)'
 
   group.addEventListener('click', async (ev) => {
     const clickedRow = ev.target.closest?.('.book-card-single-row')
@@ -627,7 +627,7 @@ function clearAllSelections() {
   )
   if (bottom && listWrap) {
     bottom.style.display = 'none'
-    listWrap.style.height = 'calc(-69 * var(--perwidth) + 100dvh)'
+    listWrap.style.height = 'calc(-58 * var(--perwidth) + 100dvh)'
   }
   if (summaryRowEl) {
     summaryRowEl.remove()
@@ -1087,7 +1087,7 @@ function clearCoachState() {
     '.booking-with-coach-select-time-coach-list'
   )
   if (bottom) bottom.style.display = 'none'
-  if (listWrap) listWrap.style.height = 'calc(-69 * var(--perwidth) + 100dvh)'
+  if (listWrap) listWrap.style.height = 'calc(-58 * var(--perwidth) + 100dvh)'
   if (summaryRowEl) {
     summaryRowEl.remove()
     summaryRowEl = null

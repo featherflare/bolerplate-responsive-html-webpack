@@ -95,7 +95,7 @@ function ensureSummaryShown() {
 
   if (selectedSlots.length === 0) {
     bottom.style.display = 'none'
-    listWrap.style.height = 'calc(-46 * var(--perwidth) + 100dvh)'
+    listWrap.style.height = 'calc(-35 * var(--perwidth) + 100dvh)'
     if (summaryRowEl) {
       summaryRowEl.remove()
       summaryRowEl = null
@@ -105,7 +105,7 @@ function ensureSummaryShown() {
   }
 
   bottom.style.display = 'block'
-  listWrap.style.height = 'calc(-90 * var(--perwidth) + 100dvh)'
+  listWrap.style.height = 'calc(-79 * var(--perwidth) + 100dvh)'
 
   const first = selectedSlots[0]
   const newKey = first.__slotKey || slotKey(first)
@@ -313,7 +313,7 @@ function initSearchBooking() {
   )
 
   bookingRecommendedBottom.style.display = 'none'
-  bookingRecommendedList.style.height = 'calc(-46 * var(--perwidth) + 100dvh)'
+  bookingRecommendedList.style.height = 'calc(-35 * var(--perwidth) + 100dvh)'
 
   if (!bookingRecommendedGroup.dataset.boundClick) {
     bookingRecommendedGroup.addEventListener(
@@ -435,7 +435,7 @@ function clearAllSelections() {
   const listWrap = document.querySelector('.booking-recommended-list')
   if (bottom && listWrap) {
     bottom.style.display = 'none'
-    listWrap.style.height = 'calc(-46 * var(--perwidth) + 100dvh)'
+    listWrap.style.height = 'calc(-35 * var(--perwidth) + 100dvh)'
   }
 
   if (summaryRowEl) {

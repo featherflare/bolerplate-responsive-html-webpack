@@ -252,12 +252,12 @@ body {
   align-items: center;
   gap: calc(0 * var(--perwidth));
   height: calc(6 * var(--perwidth) + 0px);
-  padding: calc(16 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  padding: calc(5 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
 }
 .containerBG .appbar .appbar-back {
   padding: calc(1 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
   position: absolute;
-  top: calc(16 * var(--perwidth));
+  top: calc(5 * var(--perwidth));
   right: auto;
   bottom: calc(5 * var(--perwidth));
   left: calc(6 * var(--perwidth));
@@ -277,7 +277,7 @@ body {
 .containerBG .appbar .appbar-action {
   padding: calc(1 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
   position: absolute;
-  top: calc(16 * var(--perwidth));
+  top: calc(5 * var(--perwidth));
   right: calc(6 * var(--perwidth));
   bottom: calc(5 * var(--perwidth));
   left: auto;
@@ -288,7 +288,7 @@ body {
   padding: calc(0 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%);
   width: calc(88 * var(--perwidth) + 0px);
   border-radius: calc(6 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
-  height: calc(100dvh - 27 * var(--perwidth));
+  height: calc(100dvh - 16 * var(--perwidth));
   overflow: hidden;
   position: relative;
 }
@@ -758,7 +758,7 @@ body {
 }
 .containerBG .container .booking-select-filter .recommend-booking .recommend-booking-location-list {
   position: relative;
-  height: calc(-130 * var(--perwidth) + 100dvh);
+  height: calc(-119 * var(--perwidth) + 100dvh);
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: none;
@@ -943,7 +943,7 @@ body {
 .containerBG .container .booking-select-coach .booking-select-coach-top {
   position: relative;
   width: calc(1.5 * var(--perwidth) + 100%);
-  height: calc(-76 * var(--perwidth) + 100dvh);
+  height: calc(-65 * var(--perwidth) + 100dvh);
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: none;

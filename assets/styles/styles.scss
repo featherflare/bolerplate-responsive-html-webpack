@@ -14,7 +14,7 @@
     @include backgroundimg(2, '/assets/images/home-bg.png', 50% 50%, cover);
     @include flex(space-between, flex-start);
     @include margin4(0, 0, 71, 0);
-    @include padding2(10, 5);
+    @include padding2(5, 5);
     .header-icon {
       @include height(9);
       @include backgroundimg(
@@ -48,7 +48,7 @@
     }
   }
   .dashboard {
-    @include absolute(29);
+    @include absolute(19);
     @include width(-12, 100%);
     @include padding2(3, 6);
     @include border-radius(6);

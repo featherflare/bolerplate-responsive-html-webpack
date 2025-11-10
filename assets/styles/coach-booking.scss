@@ -451,7 +451,7 @@
       .coach-booking-summary-list {
         @include width(0, 100%);
         @include padding4(0.25, 0, 0, 0);
-        @include height(-89, 100dvh);
+        @include height(-78, 100dvh);
         overflow-y: auto;
         overflow-x: hidden;
         scrollbar-width: none;
@@ -462,7 +462,7 @@
       @include width(88);
       @include absolute(auto, auto, 8);
       .coach-booking-summary-col {
-        @include width(-10, 100%);
+        @include width(-10.5, 100%);
         background-color: $textread-light-color;
         @include border(0.25, $border-color);
         @include border-radius(4);

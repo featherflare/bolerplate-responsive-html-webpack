@@ -177,7 +177,7 @@
 
         .recommend-booking-location-list {
           position: relative;
-          @include height(-130, 100dvh);
+          @include height(-119, 100dvh);
           overflow-y: auto;
           overflow-x: hidden;
           scrollbar-width: none;
@@ -339,7 +339,7 @@
       .booking-select-coach-top {
         position: relative;
         @include width(1.5, 100%);
-        @include height(-76, 100dvh);
+        @include height(-65, 100dvh);
         overflow-y: auto;
         overflow-x: hidden;
         scrollbar-width: none;

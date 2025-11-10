@@ -176,12 +176,12 @@ body {
   align-items: center;
   gap: calc(0 * var(--perwidth));
   height: calc(6 * var(--perwidth) + 0px);
-  padding: calc(16 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  padding: calc(5 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
 }
 .containerBG .appbar .appbar-back {
   padding: calc(1 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
   position: absolute;
-  top: calc(16 * var(--perwidth));
+  top: calc(5 * var(--perwidth));
   right: auto;
   bottom: calc(5 * var(--perwidth));
   left: calc(6 * var(--perwidth));
@@ -201,7 +201,7 @@ body {
 .containerBG .appbar .appbar-action {
   padding: calc(1 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
   position: absolute;
-  top: calc(16 * var(--perwidth));
+  top: calc(5 * var(--perwidth));
   right: calc(6 * var(--perwidth));
   bottom: calc(5 * var(--perwidth));
   left: auto;
@@ -212,7 +212,7 @@ body {
   padding: calc(0 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%);
   width: calc(88 * var(--perwidth) + 0px);
   border-radius: calc(6 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
-  height: calc(100dvh - 27 * var(--perwidth));
+  height: calc(100dvh - 16 * var(--perwidth));
   overflow: hidden;
   position: relative;
 }
@@ -526,7 +526,7 @@ body {
   align-items: flex-start;
   gap: calc(0 * var(--perwidth));
   margin: calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(71 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
-  padding: calc(10 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%);
+  padding: calc(5 * var(--perwidth) + 0%) calc(5 * var(--perwidth) + 0%);
 }
 .header .background-header .header-icon {
   height: calc(9 * var(--perwidth) + 0%);
@@ -561,7 +561,7 @@ body {
 }
 .header .dashboard {
   position: absolute;
-  top: calc(29 * var(--perwidth));
+  top: calc(19 * var(--perwidth));
   right: auto;
   bottom: auto;
   left: auto;

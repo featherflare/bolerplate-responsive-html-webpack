@@ -293,7 +293,7 @@
         .booking-with-coach-confirm-list {
           @include width(0, 100%);
           @include padding4(0.25, 0, 0, 0);
-          @include height(-88, 100dvh);
+          @include height(-77, 100dvh);
           overflow-y: auto;
           overflow-x: hidden;
           scrollbar-width: none;
