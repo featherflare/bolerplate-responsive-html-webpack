@@ -1,11 +1,16 @@
 import NetworkAPI from '../api/networkapi.js'
 import NetworkService from '../api/networkservice.js'
-import Storage from '../util/storage.js'
 import { push } from '../util/router.js'
 import Cookie from '../util/cookie.js'
-import { format } from 'date-fns'
-import { enUS } from 'date-fns/locale'
-import { renderTeamIcons } from '../util/renderIconCoach.js'
+import { goToHome, goToLogin } from '../util/navigation.js'
+import { intFrom, formatNumber } from '../util/formatters.js'
+import Alert from '../util/alert.js'
+import { handleApiError } from '../util/errorHandler.js'
+import {
+  createBookingCard,
+  createPendingGroupCard,
+} from '../util/bookingCard.js'
+import { cancelBookingItem } from '../util/cancleBooking.js'
 let currentTap = null
 
 let hasAutoSelectedUnpaid = false
@@ -33,7 +38,7 @@ async function getBookingUnpaid() {
     defaultSelectAllIfNeeded()
   } catch (error) {
     console.error('Unpaid failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Unpaid failed' })
   }
 }
 
@@ -56,7 +61,7 @@ async function getBookingPending() {
     console.log(response)
   } catch (error) {
     console.error('Pending failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Unpaid failed' })
   }
 }
 
@@ -78,24 +83,7 @@ async function getBookingHistory() {
     renderSlotsToListWithCoach(listEl, response)
   } catch (error) {
     console.error('History failed:', error)
-    pushToLogin()
-  }
-}
-
-function intFrom(val) {
-  if (val == null) return 0
-  const s = String(val).trim()
-  if (!s) return 0
-  // ตัดทุกอย่างหลังจุด
-  const head = s.split('.')[0].replace(/[^\d]/g, '')
-  return head ? parseInt(head, 10) : 0
-}
-
-function fmtNumber(n) {
-  try {
-    return new Intl.NumberFormat('en-US').format(Number(n) || 0)
-  } catch {
-    return String(n)
+    handleApiError(error, { message: 'Unpaid failed' })
   }
 }
 
@@ -110,7 +98,7 @@ function updateSummary() {
   })
 
   const amountEl = bottom.querySelector('.booking-history-amount')
-  if (amountEl) amountEl.textContent = fmtNumber(total)
+  if (amountEl) amountEl.textContent = formatNumber(total)
 
   const texts = bottom.querySelectorAll('.booking-history-text')
 
@@ -174,7 +162,7 @@ function removeCoachBoxAndUpdate(card) {
   card.dataset.totalAmount = String(newTotal)
 
   const amountEl = card.querySelector('.book-card-2-row-amount')
-  if (amountEl) amountEl.textContent = fmtNumber(newTotal)
+  if (amountEl) amountEl.textContent = formatNumber(newTotal)
 
   updateSummary()
 }
@@ -241,119 +229,11 @@ function renderSlotsToListWithCoach(listEl, slots, options = {}) {
   const { selectable = true, removable = true, context = 'unpaid' } = options
   listEl.innerHTML = ''
 
-  function stripCoachPrefix(name = '') {
-    return String(name)
-      .replace(/^\s*(coach|โค้ช)\s*\.?\s*/i, '')
-      .trim()
-  }
-
   slots.forEach((s, slotIdx) => {
-    const card = document.createElement('div')
-    const row = document.createElement('div')
-    const location = document.createElement('div')
-    const header = document.createElement('div')
-    const courtSpan = document.createElement('span')
-    const coachSpan = document.createElement('span')
-    const teamSpan = document.createElement('span')
-
-    const detail = document.createElement('div')
-    const timeWrap = document.createElement('div')
-    const dateEl = document.createElement('div')
-    const div1 = document.createElement('div')
-    const timeEl = document.createElement('div')
-    const amount = document.createElement('div')
-    const close = document.createElement('div')
-
-    card.classList.add('booking-history-card')
-    row.classList.add('book-card-2-row')
-    location.classList.add('book-card-2-row-row', 'location')
-    header.classList.add('book-card-2-row-row', 'header')
-    courtSpan.classList.add('court')
-    coachSpan.classList.add('coach')
-    teamSpan.classList.add('team')
-    detail.classList.add('book-card-2-row-row')
-    timeWrap.classList.add('book-card-2-row-date-time')
-    dateEl.classList.add('book-card-2-row-date')
-    div1.classList.add('book-card-2-row-divider')
-    timeEl.classList.add('book-card-2-row-time')
-    amount.classList.add('book-card-2-row-amount')
-    close.classList.add('book-card-2-row-close')
-
-    teamSpan.style.display = 'none'
-
-    card.dataset.slotKey = String(s.transRef || '')
-    card.dataset.totalAmount = String(intFrom(s.totalAmount))
-    card.dataset.transRef = String(s.transRef || '')
-
-    card.dataset.courtAmount = String(intFrom(s.courtAmount))
-    card.dataset.coachAmount = String(intFrom(s.coachAmount))
-
-    location.textContent = s.locName || ''
-    row.appendChild(location)
-
-    header.append('Court : ')
-    courtSpan.textContent = s.courtName || ''
-    row.appendChild(header)
-
-    try {
-      dateEl.textContent = format(parseApiDate(s.bookingDate), 'dd MMM yy', {
-        locale: enUS,
-      })
-    } catch {
-      dateEl.textContent = s.bookingDate || ''
-    }
-    div1.textContent = '|'
-    timeEl.textContent = s.timeName || ''
-
-    timeWrap.appendChild(dateEl)
-    timeWrap.appendChild(div1)
-    timeWrap.appendChild(timeEl)
-    detail.appendChild(timeWrap)
-
-    amount.textContent = fmtNumber(intFrom(s.totalAmount))
-    detail.appendChild(amount)
-
-    row.appendChild(detail)
-    row.appendChild(close)
-    card.appendChild(row)
-
-    if (!removable) {
-      close.style.display = 'none'
-    }
-
-    if (s.coachName || s.coachNickName || s.coachType) {
-      const coachBox = document.createElement('div')
-      const coachHeader = document.createElement('div')
-      const coachRow = document.createElement('div')
-      const coachGap = document.createElement('div')
-      const coachName = document.createElement('div')
-      const coachClose = document.createElement('div')
-
-      coachBox.classList.add('booking-history-select-list')
-      coachHeader.classList.add('booking-history-coach-header')
-      coachHeader.textContent = 'Your Coach'
-      coachRow.classList.add('booking-history-coach-row')
-      coachGap.classList.add('booking-history-coach-gap')
-      coachName.classList.add('booking-history-coach-name')
-      coachClose.classList.add('booking-history-coach-close')
-
-      coachName.textContent = s.coachNickName || ''
-      coachRow.appendChild(coachGap)
-      coachRow.appendChild(coachName)
-      coachRow.appendChild(coachClose)
-
-      coachBox.appendChild(coachHeader)
-      coachBox.appendChild(coachRow)
-
-      coachSpan.textContent = ` & ${s.coachNickName}`
-      renderTeamIcons(teamSpan, s.coachType, 'team-icon')
-      teamSpan.style.display = 'inline-flex'
-
-      header.appendChild(teamSpan)
-
-      card.appendChild(coachBox)
-    }
-    header.appendChild(courtSpan)
+    const card = createBookingCard(s, {
+      classPrefix: 'booking-history',
+      removable: removable,
+    })
 
     listEl.appendChild(card)
   })
@@ -365,14 +245,14 @@ function renderSlotsToListWithCoach(listEl, slots, options = {}) {
 
       if (ev.target.closest('.book-card-2-row-close')) {
         const transRef = card.dataset.transRef
-        const result = await sendAPIToRemoveItem({
+        const result = await cancelBookingItem({
           transRef,
           bookingCode: 'COURT',
         })
         showCancelAlert({
           context: currentTap === '1' ? 'unpaid' : 'success',
           what: 'COURT',
-          ok: !!result?.ok,
+          ok: result?.ok,
         })
         if (result?.ok) {
           removeSlotByKey(transRef)
@@ -384,14 +264,14 @@ function renderSlotsToListWithCoach(listEl, slots, options = {}) {
 
       if (ev.target.closest('.booking-history-coach-close')) {
         const transRef = card.dataset.transRef
-        const result = await sendAPIToRemoveItem({
+        const result = await cancelBookingItem({
           transRef,
           bookingCode: 'COACH',
         })
         showCancelAlert({
           context: currentTap === '1' ? 'unpaid' : 'success',
           what: 'COACH',
-          ok: !!result?.ok,
+          ok: result?.ok,
         })
         if (result?.ok) {
           removeCoachBoxAndUpdate(card)
@@ -411,30 +291,12 @@ function renderSlotsToListWithCoach(listEl, slots, options = {}) {
   updateSummary()
 }
 
-function parseApiDate(v) {
-  const s = String(v || '').trim()
-  if (!s) return new Date(NaN)
-
-  let m = s.match(
-    /^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2})(?::(\d{2}))?)?$/
-  )
-  if (m) {
-    const [, dd, MM, yyyy, hh = '00', mm = '00', ss = '00'] = m
-    return new Date(+yyyy, +MM - 1, +dd, +hh, +mm, +ss)
-  }
-
-  m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/)
-  if (m) {
-    const [, yyyy, MM, dd, hh = '00', mm = '00', ss = '00'] = m
-    return new Date(+yyyy, +MM - 1, +dd, +hh, +mm, +ss)
-  }
-
-  return new Date(s)
-}
-
 function routeToPending(paymentRef) {
   sessionStorage.setItem('historyTap', '2')
-  push({ route: `/payment?paymentRef=${encodeURIComponent(paymentRef)}` })
+
+  push({
+    route: `/payment?paymentRef=${encodeURIComponent(paymentRef)}`,
+  })
 }
 
 function renderPendingGroups(listEl, groups) {
@@ -444,74 +306,7 @@ function renderPendingGroups(listEl, groups) {
   const data = Array.isArray(groups) ? groups : []
 
   data.forEach((g) => {
-    const card = document.createElement('div')
-    card.className = 'booking-history-card'
-    card.dataset.kind = 'pending'
-    card.dataset.paymentRef = String(g.paymentRef || '')
-    card.dataset.totalAmount = String(intFrom(g.totalAmount))
-
-    const row = document.createElement('div')
-    row.className = 'book-card-2-row'
-
-    const location = document.createElement('div')
-    location.className = 'book-card-2-row-row location'
-    location.textContent = `Group Ref : ${g.paymentRef || ''}`
-    row.appendChild(location)
-
-    const header = document.createElement('div')
-    header.className = 'book-card-2-row-row header'
-    header.append(`${g.title}`)
-
-    const courtSpan = document.createElement('span')
-    courtSpan.className = 'court'
-    // courtSpan.textContent = ` ${uniqueCourtCount} Courts`
-    // header.appendChild(courtSpan)
-
-    const coachSpan = document.createElement('span')
-    coachSpan.className = 'coach'
-    if (g.description) coachSpan.textContent = ` / ${g.description}`
-    header.appendChild(coachSpan)
-
-    row.appendChild(header)
-
-    const detail = document.createElement('div')
-    detail.className = 'book-card-2-row-row'
-
-    const dtWrap = document.createElement('div')
-    dtWrap.className = 'book-card-2-row-date-time'
-
-    const dateEl = document.createElement('div')
-    dateEl.className = 'book-card-2-row-date'
-    dateEl.textContent = 'Created :'
-
-    const div1 = document.createElement('div')
-    div1.className = 'book-card-2-row-divider'
-    // div1.textContent = '|'
-
-    const timeEl = document.createElement('div')
-    timeEl.className = 'book-card-2-row-time'
-    const d = parseApiDate(g.createdDate)
-    timeEl.textContent = isNaN(+d)
-      ? g.createdDate || ''
-      : format(d, 'dd MMM yy', { locale: enUS })
-
-    const amount = document.createElement('div')
-    amount.className = 'book-card-2-row-amount'
-    amount.textContent = fmtNumber(intFrom(g.totalAmount))
-
-    const close = document.createElement('div')
-    close.className = 'book-card-2-row-close'
-
-    dtWrap.appendChild(dateEl)
-    dtWrap.appendChild(div1)
-    dtWrap.appendChild(timeEl)
-
-    detail.appendChild(dtWrap)
-    detail.appendChild(amount)
-
-    row.appendChild(detail)
-    row.appendChild(close)
-    card.appendChild(row)
+    const card = createPendingGroupCard(g)
 
     listEl.appendChild(card)
   })
@@ -523,8 +318,8 @@ function renderPendingGroups(listEl, groups) {
 
       if (ev.target.closest('.book-card-2-row-close')) {
         const paymentRef = card.dataset.paymentRef
-        const result = await sendAPIToRemoveItem({ paymentRef })
-        showCancelAlert({ context: 'pending', what: 'GROUP', ok: !!result?.ok })
+        const result = await cancelBookingItem({ paymentRef })
+        showCancelAlert({ context: 'pending', what: 'GROUP', ok: result?.ok })
         if (result?.ok) card.remove()
         return
       }
@@ -589,7 +384,7 @@ function wireSummaryButtons() {
     btnLater.addEventListener(
       'click',
       () => {
-        pushToHome()
+        goToHome()
       },
       { passive: true }
     )
@@ -613,35 +408,9 @@ function wireSummaryButtons() {
   bottom.dataset.boundClick = '1'
 }
 
-async function sendAPIToRemoveItem({ transRef, bookingCode, paymentRef }) {
-  const accessToken = Cookie.getCookie({ key: 'accessToken' })
-  const service = new NetworkService()
-
-  try {
-    let apiUrl = ''
-    if (paymentRef) {
-      const param = NetworkAPI.queryStringFromJson({ paymentRef })
-      apiUrl = NetworkAPI.sendCancelPayment + param
-    } else {
-      const param = NetworkAPI.queryStringFromJson({ transRef, bookingCode })
-      apiUrl = NetworkAPI.sendCancelBooking + param
-    }
-    const response = await service.postMethod({
-      api: apiUrl,
-      header: { Authorization: `bearer ${accessToken}` },
-    })
-    console.log('Response:', response)
-    return { ok: true, response }
-  } catch (error) {
-    console.error('Cancel failed:', error)
-    pushToLogin()
-    return { ok: false, error }
-  }
-}
-
 function initBookingHistory() {
   const btn = document.querySelector('.appbar-back')
-  btn.onclick = pushToHome
+  btn.onclick = goToHome
 
   const didApplyTap = loadData()
   if (!didApplyTap && !currentTap) {
@@ -756,15 +525,6 @@ function loadData() {
     return true
   }
   return false
-}
-
-function pushToHome() {
-  window.scrollTo(0, 0)
-  push({ route: '/' })
-}
-
-function pushToLogin() {
-  push({ route: '/login' })
 }
 
 export default initBookingHistory

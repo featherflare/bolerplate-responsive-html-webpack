@@ -1,4 +1,5 @@
 import { renderTeamIcons } from '../renderIconCoach.js'
+import { intFrom } from '../formatters.js'
 
 // ------- internal state -------
 let overlay = null
@@ -17,10 +18,6 @@ function q(sel) {
 }
 function qa(sel) {
   return overlay?.querySelectorAll(sel) || []
-}
-function intFrom(v) {
-  const n = Number(v)
-  return Number.isFinite(n) ? n : 0
 }
 function fmtPerHour(n) {
   return `${n} Bth./Hr`

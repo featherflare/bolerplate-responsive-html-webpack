@@ -17,6 +17,7 @@ import { push } from '../util/router.js'
 import Cookie from '../util/cookie.js'
 import { searchBookingData } from './select.js'
 import { getCoachDetail } from './select-coach.js'
+import { handleApiError } from '../util/errorHandler.js'
 
 // Locale & State
 const localeMap = { th, en: enUS }
@@ -976,7 +977,7 @@ async function loadProfile() {
     loadStaticVal()
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Unpaid failed' })
   }
 }
 
@@ -1001,18 +1002,22 @@ async function loadStaticVal() {
       selectedLocation = selectedLo || null
       renderLocation()
 
+      const selectLocationEl = document.querySelector('.select-location')
       if (myLocId === null || !selectedLo) {
         const locationContainer = document.querySelector('.location-container')
-        const selectLocationEl = document.querySelector('.select-location')
         if (selectLocationEl) {
           selectLocationEl.innerHTML = `<div><span class="location-icon"></span> Select location</div>`
         }
         requestAnimationFrame(() => locationContainer?.classList.add('show'))
+      } else {
+        if (selectLocationEl) {
+          selectLocationEl.innerHTML = `<div><span class="location-icon"></span> ${selectedLocation.name}</div>`
+        }
       }
     }
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Unpaid failed' })
   }
 
   try {
@@ -1037,7 +1042,7 @@ async function loadStaticVal() {
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Unpaid failed' })
   }
 
   try {
@@ -1068,7 +1073,7 @@ async function loadStaticVal() {
     }
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Unpaid failed' })
   }
 
   try {
@@ -1085,7 +1090,7 @@ async function loadStaticVal() {
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Unpaid failed' })
   }
 }
 
@@ -1177,7 +1182,7 @@ async function changelocation() {
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Unpaid failed' })
   }
 }
 
@@ -1198,9 +1203,6 @@ function pushToHome() {
   push({ route: '/' })
 }
 
-function pushToLogin() {
-  push({ route: '/login' })
-}
 window.addEventListener('DOMContentLoaded', async () => {})
 
 export default loadStaticBookingValue

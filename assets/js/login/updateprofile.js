@@ -13,9 +13,10 @@ import { th, enUS } from 'date-fns/locale'
 import NetworkAPI from '../api/networkapi.js'
 import NetworkService from '../api/networkservice.js'
 import Storage from '../util/storage.js'
-import { pop, push } from '../util/router.js'
+import { push } from '../util/router.js'
 import Cookie from '../util/cookie.js'
 import Alert from '../util/alert.js'
+import { handleApiError } from '../util/errorHandler.js'
 
 // Locale & State
 const localeMap = { th, en: enUS }
@@ -341,7 +342,7 @@ async function initUpdateProfile() {
   })
 
   backBtn.addEventListener('click', () => {
-    popToHome()
+    push({ route: '/', replace: true })
   })
 
   inputButtonCancle.addEventListener('click', () => {
@@ -360,7 +361,7 @@ async function initUpdateProfile() {
   })
 
   inputButtonLayout.addEventListener('click', () => {
-    popToLogin()
+    handleApiError(error, { message: 'Load profile failed' })
   })
 }
 
@@ -568,7 +569,7 @@ async function initProfile() {
   console.log('🔍 backBtn', backBtn)
   console.log('🔍 editProfile', editProfile)
   backBtn.addEventListener('click', () => {
-    popToHome()
+    push({ route: '/', replace: true })
   })
 
   editProfile.addEventListener('click', () => {
@@ -578,7 +579,7 @@ async function initProfile() {
   inputButtonLine.disabled = false
 
   inputButtonLine.addEventListener('click', async () => {
-    lineLogin()
+    await lineLogin()
   })
 
   console.log(inputButtonLayout)
@@ -586,7 +587,7 @@ async function initProfile() {
   inputButtonLayout.disabled = false
 
   inputButtonLayout.addEventListener('click', () => {
-    popToLogin()
+    handleApiError(error, { message: 'Load profile failed' })
   })
 }
 async function lineLogin() {
@@ -629,7 +630,7 @@ async function lineLogin() {
       body,
     })
 
-    if (response.error) {
+    if (!response.error) {
       console.log(response.data)
       const param = NetworkAPI.queryStringFromJson({
         redirectUrl: window.location.href,
@@ -707,21 +708,9 @@ async function loadProfile() {
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    popToLogin()
+
+    handleApiError(error, { message: 'Load profile failed' })
   }
-}
-
-function pushToHome() {
-  window.scrollTo(0, 0)
-  push({ route: '/' })
-}
-
-function popToHome() {
-  push({ route: '/', replace: true })
-}
-
-function popToLogin() {
-  push({ route: '/login' })
 }
 
 window.addEventListener('DOMContentLoaded', async () => {

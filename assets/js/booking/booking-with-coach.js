@@ -2,11 +2,15 @@ import NetworkAPI from '../api/networkapi.js'
 import NetworkService from '../api/networkservice.js'
 import Storage from '../util/storage.js'
 import { push } from '../util/router.js'
-import Cookie from '../util/cookie.js'
 import { format } from 'date-fns'
 import { enUS } from 'date-fns/locale'
-import { renderTeamIcons } from '../util/renderIconCoach.js'
 import { openCoachModal } from '../util/modal/coach-modal.js'
+import { goToHome } from '../util/navigation.js'
+import { createBookingCard } from '../util/bookingCard.js'
+import { cancelBookingItem } from '../util/cancleBooking.js'
+import { intFrom, formatNumber } from '../util/formatters.js'
+import Cookie from '../util/cookie.js'
+import { handleApiError } from '../util/errorHandler.js'
 
 //--------------------------- Coach Select Section ------------------------------//
 let coachCon
@@ -31,7 +35,7 @@ async function getCoachList() {
     }
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Send topup failed' })
   }
 }
 
@@ -198,7 +202,7 @@ async function searchByCoach(coachId, page = 1, limit = 20) {
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Send topup failed' })
   }
 }
 
@@ -254,63 +258,29 @@ async function fetchBookingPageForCoach(coachId, page) {
     body: { page, limit, coachId },
   })
   const pageObj = pageFrom(res)
-  return pageObj
+  return pageObj || {}
 }
 
-function buildSummaryRowFrom(slot) {
-  const summaryRow = document.createElement('div')
-  const left = document.createElement('div')
-  const t1 = document.createElement('div')
-  const t2 = document.createElement('div')
-  const t3 = document.createElement('div')
-  const t4 = document.createElement('div')
-  const d1 = document.createElement('div')
-  const d2 = document.createElement('div')
+function buildSummaryRowHTML(slot) {
+  const dt = new Date(slot.date)
+  const dayLabel = format(dt, '(eee)', { locale: enUS })
+  const dateLabel = format(dt, 'dd MMM.', { locale: enUS })
+  const key = slot.__slotKey || slotKey(slot)
 
-  summaryRow.classList.add('book-card-single-row', 'summary')
-  left.classList.add('book-card-single-row-left')
-  t1.classList.add('book-card-single-row-text', 'summary-date')
-  t2.classList.add('book-card-single-row-text', 'summary-time')
-  t3.classList.add('book-card-single-row-text', 'summary-court')
-  t4.classList.add('book-card-single-row-text', 'summary-amount')
-  d1.classList.add('book-card-single-row-divider')
-  d2.classList.add('book-card-single-row-divider')
-
-  d1.innerHTML = '|'
-  d2.innerHTML = '|'
-
-  summaryRow.dataset.coachId = slot.__coachId || slot.coachId || ''
-  summaryRow.dataset.slotKeyDisplayed = slot.__slotKey || slotKey(slot)
-
-  t1.innerHTML = `${format(new Date(slot.date), 'dd MMM.', { locale: enUS })}<span>${format(new Date(slot.date), '(eee)', { locale: enUS })}</span>`
-  left.appendChild(t1)
-  left.appendChild(d1)
-
-  t2.textContent = slot.timeName
-  left.appendChild(t2)
-  left.appendChild(d2)
-
-  t3.textContent = slot.courtName
-  left.appendChild(t3)
-
-  summaryRow.appendChild(left)
-
-  t4.classList.add('medium')
-  t4.textContent = slot.courtAmount
-  summaryRow.appendChild(t4)
-
-  summaryRefs = { dateEl: t1, timeEl: t2, courtEl: t3, amountEl: t4 }
-  return summaryRow
-}
-
-function updateSummaryRowFrom(slot) {
-  if (!summaryRowEl || !summaryRefs) return
-  summaryRowEl.dataset.coachId = slot.__coachId || slot.coachId || ''
-  summaryRowEl.dataset.slotKeyDisplayed = slot.__slotKey || slotKey(slot)
-  summaryRefs.dateEl.innerHTML = `${format(new Date(slot.date), 'dd MMM.', { locale: enUS })}<span>${format(new Date(slot.date), '(eee)', { locale: enUS })}</span>`
-  summaryRefs.timeEl.textContent = slot.timeName
-  summaryRefs.courtEl.textContent = slot.courtName
-  summaryRefs.amountEl.textContent = slot.courtAmount
+  return `
+    <div class="book-card-single-row summary" 
+         data-coach-id="${slot.__coachId || slot.coachId || ''}" 
+         data-slot-key-displayed="${key}">
+      <div class="book-card-single-row-left">
+        <div class="book-card-single-row-text summary-date">${dateLabel}<span>${dayLabel}</span></div>
+        <div class="book-card-single-row-divider">|</div>
+        <div class="book-card-single-row-text summary-time">${slot.timeName}</div>
+        <div class="book-card-single-row-divider">|</div>
+        <div class="book-card-single-row-text summary-court">${slot.courtName}</div>
+      </div>
+      <div class="book-card-single-row-text medium summary-amount">${slot.courtAmount}</div>
+    </div>
+  `
 }
 
 function ensureSummaryShown() {
@@ -330,7 +300,6 @@ function ensureSummaryShown() {
     if (summaryRowEl) {
       summaryRowEl.remove()
       summaryRowEl = null
-      summaryRefs = null
     }
     return
   }
@@ -341,12 +310,16 @@ function ensureSummaryShown() {
   const first = selectedSlots[0]
   const newKey = first.__slotKey || slotKey(first)
 
+  const newSummaryHTML = buildSummaryRowHTML(first)
   if (!summaryRowEl) {
-    summaryRowEl = buildSummaryRowFrom(first)
-    bottom.insertBefore(summaryRowEl, selectBtn)
+    bottom.insertAdjacentHTML('afterbegin', newSummaryHTML)
+    summaryRowEl = bottom.firstElementChild
   } else {
-    const currentKey = summaryRowEl.dataset.slotKeyDisplayed
-    if (currentKey !== newKey) updateSummaryRowFrom(first)
+    const tempDiv = document.createElement('div')
+    tempDiv.innerHTML = newSummaryHTML
+    const newSummaryRow = tempDiv.firstElementChild
+    summaryRowEl.replaceWith(newSummaryRow)
+    summaryRowEl = newSummaryRow
   }
 
   summaryRowEl.setAttribute('data-count-select', String(selectedSlots.length))
@@ -367,72 +340,49 @@ function slotKey(book) {
   return `${book.date}|${book.timeId || book.timeName}|${book.courtId || book.courtName}`
 }
 
+function createSelectableSlotRowHTML(book, coachId, isSelected) {
+  const key = slotKey(book)
+  const dt = new Date(book.date)
+  const dayLabel = format(dt, '(eee)', { locale: enUS })
+  const dateLabel = format(dt, 'dd MMM.', { locale: enUS })
+
+  return `
+    <div class="book-card-single-row ${isSelected ? 'select' : ''}" data-coach-id="${coachId}" data-slot-key="${key}" tabindex="0" role="button">
+      <div class="book-card-single-row-left">
+        <div class="book-card-single-row-text">${dateLabel}<span>${dayLabel}</span></div>
+        <div class="book-card-single-row-divider">|</div>
+        <div class="book-card-single-row-text">${book.timeName}</div>
+        <div class="book-card-single-row-divider">|</div>
+        <div class="book-card-single-row-text">${book.courtName}</div>
+      </div>
+      <div class="book-card-single-row-text medium">${book.courtAmount}</div>
+    </div>
+  `
+}
+
 function appendSlotsToList(listEl, slots, coachId) {
   const seen = seenSlotsByCoachId[coachId]
   const slotMap = slotMapByCoachId[coachId]
   const selectedSet = selectedSlotKeysByCoachId[coachId]
-  const before = seen.size
 
+  let newHTML = ''
   slots.forEach((book) => {
     const key = slotKey(book)
     if (seen.has(key)) return
     seen.add(key)
     slotMap.set(key, book)
-
-    const row = document.createElement('div')
-    const left = document.createElement('div')
-    const t1 = document.createElement('div')
-    const t2 = document.createElement('div')
-    const t3 = document.createElement('div')
-    const t4 = document.createElement('div')
-    const d1 = document.createElement('div')
-    const d2 = document.createElement('div')
-
-    row.classList.add('book-card-single-row')
-    left.classList.add('book-card-single-row-left')
-    t1.classList.add('book-card-single-row-text')
-    t2.classList.add('book-card-single-row-text')
-    t3.classList.add('book-card-single-row-text')
-    t4.classList.add('book-card-single-row-text')
-    d1.classList.add('book-card-single-row-divider')
-    d2.classList.add('book-card-single-row-divider')
-
-    row.dataset.coachId = coachId
-    row.dataset.slotKey = key
-    row.tabIndex = 0
-    row.setAttribute('role', 'button')
-
-    d1.innerHTML = '|'
-    d2.innerHTML = '|'
-
-    t1.innerHTML = `${format(new Date(book.date), 'dd MMM.', { locale: enUS })}<span>${format(new Date(book.date), '(eee)', { locale: enUS })}</span>`
-    left.appendChild(t1)
-    left.appendChild(d1)
-
-    t2.innerHTML = book.timeName
-    left.appendChild(t2)
-    left.appendChild(d2)
-
-    t3.innerHTML = book.courtName
-    left.appendChild(t3)
-    row.appendChild(left)
-
-    t4.classList.add('medium')
-    t4.innerHTML = book.courtAmount
-    row.appendChild(t4)
-
-    if (selectedSet.has(key)) row.classList.add('select')
-
-    listEl.insertBefore(
-      row,
-      listEl.querySelector(
-        '.booking-with-coach-select-time-coach-group-list-loading'
-      )
-    )
+    const isSelected = selectedSet.has(key)
+    newHTML += createSelectableSlotRowHTML(book, coachId, isSelected)
   })
 
-  const after = seen.size
-  console.log(`[append] coach=${coachId} +${after - before} (total ${after})`)
+  const loadingEl = listEl.querySelector(
+    '.booking-with-coach-select-time-coach-group-list-loading'
+  )
+  if (loadingEl) {
+    loadingEl.insertAdjacentHTML('beforebegin', newHTML)
+  } else {
+    listEl.innerHTML += newHTML
+  }
 }
 
 function initSelectDate() {
@@ -640,23 +590,6 @@ function clearAllSelections() {
 
 const confirmBookingList = []
 
-function intFrom(val) {
-  if (val == null) return 0
-  const s = String(val).trim()
-  if (!s) return 0
-  // ตัดทุกอย่างหลังจุด
-  const head = s.split('.')[0].replace(/[^\d]/g, '')
-  return head ? parseInt(head, 10) : 0
-}
-
-function fmtNumber(n) {
-  try {
-    return new Intl.NumberFormat('en-US').format(Number(n) || 0)
-  } catch {
-    return String(n)
-  }
-}
-
 function updateSummary() {
   const bottom = document.querySelector('.booking-with-coach-confirm-bottom')
   if (!bottom) return
@@ -668,7 +601,7 @@ function updateSummary() {
   })
 
   const amountEl = bottom.querySelector('.booking-with-coach-confirm-amount')
-  if (amountEl) amountEl.textContent = fmtNumber(total)
+  if (amountEl) amountEl.textContent = formatNumber(total)
 
   const texts = bottom.querySelectorAll('.booking-with-coach-confirm-text')
 
@@ -703,27 +636,6 @@ function getSelectedCards() {
     .filter(Boolean)
 }
 
-function parseApiDate(v) {
-  const s = String(v || '').trim()
-  if (!s) return new Date(NaN)
-
-  let m = s.match(
-    /^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2})(?::(\d{2}))?)?$/
-  )
-  if (m) {
-    const [, dd, MM, yyyy, hh = '00', mm = '00', ss = '00'] = m
-    return new Date(+yyyy, +MM - 1, +dd, +hh, +mm, +ss)
-  }
-
-  m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/)
-  if (m) {
-    const [, yyyy, MM, dd, hh = '00', mm = '00', ss = '00'] = m
-    return new Date(+yyyy, +MM - 1, +dd, +hh, +mm, +ss)
-  }
-
-  return new Date(s)
-}
-
 function removeCoachBoxAndUpdate(card) {
   const coachBox = card.querySelector('.booking-with-coach-confirm-select-list')
   if (coachBox) coachBox.remove()
@@ -747,7 +659,7 @@ function removeCoachBoxAndUpdate(card) {
   card.dataset.totalAmount = String(newTotal)
 
   const amountEl = card.querySelector('.book-card-2-row-amount')
-  if (amountEl) amountEl.textContent = fmtNumber(newTotal)
+  if (amountEl) amountEl.textContent = formatNumber(newTotal)
 
   updateSummary()
 }
@@ -762,106 +674,9 @@ function renderSlotsToListWithCoach(listEl, slots) {
   }
 
   slots.forEach((s, slotIdx) => {
-    const card = document.createElement('div')
-    const row = document.createElement('div')
-    const location = document.createElement('div')
-    const header = document.createElement('div')
-    const courtSpan = document.createElement('span')
-    const coachSpan = document.createElement('span')
-    const teamSpan = document.createElement('span')
-
-    const detail = document.createElement('div')
-    const timeWrap = document.createElement('div')
-    const dateEl = document.createElement('div')
-    const div1 = document.createElement('div')
-    const timeEl = document.createElement('div')
-    const amount = document.createElement('div')
-    const close = document.createElement('div')
-
-    card.classList.add('booking-with-coach-confirm-card')
-    row.classList.add('book-card-2-row')
-    location.classList.add('book-card-2-row-row', 'location')
-    header.classList.add('book-card-2-row-row', 'header')
-    courtSpan.classList.add('court')
-    coachSpan.classList.add('coach')
-    teamSpan.classList.add('team')
-    detail.classList.add('book-card-2-row-row')
-    timeWrap.classList.add('book-card-2-row-date-time')
-    dateEl.classList.add('book-card-2-row-date')
-    div1.classList.add('book-card-2-row-divider')
-    timeEl.classList.add('book-card-2-row-time')
-    amount.classList.add('book-card-2-row-amount')
-    close.classList.add('book-card-2-row-close')
-
-    teamSpan.style.display = 'none'
-
-    card.dataset.slotKey = String(s.transRef || '')
-    card.dataset.totalAmount = String(intFrom(s.totalAmount))
-    card.dataset.transRef = String(s.transRef || '')
-
-    card.dataset.courtAmount = String(intFrom(s.courtAmount))
-    card.dataset.coachAmount = String(intFrom(s.coachAmount))
-
-    location.textContent = s.locName || ''
-    row.appendChild(location)
-
-    header.append('Court : ')
-    courtSpan.textContent = s.courtName || ''
-    row.appendChild(header)
-
-    const d = parseApiDate(s.bookingDate)
-    dateEl.textContent = isNaN(+d)
-      ? s.bookingDate || ''
-      : format(d, 'dd MMM yy', { locale: enUS })
-    div1.textContent = '|'
-    timeEl.textContent = s.timeName || ''
-
-    timeWrap.appendChild(dateEl)
-    timeWrap.appendChild(div1)
-    timeWrap.appendChild(timeEl)
-    detail.appendChild(timeWrap)
-
-    amount.textContent = fmtNumber(intFrom(s.totalAmount))
-    detail.appendChild(amount)
-
-    row.appendChild(detail)
-    row.appendChild(close)
-    card.appendChild(row)
-
-    if (s.coachName || s.coachNickName || s.coachType) {
-      const coachBox = document.createElement('div')
-      const coachHeader = document.createElement('div')
-      const coachRow = document.createElement('div')
-      const coachGap = document.createElement('div')
-      const coachName = document.createElement('div')
-      const coachClose = document.createElement('div')
-
-      coachBox.classList.add('booking-with-coach-confirm-select-list')
-      coachHeader.classList.add('booking-with-coach-confirm-coach-header')
-      coachHeader.textContent = 'Your Coach'
-      coachRow.classList.add('booking-with-coach-confirm-coach-row')
-      coachGap.classList.add('booking-with-coach-confirm-coach-gap')
-      coachName.classList.add('booking-with-coach-confirm-coach-name')
-      coachClose.classList.add('booking-with-coach-confirm-coach-close')
-
-      coachName.textContent = s.coachNickName || ''
-      coachRow.appendChild(coachGap)
-      coachRow.appendChild(coachName)
-      coachRow.appendChild(coachClose)
-
-      coachBox.appendChild(coachHeader)
-      coachBox.appendChild(coachRow)
-
-      coachSpan.textContent = ` & ${s.coachNickName}`
-      renderTeamIcons(teamSpan, s.coachType, 'team-icon')
-      teamSpan.style.display = 'inline-flex'
-
-      header.appendChild(courtSpan)
-      header.appendChild(coachSpan)
-      header.appendChild(teamSpan)
-
-      card.appendChild(coachBox)
-    }
+    const card = createBookingCard(s, {
+      classPrefix: 'booking-with-coach-confirm',
+    })
 
     listEl.appendChild(card)
   })
@@ -873,7 +688,7 @@ function renderSlotsToListWithCoach(listEl, slots) {
 
       if (ev.target.closest('.book-card-2-row-close')) {
         const transRef = card.dataset.transRef
-        await sendAPIToRemoveItem({ transRef, bookingCode: 'COURT' })
+        await cancelBookingItem({ transRef, bookingCode: 'COURT' })
         removeSlotByKey(transRef)
         card.remove()
         updateSummary()
@@ -882,7 +697,7 @@ function renderSlotsToListWithCoach(listEl, slots) {
 
       if (ev.target.closest('.booking-with-coach-confirm-coach-close')) {
         const transRef = card.dataset.transRef
-        await sendAPIToRemoveItem({ transRef, bookingCode: 'COACH' })
+        await cancelBookingItem({ transRef, bookingCode: 'COACH' })
         removeCoachBoxAndUpdate(card)
         return
       }
@@ -944,7 +759,7 @@ function wireSummaryButtons() {
     btnLater.addEventListener(
       'click',
       () => {
-        pushToHome()
+        goToHome()
       },
       { passive: true }
     )
@@ -966,28 +781,6 @@ function wireSummaryButtons() {
   }
 
   bottom.dataset.boundClick = '1'
-}
-
-async function sendAPIToRemoveItem({ transRef, bookingCode }) {
-  const accessToken = Cookie.getCookie({ key: 'accessToken' })
-  const service = new NetworkService()
-
-  let param
-  param = NetworkAPI.queryStringFromJson({
-    transRef: transRef,
-    bookingCode: bookingCode,
-  })
-
-  try {
-    const response = await service.postMethod({
-      api: NetworkAPI.sendCancelBooking + param,
-      header: { Authorization: `bearer ${accessToken}` },
-    })
-    console.log('Response:', response)
-  } catch (error) {
-    console.error('Login failed:', error)
-    pushToLogin()
-  }
 }
 
 function initConfirmBookingWithCoach() {
@@ -1024,18 +817,11 @@ async function confirmBooking(payload) {
     initConfirmBookingWithCoach()
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Send topup failed' })
   }
 }
 
 //--------------------------- Default Section ------------------------------//
-function pushToLogin() {
-  push({ route: '/login' })
-}
-function pushToHome() {
-  window.scrollTo(0, 0)
-  push({ route: '/' })
-}
 
 function showStep(step) {
   const bookingWithCoachSelectCoach = document.querySelector(
@@ -1053,7 +839,7 @@ function showStep(step) {
     bookingWithCoachSelectCoach.style.display = 'block'
     bookingWithCoachSelectTime.style.display = 'none'
     bookingWithCoachConfirm.style.display = 'none'
-    backBtn.onclick = pushToHome
+    backBtn.onclick = goToHome
   } else if (step === 2) {
     bookingWithCoachSelectCoach.style.display = 'none'
     bookingWithCoachSelectTime.style.display = 'block'
@@ -1063,7 +849,7 @@ function showStep(step) {
     bookingWithCoachSelectCoach.style.display = 'none'
     bookingWithCoachSelectTime.style.display = 'none'
     bookingWithCoachConfirm.style.display = 'block'
-    backBtn.onclick = pushToHome
+    backBtn.onclick = goToHome
   }
 }
 
@@ -1071,13 +857,12 @@ function clearCoachState() {
   selectedCoachMeta = null
   modalState.currentCoach = null
   coachSearchData = []
-  Object.keys(pagesByCoachId).forEach((k) => delete pagesByCoachId[k])
-  Object.keys(lastPageByCoachId).forEach((k) => delete lastPageByCoachId[k])
-  Object.keys(seenSlotsByCoachId).forEach((k) => delete seenSlotsByCoachId[k])
-  Object.keys(slotMapByCoachId).forEach((k) => delete slotMapByCoachId[k])
-  Object.keys(selectedSlotKeysByCoachId).forEach(
-    (k) => delete selectedSlotKeysByCoachId[k]
-  )
+  pagesByCoachId = {}
+  lastPageByCoachId = {}
+  seenSlotsByCoachId = {}
+  slotMapByCoachId = {}
+  coachMetaById = {}
+  selectedSlotKeysByCoachId = {}
   selectedSlots.length = 0
 
   const bottom = document.querySelector(

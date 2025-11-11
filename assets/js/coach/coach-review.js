@@ -1,11 +1,13 @@
 import NetworkAPI from '../api/networkapi.js'
 import NetworkService from '../api/networkservice.js'
-import { push } from '../util/router.js'
 import Cookie from '../util/cookie.js'
+import { handleApiError } from '../util/errorHandler.js'
+import { goToHome, goToLogin } from '../util/navigation.js'
+import { parseApiDate } from '../util/formatters.js'
 
 function setBackBtn() {
   const backBtn = document.querySelector('.appbar-back')
-  if (backBtn) backBtn.onclick = pushToHome
+  if (backBtn) backBtn.onclick = goToHome
 }
 
 function initCoachReview() {
@@ -24,23 +26,6 @@ function createEl(tag, className, text) {
   if (className) el.className = className
   if (text != null) el.textContent = text
   return el
-}
-
-function parseBookingDate(str) {
-  if (!str) return null
-  const iso = new Date(str)
-  if (!Number.isNaN(iso.getTime())) return iso
-  const [datePart] = String(str).split(' ')
-  const seg = datePart?.split('/')
-  if (seg?.length === 3) {
-    let d = parseInt(seg[0], 10)
-    let m = parseInt(seg[1], 10)
-    let y = parseInt(seg[2], 10)
-    if (y < 100) y += 2000
-    const dt = new Date(y, m - 1, d)
-    if (!Number.isNaN(dt.getTime())) return dt
-  }
-  return null
 }
 
 function formatDateDD_MMMM_YY(d) {
@@ -75,7 +60,7 @@ function renderCoachReviewList(items = []) {
   list.innerHTML = ''
 
   items.forEach((it) => {
-    const dt = parseBookingDate(it.bookingDate)
+    const dt = parseApiDate(it.bookingDate)
     const prettyDate = formatDateDD_MMMM_YY(dt)
     const durationText = (Number(it.timeHours) || 0) + 'hr.'
     const teamText = it.coachTeam || '@SMASH IT'
@@ -255,7 +240,7 @@ async function getCoachReviewList() {
     renderCoachReviewList(items)
     bindListEvents()
   } catch (error) {
-    pushToLogin()
+    handleApiError(error, { message: 'Get coach review list failed' })
   }
 }
 
@@ -274,15 +259,6 @@ async function sendCoachReview({ coachId, bookingDate, score, comment }) {
     console.error('Send review failed:', e)
     return false
   }
-}
-
-function pushToLogin() {
-  push({ route: '/login' })
-}
-
-function pushToHome() {
-  window.scrollTo(0, 0)
-  push({ route: '/' })
 }
 
 window.addEventListener('DOMContentLoaded', () => {})

@@ -2,9 +2,11 @@ import NetworkAPI from '../assets/js/api/networkapi.js'
 import NetworkService from '../assets/js/api/networkservice.js'
 import Cookie from '../assets/js/util/cookie.js'
 import { openCoachModal } from '../assets/js/util/modal/coach-modal.js'
+import { goToLogin } from '../assets/js/util/navigation.js'
 import { renderTeamIcons } from '../assets/js/util/renderIconCoach.js'
 import { push } from '../assets/js/util/router.js'
 import Storage from '../assets/js/util/storage.js'
+import { handleApiError } from '../assets/js/util/errorHandler.js'
 import { format } from 'date-fns'
 import { enUS } from 'date-fns/locale'
 
@@ -59,7 +61,7 @@ async function getprofile() {
     setTimeout(() => {}, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    push({ route: '/login' })
+    handleApiError(error, { message: 'Get profile failed' })
   }
 }
 
@@ -80,7 +82,7 @@ async function getCoachList() {
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    push({ route: '/login' })
+    handleApiError(error, { message: 'Get profile failed' })
   }
 }
 
@@ -120,7 +122,7 @@ async function getLocation() {
     }
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+     handleApiError(error, { message: 'Change location failed' })
   }
 }
 
@@ -141,7 +143,7 @@ async function getBookingUpcoming() {
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    push({ route: '/login' })
+    handleApiError(error, { message: 'Get profile failed' })
   }
 }
 
@@ -747,12 +749,8 @@ async function changelocation() {
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+     handleApiError(error, { message: 'Change location failed' })
   }
-}
-
-function pushToLogin() {
-  push({ route: '/login' })
 }
 
 window.addEventListener('DOMContentLoaded', async () => {})

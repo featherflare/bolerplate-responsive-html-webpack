@@ -9,6 +9,9 @@ import { setBackBTN } from './select.js'
 import { confirmBooking } from './confirm.js'
 import { renderTeamIcons } from '../util/renderIconCoach.js'
 import { openCoachModal } from '../util/modal/coach-modal.js'
+import { goToLogin } from '../util/navigation.js'
+import { intFrom, formatNumber } from '../util/formatters.js'
+import { handleApiError } from '../util/errorHandler.js'
 
 const selectedSlotsWithCoach = []
 
@@ -90,24 +93,6 @@ function initSearchBooking() {
   updateSummary()
 }
 
-function intFrom(val) {
-  if (val == null) return 0
-  const s = String(val).trim()
-  if (!s) return 0
-  const head = s.split('.')[0].replace(/[^\d]/g, '')
-  return head ? parseInt(head, 10) : 0
-}
-function fmtPerHour(intAmount) {
-  return `${intAmount} Bth./Hr`
-}
-function fmtNumber(n) {
-  try {
-    return new Intl.NumberFormat('en-US').format(Number(n) || 0)
-  } catch {
-    return String(n)
-  }
-}
-
 function updateSummary() {
   const bottom = document.querySelector('.booking-select-coach-bottom')
   if (!bottom) return
@@ -119,7 +104,7 @@ function updateSummary() {
     total += base + coach
   })
   const amountEl = bottom.querySelector('.booking-select-coach-amount')
-  if (amountEl) amountEl.textContent = fmtNumber(total)
+  if (amountEl) amountEl.textContent = formatNumber(total)
 
   const texts = bottom.querySelectorAll('.booking-select-coach-text')
   if (texts[0]) texts[0].textContent = `${cards.length} bookings`
@@ -392,10 +377,6 @@ function clearAllEventListeners() {
   bookingCourt?.replaceWith(bookingCourt.cloneNode(true))
 }
 
-function pushToLogin() {
-  push({ route: '/login' })
-}
-
 function pushToHome() {
   window.scrollTo(0, 0)
   selectedDates = []
@@ -426,7 +407,7 @@ function getCoachDetail(selectedSlots) {
       initSearchBooking()
     } catch (error) {
       console.error('Login failed:', error)
-      pushToLogin()
+      handleApiError(error, { message: 'Get coach available failed' })
     }
   })
 }

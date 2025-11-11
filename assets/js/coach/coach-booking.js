@@ -16,6 +16,10 @@ import {
   startOfDay,
 } from 'date-fns'
 import { th, enUS } from 'date-fns/locale'
+import { goToHome } from '../util/navigation.js'
+import { cancelBookingItem } from '../util/cancleBooking.js'
+import { intFrom, formatNumber } from '../util/formatters.js'
+import { handleApiError } from '../util/errorHandler.js'
 
 console.log('test')
 
@@ -123,7 +127,7 @@ async function loadProfile() {
     await loadCoachProfile(Storage.profileData.coachId)
   } catch (error) {
     console.error('Load profile failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Load profile failed' })
   }
 }
 
@@ -146,7 +150,7 @@ async function loadCoachProfile(coachId) {
     renderCourtCheckboxes()
   } catch (error) {
     console.error('Load coach profile failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Load profile failed' })
   }
 }
 
@@ -1062,7 +1066,7 @@ async function searchBookingData(
     initSearchBookingSuggest()
   } catch (error) {
     console.error('Search failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Load profile failed' })
   }
 }
 
@@ -1269,21 +1273,6 @@ function initSearchBookingSuggest() {
 }
 
 // ------------------------ Step 1 List (render/select/close) ------------------------ //
-function intFrom(val) {
-  if (val == null) return 0
-  const s = String(val).trim()
-  if (!s) return 0
-  const head = s.split('.')[0].replace(/[^\d]/g, '')
-  return head ? parseInt(head, 10) : 0
-}
-function fmtNumber(n) {
-  try {
-    return new Intl.NumberFormat('en-US').format(Number(n) || 0)
-  } catch {
-    return String(n)
-  }
-}
-
 function getCoachNickFromState() {
   return (
     coachState?.profile?.coachNickName || coachState?.profile?.coachName || ''
@@ -1443,7 +1432,7 @@ function renderSelectedIntoBookingList(listEl, slots, { append = false } = {}) {
     timeWrap.appendChild(timeEl)
     detail.appendChild(timeWrap)
 
-    amountEl.textContent = fmtNumber(baseAmount)
+    amountEl.textContent = formatNumber(baseAmount)
     detail.appendChild(amountEl)
 
     row.appendChild(detail)
@@ -1597,7 +1586,7 @@ async function confirmBooking(payload) {
     })
   } catch (error) {
     console.error('Confirm booking failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Load profile failed' })
   }
 }
 
@@ -1708,7 +1697,7 @@ function renderSummaryListStep4(listEl, items) {
     timeWrap.appendChild(timeEl)
     detail.appendChild(timeWrap)
 
-    amount.textContent = fmtNumber(intFrom(s.totalAmount))
+    amount.textContent = formatNumber(intFrom(s.totalAmount))
     detail.appendChild(amount)
 
     row.appendChild(detail)
@@ -1777,29 +1766,6 @@ function removeSlotByKeyFromSummary(slotKey) {
   return false
 }
 
-async function sendAPIToRemoveItem({ transRef, bookingCode }) {
-  const accessToken = Cookie.getCookie({ key: 'accessToken' })
-  const service = new NetworkService()
-
-  const param = NetworkAPI.queryStringFromJson({
-    transRef: transRef,
-    bookingCode: bookingCode,
-  })
-
-  try {
-    const response = await service.postMethod({
-      api: NetworkAPI.sendCancelBooking + param,
-      header: { Authorization: `bearer ${accessToken}` },
-    })
-    console.log('Response:', response)
-    return { ok: true, response }
-  } catch (error) {
-    console.error('Login failed:', error)
-    pushToLogin()
-    return { ok: false, error }
-  }
-}
-
 function wireSummaryInteractionsStep4() {
   const listEl = document.querySelector('.coach-booking-summary-list')
   const bottom = document.querySelector('.coach-booking-summary-bottom')
@@ -1817,7 +1783,7 @@ function wireSummaryInteractionsStep4() {
           const transRef = card.dataset.transRef
           let ok = true
           if (transRef) {
-            const result = await sendAPIToRemoveItem({
+            const result = await cancelBookingItem({
               transRef,
               bookingCode: 'COURT',
             })
@@ -1883,7 +1849,7 @@ function updateSummaryStep4() {
   })
 
   const amountEl = bottom.querySelector('.coach-booking-summary-amount')
-  if (amountEl) amountEl.textContent = fmtNumber(total)
+  if (amountEl) amountEl.textContent = formatNumber(total)
 
   const texts = bottom.querySelectorAll('.coach-booking-summary-text')
   if (texts[0]) texts[0].textContent = `${selectedCards.length} bookings`
@@ -1994,7 +1960,7 @@ function showStep(step) {
     coachBookingBookUser.style.display = 'none'
     coachBookingBookSuggest.style.display = 'none'
     coachBookingSummaryBook.style.display = 'none'
-    if (backBtn) backBtn.onclick = pushToHome
+    if (backBtn) backBtn.onclick = goToHome
     if (!preserveStep1OnReturn) {
       clearBookingList()
     }
@@ -2026,7 +1992,7 @@ function showStep(step) {
     coachBookingBookUser.style.display = 'none'
     coachBookingBookSuggest.style.display = 'none'
     coachBookingSummaryBook.style.display = 'block'
-    if (backBtn) backBtn.onclick = pushToHome
+    if (backBtn) backBtn.onclick = goToHome
   }
 }
 
@@ -2040,14 +2006,6 @@ function setBackBtn(step) {
   } else {
     showStep(4)
   }
-}
-
-function pushToLogin() {
-  push({ route: '/login' })
-}
-function pushToHome() {
-  window.scrollTo(0, 0)
-  push({ route: '/' })
 }
 
 window.addEventListener('DOMContentLoaded', () => {})

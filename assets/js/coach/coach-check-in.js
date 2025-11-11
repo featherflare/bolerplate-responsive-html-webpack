@@ -4,6 +4,9 @@ import NetworkService from '../api/networkservice.js'
 import { push } from '../util/router.js'
 import Cookie from '../util/cookie.js'
 import Storage from '../util/storage.js'
+import { goToHome } from '../util/navigation.js'
+import { handleApiError } from '../util/errorHandler.js'
+import { parseApiDate } from '../util/formatters.js'
 
 const GEO_OK = 'coach_geo_ok'
 const GEO_LAT = 'coach_geo_lat'
@@ -12,7 +15,7 @@ let geoState = { ok: false, lat: null, lng: null }
 
 function setBackBtn() {
   const backBtn = document.querySelector('.appbar-back')
-  if (backBtn) backBtn.onclick = pushToHome
+  if (backBtn) backBtn.onclick = goToHome
 }
 
 function initCoachCheckIn() {
@@ -26,23 +29,6 @@ function createEl(tag, className, text) {
   if (className) el.className = className
   if (text != null) el.textContent = text
   return el
-}
-
-function parseBookingDate(str) {
-  if (!str) return null
-  const iso = new Date(str)
-  if (!Number.isNaN(iso.getTime())) return iso
-  const [datePart] = String(str).split(' ')
-  const seg = datePart?.split('/')
-  if (seg?.length === 3) {
-    let d = parseInt(seg[0], 10)
-    let m = parseInt(seg[1], 10)
-    let y = parseInt(seg[2], 10)
-    if (y < 100) y += 2000
-    const dt = new Date(y, m - 1, d)
-    if (!Number.isNaN(dt.getTime())) return dt
-  }
-  return null
 }
 
 function formatDateDD_MMM_YY(d) {
@@ -83,7 +69,7 @@ function renderCheckInList(data) {
 function makeCard(item, { variant }) {
   const court = item.courtName || ''
   const nick = item.coachNickName || ''
-  const date = formatDateDD_MMM_YY(parseBookingDate(item.bookingDate))
+  const date = formatDateDD_MMM_YY(parseApiDate(item.bookingDate))
   const time = item.timeName || ''
   const amt = Number(item.totalAmount || 0)
 
@@ -200,7 +186,7 @@ async function loadProfile() {
     })
     await loadCheckInList()
   } catch (error) {
-    pushToLogin()
+    pushToLoginWithGeoClear()
   }
 }
 
@@ -220,7 +206,7 @@ async function loadCheckInList() {
 
     renderCheckInList(response || {})
   } catch (error) {
-    pushToLogin()
+    pushToLoginWithGeoClear()
   }
 }
 
@@ -307,14 +293,9 @@ async function ensureGeoPermission(forceAsk = false) {
   }
 }
 
-function pushToLogin() {
+function pushToLoginWithGeoClear() {
   saveGeoToStorage(false)
-  push({ route: '/login' })
-}
-
-function pushToHome() {
-  window.scrollTo(0, 0)
-  push({ route: '/' })
+  handleApiError(error, { message: 'Load profile failed' })
 }
 
 window.addEventListener('DOMContentLoaded', () => {})

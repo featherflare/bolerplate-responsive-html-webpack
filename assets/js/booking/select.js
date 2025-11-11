@@ -7,6 +7,7 @@ import { initBooking } from './booking.js'
 import { format } from 'date-fns'
 import { enUS } from 'date-fns/locale'
 import { getCoachDetail } from './select-coach.js'
+import { handleApiError } from '../util/errorHandler.js'
 
 let searchData
 let lastSearchParams = { date: null, courtId: null, timeId: null, limit: 20 }
@@ -485,27 +486,8 @@ async function searchBookingData(
     initSearchBooking()
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Send topup failed' })
   }
-
-  //   try {
-  //     const response = await service.postMethod({
-  //       api: NetworkAPI.getBookingRecommendation,
-  //       header: { Authorization: `bearer ${accessToken}` },
-  //       body: {
-  //         date: date.length > 0 ? date : null,
-  //         courtId: courtId.length > 0 ? courtId : null,
-  //         timeId: timeId.length > 0 ? timeId : null,
-  //         locId: locId,
-  //       },
-  //     })
-  //     console.log('Response:', response)
-
-  //     recommendData = response
-  //   } catch (error) {
-  //     console.error('Login failed:', error)
-  //     // pushToLogin()
-  //   }
 }
 
 async function fetchBookingPageForLoc(locId, page) {
@@ -532,10 +514,6 @@ async function fetchBookingPageForLoc(locId, page) {
     ? res.find((r) => r.locId === locId) || res[0]
     : res
   return data
-}
-
-function pushToLogin() {
-  push({ route: '/login' })
 }
 
 function pushToHome() {

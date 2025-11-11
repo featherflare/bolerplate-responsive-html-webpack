@@ -16,6 +16,7 @@ import Storage from '../util/storage.js'
 import { push } from '../util/router.js'
 import Cookie from '../util/cookie.js'
 import Alert from '../util/alert.js'
+import { goToHome, goToLogin } from '../util/navigation.js'
 
 // Locale & State
 const localeMap = { th, en: enUS }
@@ -161,8 +162,7 @@ function renderYear() {
 }
 
 function installRequiredValidation() {
-  const form = document.querySelector('form')
-  if (!form) return
+  if (!form) return () => true
 
   const requiredBoxes = [...form.querySelectorAll('.input-box.require')]
 
@@ -264,8 +264,7 @@ function installRequiredValidation() {
     return ok
   }
 
-  // expose ไว้เรียกตอน submit
-  window.__validateRequiredAndShow = validateAllAndShowMessages
+  return validateAllAndShowMessages
 }
 
 async function initRegister() {
@@ -281,6 +280,7 @@ async function initRegister() {
   )
   const mobilenumberInput = document.getElementById('mobilenumber')
   const form = document.querySelector('form')
+  const validateForm = installRequiredValidation(form)
   const backBtn = document.querySelector('.back-btn')
 
   const urlParams = new URLSearchParams(window.location.search)
@@ -357,16 +357,13 @@ async function initRegister() {
   })
 
   backBtn.addEventListener('click', () => {
-    pushToLogin()
+    goToLogin()
   })
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault()
 
-    const ok =
-      (window.__validateRequiredAndShow &&
-        window.__validateRequiredAndShow()) ??
-      true
+    const ok = validateForm()
     if (!ok) return
 
     const formData = new FormData(form)
@@ -405,7 +402,7 @@ async function initRegister() {
 
         if (!response.error) {
           console.log(response.data)
-          pushToHome()
+          goToHome()
         } else {
           const alert = new Alert()
           alert.setError({ header: 'Error Topic', desc: response.message })
@@ -434,15 +431,6 @@ async function initRegister() {
   })
 
   render()
-}
-
-function pushToHome() {
-  window.scrollTo(0, 0)
-  push({ route: '/' })
-}
-
-function pushToLogin() {
-  push({ route: '/login' })
 }
 
 window.addEventListener('DOMContentLoaded', async () => {

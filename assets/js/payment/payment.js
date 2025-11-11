@@ -1,10 +1,11 @@
-import { push } from '../util/router.js'
 import NetworkAPI from '../api/networkapi.js'
 import NetworkService from '../api/networkservice.js'
 import Cookie from '../util/cookie.js'
 import Storage from '../util/storage.js'
-import { currencyConvert, formatThaiDateTime } from '../util/math.js'
 import SnapQRImage from '../util/snapQrImg.js'
+import { goToHome } from '../util/navigation.js'
+import { handleApiError } from '../util/errorHandler.js'
+import { formatNumber, formatThaiDateTime } from '../util/formatters.js'
 
 let selectBox = 'QR'
 let transRef
@@ -27,46 +28,45 @@ function initPayment({ paymentMethod, transDetail }) {
   paymentmethod.style.display = 'flex'
   paymentQR.style.display = 'none'
 
-  backBtn.addEventListener('click', pushToHome)
+  const newBackBtn = backBtn.cloneNode(true)
+  backBtn.parentNode.replaceChild(newBackBtn, backBtn)
+  newBackBtn.addEventListener('click', goToHome)
 
-  paymentMethodType.innerHTML = ''
   paymentMethodCardText.innerHTML =
     transDetail.data.description + ' : ' + transDetail.data.totalTrans
-  paymentMethodCardAmount.innerHTML = currencyConvert(
-    transDetail.data.totalAmount
+  paymentMethodCardAmount.innerHTML = formatNumber(
+    transDetail.data.amount ?? transDetail.data.totalAmount
   )
-  paymentMethod.forEach((pack) => {
-    paymentMethodType.innerHTML += `<div class="payment-method-type-box ${pack.name == selectBox ? 'selected' : ''}" data-id="${pack.name}">
+
+  const paymentMethodsHTML = paymentMethod
+    .map(
+      (
+        pack
+      ) => `<div class="payment-method-type-box ${pack.name == selectBox ? 'selected' : ''}" data-id="${pack.name}">
                 <div class="payment-method-type-box-row">
                   <div class="payment-method-type-box-title"></div>
                   <div class="payment-method-type-box-icon">
                   ${pack.icon}</div>
                 </div>
                 <div class="payment-method-type-box-amount">${pack.name}</div>
-              </div>
-              `
-  })
+              </div>`
+    )
+    .join('')
+  paymentMethodType.innerHTML = paymentMethodsHTML
 
-  const paymentMethodTypeBoxs = document.querySelectorAll(
-    '.payment-method-type-box'
-  )
-
-  paymentMethodTypeBoxs.forEach((typeBox) => {
-    function handleClick(e) {
-      selectBox = typeBox.getAttribute('data-id')
-      selectedPackage(e)
-    }
-    typeBox.removeEventListener('click', handleClick)
-
-    typeBox.addEventListener('click', handleClick)
+  paymentMethodType.addEventListener('click', (e) => {
+    const typeBox = e.target.closest('.payment-method-type-box')
+    if (!typeBox) return
+    selectBox = typeBox.getAttribute('data-id')
+    selectedPackage()
   })
 
   paymentMethodBTN.addEventListener('click', () => {
     console.log(transRef)
-    console.log(transDetail.data.totalAmount)
+    console.log(transDetail.data.amount)
     console.log(selectBox)
     sendPaymentGen({
-      amount: transDetail.data.totalAmount,
+      amount: transDetail.data.amount ?? transDetail.data.totalAmount,
       payRef: paymentRef ?? transDetail.data.paymentRef,
     })
   })
@@ -75,7 +75,9 @@ function initPayment({ paymentMethod, transDetail }) {
 function initQRGen({ qrData }) {
   const backBtn = document.querySelector('.appbar-back')
 
-  backBtn.addEventListener('click', pushToHome)
+  const newBackBtn = backBtn.cloneNode(true)
+  backBtn.parentNode.replaceChild(newBackBtn, backBtn)
+  newBackBtn.addEventListener('click', goToHome)
 
   const paymentmethod = document.querySelector('.payment-method')
   const paymentQR = document.querySelector('.payment-QR')
@@ -92,24 +94,22 @@ function initQRGen({ qrData }) {
 
   paymentQRimg.style.backgroundImage = `url('data:image/png;base64,${qrData.qrImage}')`
   paymentQRheader.innerHTML = `${qrData.payto}`
-  paymentQRamount.innerHTML = `${currencyConvert(qrData.amount)} บาท`
+  paymentQRamount.innerHTML = `${formatNumber(qrData.amount)} บาท`
   paymentQRexpireSpan.innerHTML = `${formatThaiDateTime({ input: qrData.expireDate })}`
 
   paymentQRBtn.addEventListener('click', () => {
-    const snapImg = new SnapQRImage({
+    new SnapQRImage({
       qrImg: `data:image/png;base64,${qrData.qrImage}`,
-      amount: `${currencyConvert(qrData.amount)} บาท`,
+      amount: `${formatNumber(qrData.amount)} บาท`,
       expireTime: `คิวอาร์นี้มีอายุถึง ${formatThaiDateTime({ input: qrData.expireDate })}`,
       payTo: `${qrData.payto}`,
       bgColor: `${qrData.bgColor ?? '#10183f'}`,
       header: `${qrData.header ?? '/assets/images/appicon.svg'}`,
     })
-
-    snapImg
   })
 }
 
-function selectedPackage(e) {
+function selectedPackage() {
   const paymentMethodTypeBoxs = document.querySelectorAll(
     '.payment-method-type-box'
   )
@@ -138,8 +138,8 @@ async function loadPaymentMethod() {
       loadPaymentDetail({ paymentMethod: response })
     }, 0)
   } catch (error) {
-    console.error('Login failed:', error)
-    pushToLogin()
+    console.error('Load payment status failed:', error)
+    handleApiError(error, { message: 'Load payment status failed' })
   }
 }
 
@@ -158,20 +158,51 @@ async function loadPaymentDetail({ paymentMethod }) {
   )
   paymentRef = params.get('paymentRef')
 
-  try {
-    const response = await service.postMethod({
-      api: NetworkAPI.getPaymentDetail,
-      header: { Authorization: `bearer ${accessToken}` },
-      body: { transRef: transRef, mobileNo: Storage.profileData.mobile },
-    })
-    console.log('Response:', response)
+  console.log(transRef)
+  console.log(paymentRef)
 
-    setTimeout(async () => {
-      initPayment({ paymentMethod: paymentMethod, transDetail: response })
-    }, 0)
-  } catch (error) {
-    console.error('Login failed:', error)
-    pushToLogin()
+  window.history.replaceState({}, document.title, window.location.pathname)
+  if (paymentRef) {
+    try {
+      const response = await service.postMethod({
+        api: NetworkAPI.getPaymentStatus,
+        header: { Authorization: `bearer ${accessToken}` },
+        body: { paymentRef: paymentRef },
+      })
+      console.log('Response:', response)
+
+      selectBox = response.data.paymentType
+      response.data.transRef.forEach((trans) => {
+        transRef.push(trans.transRef)
+      })
+      console.log(transRef)
+
+      setTimeout(async () => {
+        initPayment({ paymentMethod: paymentMethod, transDetail: response })
+        sendPaymentGen({
+          amount: response.data.amount,
+          payRef: paymentRef ?? response.data.paymentRef,
+        })
+      }, 0)
+    } catch (error) {
+      console.error('Generate payment failed:', error)
+      handleApiError(error, { message: 'Generate payment failed' })
+    }
+  } else {
+    try {
+      const response = await service.postMethod({
+        api: NetworkAPI.getPaymentDetail,
+        header: { Authorization: `bearer ${accessToken}` },
+        body: { transRef: transRef, mobileNo: Storage.profileData.mobile },
+      })
+      console.log('Response:', response)
+
+      setTimeout(async () => {
+        initPayment({ paymentMethod: paymentMethod, transDetail: response })
+      }, 0)
+    } catch (error) {
+      handleApiError(error, { message: 'Load payment method failed' })
+    }
   }
 }
 
@@ -206,7 +237,8 @@ async function sendPaymentGen({ amount, payRef }) {
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    // pushToLogin()
+    //
+    handleApiError(error, { message: 'Load payment method failed' })
   }
 }
 
@@ -235,17 +267,9 @@ async function testupdatepayment() {
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    // pushToLogin()
+
+    handleApiError(error, { message: 'Load payment method failed' })
   }
-}
-
-function pushToHome() {
-  window.scrollTo(0, 0)
-  push({ route: '/' })
-}
-
-function pushToLogin() {
-  push({ route: '/login' })
 }
 
 export default loadPaymentMethod

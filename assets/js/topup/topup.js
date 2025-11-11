@@ -2,10 +2,11 @@ import { push } from '../util/router.js'
 import NetworkAPI from '../api/networkapi.js'
 import NetworkService from '../api/networkservice.js'
 import Cookie from '../util/cookie.js'
-import { currencyConvert } from '../util/math.js'
 import Storage from '../util/storage.js'
 import { format } from 'date-fns'
 import { enUS } from 'date-fns/locale'
+import { goToHome } from '../util/navigation.js'
+import { handleApiError } from '../util/errorHandler.js'
 
 let selectBox = 'P0'
 let amountTopup = 0
@@ -26,47 +27,42 @@ function initTopup({ topupPackage }) {
   topupSelect.style.display = 'flex'
   topupSum.style.display = 'none'
 
-  backBtn.removeEventListener('click', initSelect)
-  backBtn.addEventListener('click', pushToHome)
+  const newBackBtn = backBtn.cloneNode(true)
+  backBtn.parentNode.replaceChild(newBackBtn, backBtn)
+  newBackBtn.addEventListener('click', goToHome)
 
-  topupSelectType.innerHTML = ''
-  topupPackage.forEach((pack) => {
-    let amount = pack.desc.replace('Baht', '')
-    topupSelectType.innerHTML += `<div class="topup-select-type-box ${pack.code == selectBox ? 'selected' : ''}" data-id="${pack.code}">
+  const packageHTML = topupPackage
+    .map((pack) => {
+      const amount = pack.desc.replace('Baht', '')
+      return `<div class="topup-select-type-box ${pack.code == selectBox ? 'selected' : ''}" data-id="${pack.code}">
                 <div class="topup-select-type-box-row">
                   <div class="topup-select-type-box-title">${pack.name}</div>
                   <div class="topup-select-type-box-icon"></div>
                 </div>
                 <div class="topup-select-type-box-amount">${amount}</div>
-              </div>
-              `
-  })
+              </div>`
+    })
+    .join('')
+  topupSelectType.innerHTML = packageHTML
 
-  const topupSelectTypeBoxs = document.querySelectorAll(
-    '.topup-select-type-box'
-  )
+  topupSelectType.addEventListener('click', (e) => {
+    const typeBox = e.target.closest('.topup-select-type-box')
+    if (!typeBox) return
 
-  topupSelectTypeBoxs.forEach((typeBox) => {
-    function handleClick(e) {
-      const code = typeBox.getAttribute('data-id')
-      selectBox = code
+    const code = typeBox.getAttribute('data-id')
+    selectBox = code
 
-      const currentPack = topupPackage.find((p) => p.code === code)
+    const currentPack = topupPackage.find((p) => p.code === code)
 
-      if (rememberedAmounts[code] != null) {
-        amountTopup = rememberedAmounts[code]
-      } else if (code !== 'P0') {
-        amountTopup = parsePackAmount(currentPack)
-        rememberedAmounts[code] = amountTopup
-      } else {
-        amountTopup = rememberedAmounts['P0'] ?? amountTopup ?? 0
-      }
-
-      selectedPackage()
+    if (rememberedAmounts[code] != null) {
+      amountTopup = rememberedAmounts[code]
+    } else if (code !== 'P0') {
+      amountTopup = parsePackAmount(currentPack)
+      rememberedAmounts[code] = amountTopup
+    } else {
+      amountTopup = rememberedAmounts['P0'] ?? amountTopup ?? 0
     }
-    typeBox.removeEventListener('click', handleClick)
-
-    typeBox.addEventListener('click', handleClick)
+    selectedPackage()
   })
 
   const topupSelectAddBox = document.querySelectorAll('.topup-select-add-box')
@@ -108,15 +104,17 @@ function initSummary(pack) {
 
   console.log(pack)
   headerSpan.innerText = pack.name
-  topupSumBodyAmount.innerText = currencyConvert(amountTopup) + ' B.'
+  topupSumBodyAmount.innerText = formatNumber(amountTopup) + ' B.'
   topupSumBodyWalletAmount.innerText = myWalletTotal
   topupSumBodyDate.innerText = format(new Date(), 'dd MMMM yy', {
     locale: enUS,
   })
   topupSumBodyTime.innerText = format(new Date(), 'HH.mm', { locale: enUS })
 
-  backBtn.removeEventListener('click', pushToHome)
-  backBtn.addEventListener('click', initSelect)
+  backBtn.removeEventListener('click', goToHome)
+  const newBackBtn = backBtn.cloneNode(true)
+  backBtn.parentNode.replaceChild(newBackBtn, backBtn)
+  newBackBtn.addEventListener('click', initSelect)
 
   const topupSumBtn = document.querySelector('.topup-sum-btn')
   topupSumBtn.addEventListener('click', () => {
@@ -143,7 +141,8 @@ async function sendTopup() {
     push({ route: `/payment?transaction=${response.data.transRef}` })
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+
+    handleApiError(error, { message: 'Send topup failed' })
   }
 }
 
@@ -164,14 +163,15 @@ function initSelect() {
   )
   if (inputField) inputField.value = '+000'
   if (topupSelectCardAmount) topupSelectCardAmount.innerHTML = '0'
-  myWalletTotal = currencyConvert(
+  myWalletTotal = formatNumber(
     parseInt(
       (Storage?.profileData?.walletBalance || '0').toString().split('.')[0]
     ) || 0
   )
 
-  backBtn.removeEventListener('click', initSelect)
-  backBtn.addEventListener('click', pushToHome)
+  const newBackBtn = backBtn.cloneNode(true)
+  backBtn.parentNode.replaceChild(newBackBtn, backBtn)
+  newBackBtn.addEventListener('click', goToHome)
 }
 
 function addAmount(selectAmount) {
@@ -184,7 +184,7 @@ function addAmount(selectAmount) {
   const topupSelectCardAmount = document.querySelector(
     '.topup-select-card-amount'
   )
-  const currency = currencyConvert(amountTopup)
+  const currency = formatNumber(amountTopup)
 
   if (inputField) inputField.value = `+${currency}`
   if (topupSelectCardAmount) topupSelectCardAmount.innerHTML = currency
@@ -193,10 +193,10 @@ function addAmount(selectAmount) {
     parseInt(
       (Storage?.profileData?.walletBalance || '0').toString().split('.')[0]
     ) || 0
-  myWalletTotal = currencyConvert(myWallet + amountTopup)
+  myWalletTotal = formatNumber(myWallet + amountTopup)
 }
 
-function selectedPackage(e) {
+function selectedPackage() {
   const topupSelectTypeBoxs = document.querySelectorAll(
     '.topup-select-type-box'
   )
@@ -225,7 +225,7 @@ function checkedPackageType() {
     topupSelectAdd.style.display = 'none'
   }
 
-  const currency = currencyConvert(amountTopup)
+  const currency = formatNumber(amountTopup)
   if (inputField) inputField.value = `+${currency}`
   if (topupSelectCardAmount) topupSelectCardAmount.innerHTML = currency
 
@@ -233,7 +233,7 @@ function checkedPackageType() {
     parseInt(
       (Storage?.profileData?.walletBalance || '0').toString().split('.')[0]
     ) || 0
-  myWalletTotal = currencyConvert(myWallet + amountTopup)
+  myWalletTotal = formatNumber(myWallet + amountTopup)
 }
 
 async function getprofile() {
@@ -279,8 +279,7 @@ async function getprofile() {
 
     setTimeout(() => {}, 0)
   } catch (error) {
-    console.error('Login failed:', error)
-    push({ route: '/login' })
+    handleApiError(error, { message: 'Send topup failed' })
   }
 }
 
@@ -303,17 +302,8 @@ async function loadPackage() {
     }, 0)
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Load package failed' })
   }
-}
-
-function pushToHome() {
-  window.scrollTo(0, 0)
-  push({ route: '/' })
-}
-
-function pushToLogin() {
-  push({ route: '/login' })
 }
 
 // window.addEventListener('DOMContentLoaded', async () => {

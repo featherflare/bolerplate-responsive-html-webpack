@@ -3,10 +3,13 @@ import NetworkService from '../api/networkservice.js'
 import Storage from '../util/storage.js'
 import { push } from '../util/router.js'
 import Cookie from '../util/cookie.js'
-import { format } from 'date-fns'
 import { th, enUS } from 'date-fns/locale'
-import { renderTeamIcons } from '../util/renderIconCoach.js'
 import Alert from '../util/alert.js'
+import { goToHome } from '../util/navigation.js'
+import { createBookingCard } from '../util/bookingCard.js'
+import { cancelBookingItem } from '../util/cancleBooking.js'
+import { intFrom, formatNumber } from '../util/formatters.js'
+import { handleApiError } from '../util/errorHandler.js'
 
 const localeMap = { th, en: enUS }
 
@@ -31,24 +34,7 @@ function setBackHome() {
   const newBtn = oldBtn.cloneNode(true)
   oldBtn.replaceWith(newBtn)
 
-  newBtn.onclick = pushToHome
-}
-
-function intFrom(val) {
-  if (val == null) return 0
-  const s = String(val).trim()
-  if (!s) return 0
-  // ตัดทุกอย่างหลังจุด
-  const head = s.split('.')[0].replace(/[^\d]/g, '')
-  return head ? parseInt(head, 10) : 0
-}
-
-function fmtNumber(n) {
-  try {
-    return new Intl.NumberFormat('en-US').format(Number(n) || 0)
-  } catch {
-    return String(n)
-  }
+  newBtn.onclick = goToHome
 }
 
 function updateSummary() {
@@ -62,7 +48,7 @@ function updateSummary() {
   })
 
   const amountEl = bottom.querySelector('.booking-summary-amount')
-  if (amountEl) amountEl.textContent = fmtNumber(total)
+  if (amountEl) amountEl.textContent = formatNumber(total)
 
   const texts = bottom.querySelectorAll('.booking-summary-text')
 
@@ -116,7 +102,7 @@ function removeCoachBoxAndUpdate(card) {
   card.dataset.totalAmount = String(newTotal)
 
   const amountEl = card.querySelector('.book-card-2-row-amount')
-  if (amountEl) amountEl.textContent = fmtNumber(newTotal)
+  if (amountEl) amountEl.textContent = formatNumber(newTotal)
 
   updateSummary()
 }
@@ -124,116 +110,10 @@ function removeCoachBoxAndUpdate(card) {
 function renderSlotsToListWithCoach(listEl, slots) {
   listEl.innerHTML = ''
 
-  function stripCoachPrefix(name = '') {
-    return String(name)
-      .replace(/^\s*(coach|โค้ช)\s*\.?\s*/i, '')
-      .trim()
-  }
-
   slots.forEach((s, slotIdx) => {
-    console.log(s)
-    const card = document.createElement('div')
-    const row = document.createElement('div')
-    const location = document.createElement('div')
-    const header = document.createElement('div')
-    const courtSpan = document.createElement('span')
-    const coachSpan = document.createElement('span')
-    const teamSpan = document.createElement('span')
-
-    const detail = document.createElement('div')
-    const timeWrap = document.createElement('div')
-    const dateEl = document.createElement('div')
-    const div1 = document.createElement('div')
-    const timeEl = document.createElement('div')
-    const amount = document.createElement('div')
-    const close = document.createElement('div')
-
-    card.classList.add('booking-summary-card')
-    row.classList.add('book-card-2-row')
-    location.classList.add('book-card-2-row-row', 'location')
-    header.classList.add('book-card-2-row-row', 'header')
-    courtSpan.classList.add('court')
-    coachSpan.classList.add('coach')
-    teamSpan.classList.add('team')
-    detail.classList.add('book-card-2-row-row')
-    timeWrap.classList.add('book-card-2-row-date-time')
-    dateEl.classList.add('book-card-2-row-date')
-    div1.classList.add('book-card-2-row-divider')
-    timeEl.classList.add('book-card-2-row-time')
-    amount.classList.add('book-card-2-row-amount')
-    close.classList.add('book-card-2-row-close')
-
-    teamSpan.style.display = 'none'
-
-    card.dataset.slotKey = String(s.transRef || '')
-    card.dataset.totalAmount = String(intFrom(s.totalAmount))
-    card.dataset.transRef = String(s.transRef || '')
-
-    card.dataset.courtAmount = String(intFrom(s.courtAmount))
-    card.dataset.coachAmount = String(intFrom(s.coachAmount))
-
-    location.textContent = s.locName || ''
-    row.appendChild(location)
-
-    header.append('Court : ')
-    courtSpan.textContent = s.courtName || ''
-    row.appendChild(header)
-
-    try {
-      dateEl.textContent = format(parseApiDate(s.bookingDate), 'dd MMM yy', {
-        locale: enUS,
-      })
-    } catch {
-      dateEl.textContent = s.bookingDate || ''
-    }
-    div1.textContent = '|'
-    timeEl.textContent = s.timeName || ''
-
-    timeWrap.appendChild(dateEl)
-    timeWrap.appendChild(div1)
-    timeWrap.appendChild(timeEl)
-    detail.appendChild(timeWrap)
-
-    amount.textContent = fmtNumber(intFrom(s.totalAmount))
-    detail.appendChild(amount)
-
-    row.appendChild(detail)
-    row.appendChild(close)
-    card.appendChild(row)
-
-    if (s.coachName || s.coachNickName || s.coachType) {
-      const coachBox = document.createElement('div')
-      const coachHeader = document.createElement('div')
-      const coachRow = document.createElement('div')
-      const coachGap = document.createElement('div')
-      const coachName = document.createElement('div')
-      const coachClose = document.createElement('div')
-
-      coachBox.classList.add('booking-summary-select-list')
-      coachHeader.classList.add('booking-summary-coach-header')
-      coachHeader.textContent = 'Your Coach'
-      coachRow.classList.add('booking-summary-coach-row')
-      coachGap.classList.add('booking-summary-coach-gap')
-      coachName.classList.add('booking-summary-coach-name')
-      coachClose.classList.add('booking-summary-coach-close')
-
-      coachName.textContent = s.coachNickName || ''
-      coachRow.appendChild(coachGap)
-      coachRow.appendChild(coachName)
-      coachRow.appendChild(coachClose)
-
-      coachBox.appendChild(coachHeader)
-      coachBox.appendChild(coachRow)
-
-      coachSpan.textContent = ` & ${s.coachNickName}`
-      renderTeamIcons(teamSpan, s.coachType, 'team-icon')
-      teamSpan.style.display = 'inline-flex'
-
-      header.appendChild(teamSpan)
-      card.appendChild(coachBox)
-    }
-
-    header.appendChild(courtSpan)
+    const card = createBookingCard(s, {
+      classPrefix: 'booking-summary',
+    })
 
     listEl.appendChild(card)
   })
@@ -245,7 +125,7 @@ function renderSlotsToListWithCoach(listEl, slots) {
 
       if (ev.target.closest('.book-card-2-row-close')) {
         const transRef = card.dataset.transRef
-        const result = await sendAPIToRemoveItem({
+        const result = await cancelBookingItem({
           transRef,
           bookingCode: 'COURT',
         })
@@ -270,7 +150,7 @@ function renderSlotsToListWithCoach(listEl, slots) {
 
       if (ev.target.closest('.booking-summary-coach-close')) {
         const transRef = card.dataset.transRef
-        const result = await sendAPIToRemoveItem({
+        const result = await cancelBookingItem({
           transRef,
           bookingCode: 'COACH',
         })
@@ -356,7 +236,7 @@ function wireSummaryButtons() {
     btnLater.addEventListener(
       'click',
       () => {
-        pushToHome()
+        goToHome()
       },
       { passive: true }
     )
@@ -378,30 +258,6 @@ function wireSummaryButtons() {
   }
 
   bottom.dataset.boundClick = '1'
-}
-
-async function sendAPIToRemoveItem({ transRef, bookingCode }) {
-  const accessToken = Cookie.getCookie({ key: 'accessToken' })
-  const service = new NetworkService()
-
-  let param
-  param = NetworkAPI.queryStringFromJson({
-    transRef: transRef,
-    bookingCode: bookingCode,
-  })
-
-  try {
-    const response = await service.postMethod({
-      api: NetworkAPI.sendCancelBooking + param,
-      header: { Authorization: `bearer ${accessToken}` },
-    })
-    console.log('Response:', response)
-    return { ok: true, response }
-  } catch (error) {
-    console.error('Login failed:', error)
-    pushToLogin()
-    return { ok: false, error }
-  }
 }
 
 function initSearchBooking() {
@@ -437,35 +293,8 @@ async function confirmBooking(payload) {
     initSearchBooking()
   } catch (error) {
     console.error('Login failed:', error)
-    pushToLogin()
+    handleApiError(error, { message: 'Confirm booking failed' })
   }
 }
 
-function pushToHome() {
-  window.scrollTo(0, 0)
-  push({ route: '/' })
-}
-
-function pushToLogin() {
-  push({ route: '/login' })
-}
-
 export { confirmBooking }
-
-// const refs = Array.isArray(response?.data)
-//   ? response.data.map((x) => x?.transRef).filter(Boolean)
-//   : response?.data?.transRef
-//     ? [response.data.transRef]
-//     : []
-
-// const uniqueRefs = [...new Set(refs)]
-// if (uniqueRefs.length === 0) {
-//   console.warn('No transRef found in response')
-//   return
-// }
-
-// const query = uniqueRefs
-//   .map((r) => `transaction=${encodeURIComponent(r)}`)
-//   .join('&')
-
-// push({ route: `/payment?${query}` })
