@@ -1,3 +1,4 @@
+import Cookie from './cookie.js'
 import { push } from './router.js'
 
 export function goToHome() {
@@ -6,5 +7,6 @@ export function goToHome() {
 }
 
 export function goToLogin() {
+  Cookie.setCookie({ key: 'accessToken', value: null })
   push({ route: '/login' })
 }

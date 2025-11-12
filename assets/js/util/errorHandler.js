@@ -3,7 +3,6 @@ import { goToHome, goToLogin } from './navigation.js'
 import Alert from './alert.js'
 
 export function handleApiError(error, { message = 'API Error' } = {}) {
-  console.error(message, error)
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
 
   if (accessToken) {

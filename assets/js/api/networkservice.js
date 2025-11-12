@@ -1,4 +1,6 @@
 import { apiKey } from '../util/constant.js'
+import { handleApiError } from '../util/errorHandler.js'
+import { goToLogin } from '../util/navigation.js'
 import NetworkAPI from './networkapi.js'
 
 class NetworkService {
@@ -24,8 +26,12 @@ class NetworkService {
 
       console.log(response.url)
 
+      console.log(`HTTP Status: ${response.status}`)
       if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`)
+        if (response.status === 401) {
+          handleApiError(error, { message: 'Get profile failed' })
+        }
+        return handleApiError(error, { message: 'Get profile failed' })
       }
 
       const text = await response.text()
@@ -36,8 +42,7 @@ class NetworkService {
 
       return JSON.parse(text)
     } catch (error) {
-      console.error('POST request failed:', error)
-      throw error
+      handleApiError(error, { message: 'Get profile failed' })
     }
   }
 
@@ -55,14 +60,18 @@ class NetworkService {
         },
       })
 
+      console.log(`HTTP Status: ${response.status}`)
+
       if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`)
+        if (response.status === 401) {
+          return handleApiError(error, { message: 'Get profile failed' })
+        }
+        return handleApiError(error, { message: 'Get profile failed' })
       }
 
       return await response.json()
     } catch (error) {
-      console.error('GET request failed:', error)
-      throw error
+      handleApiError(error, { message: 'Get profile failed' })
     }
   }
 }
