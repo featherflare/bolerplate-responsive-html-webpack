@@ -7,6 +7,7 @@ import { format } from 'date-fns'
 import { enUS } from 'date-fns/locale'
 import { goToHome } from '../util/navigation.js'
 import { handleApiError } from '../util/errorHandler.js'
+import { formatNumber } from '../util/formatters.js'
 
 let selectBox = 'P0'
 let amountTopup = 0
