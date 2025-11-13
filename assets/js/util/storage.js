@@ -29,6 +29,7 @@ export default class Storage {
     totalcoach: null,
     totalcourse: null,
     totalcourt: null,
+    totalreview: null,
     walletBalance: '',
     zipcode: '',
   }
@@ -67,6 +68,7 @@ export default class Storage {
     totalcoach,
     totalcourse,
     totalcourt,
+    totalreview,
     walletBalance,
     zipcode,
   }) {
@@ -94,6 +96,7 @@ export default class Storage {
       totalcoach: totalcoach,
       totalcourse: totalcourse,
       totalcourt: totalcourt,
+      totalreview: totalreview,
       walletBalance: walletBalance,
       zipcode: zipcode,
     }

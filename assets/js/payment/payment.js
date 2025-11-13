@@ -228,8 +228,19 @@ async function sendPaymentGen({ amount, payRef }) {
 
     setTimeout(async () => {
       if (response.data.paymentType != 'QR') {
-        window.location.href = response.data.paymentLink
-        // testupdatepayment()
+        if (response.data.paymentType === 'Wallet') {
+          if (response.error) {
+            new Alert().setError({
+              header: 'เกิดข้อผิดพลาด',
+              desc: response.message,
+            })
+          } else {
+            goToHome()
+          }
+        } else {
+          window.location.href = response.data.paymentLink
+          // testupdatepayment()
+        }
       } else {
         console.log(response.data.paymentType)
         initQRGen({ qrData: response.data })

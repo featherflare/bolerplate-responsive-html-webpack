@@ -24,57 +24,68 @@ async function getprofile() {
   const service = new NetworkService()
   console.log(accessToken)
 
-  const response = await service.getMethod({
-    api: NetworkAPI.profile,
-    header: { Authorization: `bearer ${accessToken}` },
-  })
-  console.log('Response:', response)
+  try {
+    const response = await service.getMethod({
+      api: NetworkAPI.profile,
+      header: { Authorization: `bearer ${accessToken}` },
+    })
+    console.log('Response:', response)
 
-  Storage.setProfile({
-    birthday: response.birthday,
-    channel: response.channel,
-    coachId: response.coachId,
-    currentLocation: response.currentLocation,
-    email: response.email,
-    gender: response.gender,
-    lineId: response.lineId,
-    lineuuid: response.lineuuid,
-    maxBookdate: response.maxBookdate,
-    memberId: response.memberId,
-    memberNo: response.memberNo,
-    memberTypeId: response.memberTypeId,
-    mobile: response.mobile,
-    name: response.name,
-    nickName: response.nickName,
-    occupations: response.occupations,
-    role: response.role,
-    surname: response.surname,
-    topupDays: response.topupDays,
-    totalbooking: response.totalbooking,
-    totalcoach: response.totalcoach,
-    totalcourse: response.totalcourse,
-    totalcourt: response.totalcourt,
-    walletBalance: response.walletBalance,
-    zipcode: response.zipcode,
-  })
+    Storage.setProfile({
+      birthday: response.birthday,
+      channel: response.channel,
+      coachId: response.coachId,
+      currentLocation: response.currentLocation,
+      email: response.email,
+      gender: response.gender,
+      lineId: response.lineId,
+      lineuuid: response.lineuuid,
+      maxBookdate: response.maxBookdate,
+      memberId: response.memberId,
+      memberNo: response.memberNo,
+      memberTypeId: response.memberTypeId,
+      mobile: response.mobile,
+      name: response.name,
+      nickName: response.nickName,
+      occupations: response.occupations,
+      role: response.role,
+      surname: response.surname,
+      topupDays: response.topupDays,
+      totalbooking: response.totalbooking,
+      totalcoach: response.totalcoach,
+      totalcourse: response.totalcourse,
+      totalcourt: response.totalcourt,
+      totalreview: response.totalreview,
+      walletBalance: response.walletBalance,
+      zipcode: response.zipcode,
+    })
 
-  setTimeout(() => {}, 0)
+    setTimeout(() => {
+      renderDashboard()
+    }, 0)
+  } catch (e) {
+    goToLogin()
+  }
 }
 
 async function getCoachList() {
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   const service = new NetworkService()
 
-  const response = await service.getMethod({
-    api: NetworkAPI.getCoachList,
-    header: { Authorization: `bearer ${accessToken}` },
-  })
-  console.log('Response:', response)
+  try {
+    const response = await service.getMethod({
+      api: NetworkAPI.getCoachList,
+      header: { Authorization: `bearer ${accessToken}` },
+    })
+    console.log('Response:', response)
 
-  coachCon = response
-  setTimeout(() => {
-    initHome()
-  }, 0)
+    coachCon = response
+    setTimeout(() => {
+      initHome()
+    }, 0)
+  } catch (e) {
+    goToLogin()
+  }
 }
 
 async function getLocation() {
@@ -82,33 +93,37 @@ async function getLocation() {
   const service = new NetworkService()
   const myLocId = Storage?.profileData?.currentLocation?.locId ?? null
 
-  const response = await service.getMethod({
-    api: NetworkAPI.getLocation,
-    header: { Authorization: `bearer ${accessToken}` },
-  })
-  console.log('Response:', response)
+  try {
+    const response = await service.getMethod({
+      api: NetworkAPI.getLocation,
+      header: { Authorization: `bearer ${accessToken}` },
+    })
+    console.log('Response:', response)
 
-  locationCon = response
-  if (locationCon && Array.isArray(locationCon)) {
-    const selectedLo = myLocId
-      ? locationCon.find((lo) => lo.locId === myLocId)
-      : null
-    console.log(selectedLo)
-    selectedLocation = selectedLo || null
-    renderLocation()
+    locationCon = response
+    if (locationCon && Array.isArray(locationCon)) {
+      const selectedLo = myLocId
+        ? locationCon.find((lo) => lo.locId === myLocId)
+        : null
+      console.log(selectedLo)
+      selectedLocation = selectedLo || null
+      renderLocation()
 
-    if (myLocId === null || !selectedLo) {
-      const locationContainer = document.querySelector('.location-container')
-      const selectLocationEl = document.querySelector('.select-location')
+      if (myLocId === null || !selectedLo) {
+        const locationContainer = document.querySelector('.location-container')
+        const selectLocationEl = document.querySelector('.select-location')
 
-      if (selectLocationEl) {
-        selectLocationEl.innerHTML = `<div><span class="location-icon"></span> Select location</div>`
+        if (selectLocationEl) {
+          selectLocationEl.innerHTML = `<div><span class="location-icon"></span> Select location</div>`
+        }
+
+        requestAnimationFrame(() => {
+          locationContainer?.classList.add('show')
+        })
       }
-
-      requestAnimationFrame(() => {
-        locationContainer?.classList.add('show')
-      })
     }
+  } catch (e) {
+    goToLogin()
   }
 }
 
@@ -116,16 +131,20 @@ async function getBookingUpcoming() {
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   const service = new NetworkService()
 
-  const response = await service.postMethod({
-    api: NetworkAPI.getBookingUpcoming,
-    header: { Authorization: `bearer ${accessToken}` },
-  })
-  console.log('Response:', response)
+  try {
+    const response = await service.postMethod({
+      api: NetworkAPI.getBookingUpcoming,
+      header: { Authorization: `bearer ${accessToken}` },
+    })
+    console.log('Response:', response)
 
-  setTimeout(() => {
-    const container = document.querySelector('.booking-history-group')
-    renderBookingUpcoming(container, response)
-  }, 0)
+    setTimeout(() => {
+      const container = document.querySelector('.booking-history-group')
+      renderBookingUpcoming(container, response)
+    }, 0)
+  } catch (e) {
+    goToLogin()
+  }
 }
 
 async function getData() {
@@ -173,6 +192,32 @@ function parseApiDate(v) {
   }
 
   return new Date(s)
+}
+
+function renderDashboard() {
+  const profile = Storage.getProfile()
+
+  const bookingNum = document.getElementsByClassName('booking-num')
+  const courses = document.getElementsByClassName('courses')
+  const coursesCount = courses[0].getElementsByClassName('count')
+  const coachs = document.getElementsByClassName('coachs')
+  const coachsCount = coachs[0].getElementsByClassName('count')
+  const review = coachs[0].getElementsByClassName('review')
+  const courts = document.getElementsByClassName('courts')
+  const courtsCount = courts[0].getElementsByClassName('count')
+  const walletTotalNum = document.getElementsByClassName('wallet-total-num')
+
+  console.log(profile.totalbooking)
+
+  bookingNum[0].innerHTML = profile.totalbooking
+  coursesCount[0].innerHTML = profile.totalcourse
+  coachsCount[0].innerHTML = profile.totalcoach
+  review[0].innerHTML = '(' + profile.totalreview + ')'
+  courtsCount[0].innerHTML = profile.totalcourt
+  walletTotalNum[0].innerHTML = profile.walletBalance.slice(
+    0,
+    profile.walletBalance.length - 2
+  )
 }
 
 function renderBookingUpcoming(container, groups) {
@@ -724,15 +769,20 @@ async function changelocation() {
   const param = NetworkAPI.queryStringFromJson({
     locId: selectedLocation.locId,
   })
-  const response = await service.postMethod({
-    api: NetworkAPI.changelocation + param,
-    header: { Authorization: `bearer ${accessToken}` },
-  })
-  console.log('Response:', response)
 
-  setTimeout(async () => {
-    getData()
-  }, 0)
+  try {
+    const response = await service.postMethod({
+      api: NetworkAPI.changelocation + param,
+      header: { Authorization: `bearer ${accessToken}` },
+    })
+    console.log('Response:', response)
+
+    setTimeout(async () => {
+      getData()
+    }, 0)
+  } catch (e) {
+    goToLogin()
+  }
 }
 
 window.addEventListener('DOMContentLoaded', async () => {})

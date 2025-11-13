@@ -587,7 +587,8 @@ async function initProfile() {
   inputButtonLayout.disabled = false
 
   inputButtonLayout.addEventListener('click', () => {
-    handleApiError(error, { message: 'Load profile failed' })
+    Cookie.setCookie({ key: 'accessToken', value: null })
+    handleApiError('', { message: 'Load profile failed' })
   })
 }
 async function lineLogin() {
