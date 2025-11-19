@@ -907,7 +907,7 @@ body {
   outline: none;
   border: calc(0.3 * var(--perwidth)) solid #dddddd;
   padding: calc(3 * var(--perwidth) + 0%);
-  width: calc(82 * var(--perwidth) + 0%);
+  width: calc(81 * var(--perwidth) + 0%);
   border-radius: calc(2.5 * var(--perwidth) + 0%);
 }
 .container .coach-booking-book-user .coach-booking-book-user-top .coach-booking-book-user-form .input-box .input-field::-moz-placeholder {

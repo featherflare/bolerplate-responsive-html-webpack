@@ -29,7 +29,10 @@ export default class Alert {
     this.alertBox.appendChild(this.alertBtnContainer)
     this.alertBG.appendChild(this.alertBox)
 
+    this.alertCloseFN = () => {}
+
     this.alertBtn1.addEventListener('click', () => {
+      this.alertCloseFN()
       this.body.removeChild(this.alertBG)
     })
 
@@ -107,10 +110,11 @@ export default class Alert {
     this.body.appendChild(this.alertBG)
   }
 
-  setError({ header, desc }) {
+  setError({ header, desc, closeFunction }) {
     this.alertHeader.innerHTML = header
     this.alertDesc.innerHTML = desc
     this.alertBtn1.innerHTML = 'Close'
+    if (closeFunction) this.alertCloseFN = closeFunction
     // this.alertBtn2.innerHTML = 'Error Topic'
 
     // this.alertBtnContainer.appendChild(this.alertBtn2)

@@ -243,7 +243,7 @@
             outline: none;
             @include border(0.3, $border-color);
             @include padding1(3);
-            @include width(82);
+            @include width(81);
             @include border-radius(2.5);
             &::placeholder {
               color: $textread-medium-color;

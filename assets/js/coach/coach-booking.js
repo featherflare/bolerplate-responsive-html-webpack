@@ -20,6 +20,7 @@ import { goToHome } from '../util/navigation.js'
 import { cancelBookingItem } from '../util/cancleBooking.js'
 import { intFrom, formatNumber } from '../util/formatters.js'
 import { handleApiError } from '../util/errorHandler.js'
+import Alert from '../util/alert.js'
 
 console.log('test')
 
@@ -37,6 +38,7 @@ let yearBase = currentDate.getFullYear()
 let selectedDates = []
 let selectedCourt = []
 let selectedTime = []
+let mobileValue
 let selectedPackageLabel = ''
 let selectedLocations = []
 
@@ -328,13 +330,14 @@ function setupMobileInput() {
   const el = document.getElementById('mobilenumber')
   if (!el) return
   el.removeAttribute('readonly')
-  if (!el.value && Storage?.profileData?.mobile) {
-    el.value = String(Storage.profileData.mobile)
-      .replace(/\D/g, '')
-      .slice(0, 10)
-  }
+  // if (!el.value && Storage?.profileData?.mobile) {
+  //   el.value = String(Storage.profileData.mobile)
+  //     .replace(/\D/g, '')
+  //     .slice(0, 10)
+  // }
   el.oninput = () => {
     el.value = el.value.replace(/\D/g, '').slice(0, 10)
+    mobileValue = el.value
   }
 }
 
@@ -437,7 +440,7 @@ function setupInputTriggers() {
     const inside = [...containers, ...inputs].some(
       (el) => el && el.contains(e.target)
     )
-    if (!inside) containers.forEach((c) => c?.classList.remove('show'))
+    // if (!inside) containers.forEach((c) => c?.classList.remove('show'))
   })
 }
 
@@ -745,6 +748,8 @@ function onFindYourCourtClick() {
   const locArr = _locIds()
   const timeArr = _timeIds()
 
+  if (mobileValue === '' || mobileValue === null || mobileValue === undefined)
+    return
   searchBookingData(dateArr, courtArr, locArr, timeArr, 1, 20)
   setBackBtn(3)
 }
@@ -822,7 +827,7 @@ function ensureSummaryShown() {
 
   if (selectedSlots.length === 0) {
     bottom.style.display = 'none'
-    listWrap.style.height = 'calc(-60 * var(--perwidth) + 100dvh)'
+    listWrap.style.height = 'calc(-49 * var(--perwidth) + 100dvh)'
     if (summaryRowEl) {
       summaryRowEl.remove()
       summaryRowEl = null
@@ -832,7 +837,7 @@ function ensureSummaryShown() {
   }
 
   bottom.style.display = 'block'
-  listWrap.style.height = 'calc(-104 * var(--perwidth) + 100dvh)'
+  listWrap.style.height = 'calc(-92 * var(--perwidth) + 100dvh)'
 
   const first = selectedSlots[0]
   const newKey = first.__slotKey || slotKey(first)
@@ -1011,7 +1016,7 @@ function clearAllSelections() {
   const listWrap = document.querySelector('.coach-booking-book-suggest-list')
   if (bottom && listWrap) {
     bottom.style.display = 'none'
-    listWrap.style.height = 'calc(-60 * var(--perwidth) + 100dvh)'
+    listWrap.style.height = 'calc(-49 * var(--perwidth) + 100dvh)'
   }
 
   if (summaryRowEl) {
@@ -1156,7 +1161,7 @@ function initSearchBookingSuggest() {
   const listWrap = document.querySelector('.coach-booking-book-suggest-list')
   if (bottom && listWrap) {
     bottom.style.display = 'none'
-    listWrap.style.height = 'calc(-60 * var(--perwidth) + 100dvh)'
+    listWrap.style.height = 'calc(-49 * var(--perwidth) + 100dvh)'
   }
 
   bindSelectAllButton()
@@ -1190,6 +1195,7 @@ function initSearchBookingSuggest() {
             selectedSlots.push({
               ...slot,
               ...locMeta,
+              mobile: mobileValue,
               __locId: locId,
               __slotKey: key,
             })
@@ -1339,6 +1345,7 @@ function renderSelectedIntoBookingList(listEl, slots, { append = false } = {}) {
   const teamText = getPackageTeamText()
 
   slots.forEach((s) => {
+    const mobileForThisSlot = s.mobile || mobileValue || ''
     const locId = s.__locId || s.locId || ''
     const baseAmount = intFrom(
       typeof s.totalAmount !== 'undefined' ? s.totalAmount : s.courtAmount
@@ -1390,13 +1397,14 @@ function renderSelectedIntoBookingList(listEl, slots, { append = false } = {}) {
     card.dataset.date = String(s.date || '')
     card.dataset.timeId = String(s.timeId || '')
     card.dataset.courtId = String(s.courtId || '')
+    card.dataset.mobile = mobileForThisSlot
     card.dataset.totalAmount = String(baseAmount)
 
     // สำหรับ payload ภายหลัง
     card.dataset.coachId = String(coachState.profile?.coachId || '')
     card.dataset.coachType = teamText || ''
 
-    location.textContent = s.locName || ''
+    location.textContent = s.locName + (' & ' + mobileForThisSlot ?? '') || ''
     row.appendChild(location)
 
     header.append('Court : ')
@@ -1404,7 +1412,9 @@ function renderSelectedIntoBookingList(listEl, slots, { append = false } = {}) {
     header.appendChild(courtSpan)
 
     if (coachNick) {
+      // if (mobileForThisSlot) {
       coachSpan.textContent = ` & ${coachNick}`
+      // coachSpan.textContent = ` & ${mobileForThisSlot}`
       header.appendChild(coachSpan)
     }
 
@@ -1546,7 +1556,8 @@ function buildBookingPayload() {
       const s = (v ?? '').toString().trim()
       if (s) obj[k] = s
     }
-    add('mobileNo', mobile)
+    // add('mobileNo', mobile)
+    add('mobileNo', card.dataset.mobile || mobile)
     add('bookingDate', card.dataset.date)
     add('locId', card.dataset.locId)
     add('courtId', card.dataset.courtId)
@@ -1569,21 +1580,30 @@ async function confirmBooking(payload) {
       body: payload,
     })
 
-    const items = Array.isArray(response?.data)
-      ? response.data
-      : [response?.data]
-    confirmBookingList = items.filter(Boolean)
+    console.log(response)
 
-    setBackBtn(4)
-    requestAnimationFrame(() => {
-      const wrap = document.querySelector('.coach-booking-summary-list')
-      if (!wrap) return
-      renderSummaryListStep4(wrap, confirmBookingList)
-      wireSummaryInteractionsStep4()
-      bindSummarySelectAllButton()
-      updateSummaryStep4()
-      updateSummarySelectAllState()
+    // const items = Array.isArray(response?.data)
+    //   ? response.data
+    //   : [response?.data]
+    // confirmBookingList = items.filter(Boolean)
+
+    // setBackBtn(4)
+    // requestAnimationFrame(() => {
+    //   const wrap = document.querySelector('.coach-booking-summary-list')
+    //   if (!wrap) return
+    //   renderSummaryListStep4(wrap, confirmBookingList)
+    //   wireSummaryInteractionsStep4()
+    //   bindSummarySelectAllButton()
+    //   updateSummaryStep4()
+    //   updateSummarySelectAllState()
+    // })
+
+    new Alert().setError({
+      header: response.header,
+      desc: response.message,
+      closeFunction: goToHome,
     })
+    // goToHome()
   } catch (error) {
     console.error('Confirm booking failed:', error)
     handleApiError(error, { message: 'Load profile failed' })
