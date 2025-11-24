@@ -19,6 +19,7 @@ import { th, enUS } from 'date-fns/locale'
 import { goToHome } from '../util/navigation.js'
 import { cancelBookingItem } from '../util/cancleBooking.js'
 import { intFrom, formatNumber } from '../util/formatters.js'
+import { createBookingCard } from '../util/bookingCard.js'
 import { handleApiError } from '../util/errorHandler.js'
 import Alert from '../util/alert.js'
 
@@ -40,6 +41,7 @@ let selectedCourt = []
 let selectedTime = []
 let mobileValue
 let selectedPackageLabel = ''
+let selectedPackageAmount = 0
 let selectedLocations = []
 
 // ------------------------ Options ------------------------ //
@@ -60,6 +62,32 @@ const selectedSlotKeysByLocId = {}
 
 let summaryRowEl = null
 let summaryRefs = null
+
+function updateAllDisplayedAmounts() {
+  // Update summary row
+  if (summaryRowEl && selectedSlots.length > 0) {
+    updateSummaryRowFrom(selectedSlots[0])
+  }
+
+  // Update all individual slot rows
+  const allRows = document.querySelectorAll(
+    '.coach-booking-book-suggest-group-list .book-card-single-row:not(.summary)'
+  )
+  allRows.forEach((row) => {
+    const locId = row.dataset.locId
+    const slotKey = row.dataset.slotKey
+    if (locId && slotKey) {
+      const slot = slotMapByLocId[locId]?.get(slotKey)
+      if (slot) {
+        const amountEl = row.querySelector('.book-card-single-row-text.medium')
+        if (amountEl) {
+          const totalAmount = intFrom(slot.courtAmount) + selectedPackageAmount
+          amountEl.textContent = formatNumber(totalAmount)
+        }
+      }
+    }
+  })
+}
 
 // ------------------------ Confirm Summary (Step 4) State ------------------------ //
 let confirmBookingList = [] // [{transRef,date,timeId,courtId,locId,locName,courtName,timeName,totalAmount, ...}]
@@ -652,7 +680,7 @@ function renderPackage() {
       const amount = String(r?.amount ?? '0').split('.')[0]
       const type = String(r?.type ?? '')
       const label = type ? `${type} ${amount} Bth./Hr` : `${amount} Bth./Hr`
-      return `<div class="package-text" data-label="${label}">${label}</div>`
+      return `<div class="package-text" data-label="${label}" data-amount="${amount}">${label}</div>`
     })
     .join('')
 
@@ -671,6 +699,8 @@ function renderPackage() {
       .forEach((el) => el.classList.remove('select'))
     opt.classList.add('select')
     selectedPackageLabel = opt.dataset.label
+    selectedPackageAmount = intFrom(opt.dataset.amount)
+    updateAllDisplayedAmounts()
   }
 }
 
@@ -748,7 +778,15 @@ function onFindYourCourtClick() {
   const locArr = _locIds()
   const timeArr = _timeIds()
 
-  if (mobileValue === '' || mobileValue === null || mobileValue === undefined)
+  console.log(selectedPackageAmount)
+  if (
+    mobileValue === '' ||
+    mobileValue === null ||
+    mobileValue === undefined ||
+    selectedPackageAmount === 0 ||
+    selectedPackageAmount === null ||
+    selectedPackageAmount === undefined
+  )
     return
   searchBookingData(dateArr, courtArr, locArr, timeArr, 1, 20)
   setBackBtn(3)
@@ -895,7 +933,9 @@ function buildSummaryRowFrom(slot) {
   summaryRow.appendChild(left)
 
   t4.classList.add('medium')
-  t4.textContent = slot.courtAmount
+  t4.textContent = formatNumber(
+    intFrom(slot.courtAmount) + selectedPackageAmount
+  )
   summaryRow.appendChild(t4)
 
   summaryRefs = {
@@ -918,7 +958,9 @@ function updateSummaryRowFrom(slot) {
   summaryRefs.dateEl.innerHTML = `${format(dt, 'dd MMM.', { locale: enUS })}<span>(${dayLabel})</span>`
   summaryRefs.timeEl.textContent = slot.timeName
   summaryRefs.courtEl.textContent = slot.courtName
-  summaryRefs.amountEl.textContent = slot.courtAmount
+  summaryRefs.amountEl.textContent = formatNumber(
+    intFrom(slot.courtAmount) + selectedPackageAmount
+  )
 }
 
 function ensureLocState(locId) {
@@ -987,7 +1029,9 @@ function appendSlotsToList(listEl, slots, locId) {
     row.appendChild(left)
 
     t4.classList.add('medium')
-    t4.innerHTML = book.courtAmount
+    t4.innerHTML = formatNumber(
+      intFrom(book.courtAmount) + selectedPackageAmount
+    )
     row.appendChild(t4)
 
     if (selectedSet.has(key)) row.classList.add('select')
@@ -1404,7 +1448,7 @@ function renderSelectedIntoBookingList(listEl, slots, { append = false } = {}) {
     card.dataset.coachId = String(coachState.profile?.coachId || '')
     card.dataset.coachType = teamText || ''
 
-    location.textContent = s.locName + (' & ' + mobileForThisSlot ?? '') || ''
+    location.textContent = s.locName + (' | ' + mobileForThisSlot ?? '') || ''
     row.appendChild(location)
 
     header.append('Court : ')
@@ -1582,27 +1626,27 @@ async function confirmBooking(payload) {
 
     console.log(response)
 
-    // const items = Array.isArray(response?.data)
-    //   ? response.data
-    //   : [response?.data]
-    // confirmBookingList = items.filter(Boolean)
+    const items = Array.isArray(response?.data)
+      ? response.data
+      : [response?.data]
+    confirmBookingList = items.filter(Boolean)
 
-    // setBackBtn(4)
-    // requestAnimationFrame(() => {
-    //   const wrap = document.querySelector('.coach-booking-summary-list')
-    //   if (!wrap) return
-    //   renderSummaryListStep4(wrap, confirmBookingList)
-    //   wireSummaryInteractionsStep4()
-    //   bindSummarySelectAllButton()
-    //   updateSummaryStep4()
-    //   updateSummarySelectAllState()
-    // })
-
-    new Alert().setError({
-      header: response.header,
-      desc: response.message,
-      closeFunction: goToHome,
+    setBackBtn(4)
+    requestAnimationFrame(() => {
+      const wrap = document.querySelector('.coach-booking-summary-list')
+      if (!wrap) return
+      renderSummaryListStep4(wrap, confirmBookingList)
+      wireSummaryInteractionsStep4(response)
+      bindSummarySelectAllButton()
+      updateSummaryStep4()
+      updateSummarySelectAllState()
     })
+
+    // new Alert().setError({
+    //   header: response.header,
+    //   desc: response.message,
+    //   closeFunction: goToHome,
+    // })
     // goToHome()
   } catch (error) {
     console.error('Confirm booking failed:', error)
@@ -1635,97 +1679,13 @@ function renderSummaryListStep4(listEl, items) {
   }
 
   items.forEach((s) => {
-    const card = document.createElement('div')
-    const row = document.createElement('div')
-    const location = document.createElement('div')
-    const header = document.createElement('div')
-    const courtSpan = document.createElement('span')
-    const coachSpan = document.createElement('span')
-    const teamSpan = document.createElement('span')
-
-    const detail = document.createElement('div')
-    const timeWrap = document.createElement('div')
-    const dateEl = document.createElement('div')
-    const div1 = document.createElement('div')
-    const timeEl = document.createElement('div')
-    const amount = document.createElement('div')
-    const close = document.createElement('div')
-
-    // การ์ด 2 แถว (ใช้คลาสเดิม)
-    card.classList.add('booking-summary-card')
-    row.classList.add('book-card-2-row')
-    location.classList.add('book-card-2-row-row', 'location')
-    header.classList.add('book-card-2-row-row', 'header')
-    courtSpan.classList.add('court')
-    coachSpan.classList.add('coach')
-    teamSpan.classList.add('team')
-    detail.classList.add('book-card-2-row-row')
-    timeWrap.classList.add('book-card-2-row-date-time')
-    dateEl.classList.add('book-card-2-row-date')
-    div1.classList.add('book-card-2-row-divider')
-    timeEl.classList.add('book-card-2-row-time')
-    amount.classList.add('book-card-2-row-amount')
-    close.classList.add('book-card-2-row-close')
-
-    card.dataset.transRef = String(s.transRef || '')
-    card.dataset.totalAmount = String(intFrom(s.totalAmount))
-    card.dataset.courtAmount = String(intFrom(s.courtAmount || s.totalAmount))
-    card.dataset.coachAmount = String(intFrom(s.coachAmount || 0))
-
-    location.textContent = s.locName || ''
-    row.appendChild(location)
-
-    header.append('Court : ')
-    courtSpan.textContent = s.courtName || ''
-    header.appendChild(courtSpan)
-
-    // Coach: ใช้จาก API ก่อน ถ้าไม่มีค่อย fallback เป็น coachState
-    const coachNick = s.coachNickName || getCoachNickFromState()
-    if (coachNick) {
-      coachSpan.textContent = ` & Coach ${coachNick}`
-      header.appendChild(coachSpan)
-    }
-
-    // Team: ใช้ coachType จาก API ก่อน ถ้าไม่มีค่อย fallback เป็น package input
-    const teamFromApi = (s.coachType || '').trim()
-    if (teamFromApi) {
-      renderTeamIcons(teamSpan, teamFromApi, 'team-icon')
-      teamSpan.style.display = 'inline-flex'
-      header.appendChild(teamSpan)
-    } else {
-      const teamText = getPackageTeamText()
-      if (teamText) {
-        renderTeamIcons(teamSpan, teamText, 'team-icon')
-        teamSpan.style.display = 'inline-flex'
-        header.appendChild(teamSpan)
-      }
-    }
-
-    row.appendChild(header)
-
-    try {
-      const raw = s.bookingDate || s.date
-      dateEl.textContent = format(new Date(raw), 'dd MMM yy', { locale: enUS })
-    } catch {
-      dateEl.textContent = s.bookingDate || s.date || ''
-    }
-    div1.textContent = '|'
-    timeEl.textContent = s.timeName || ''
-
-    timeWrap.appendChild(dateEl)
-    timeWrap.appendChild(div1)
-    timeWrap.appendChild(timeEl)
-    detail.appendChild(timeWrap)
-
-    amount.textContent = formatNumber(intFrom(s.totalAmount))
-    detail.appendChild(amount)
-
-    row.appendChild(detail)
-    row.appendChild(close)
-    card.appendChild(row)
-
-    // default select
-    row.classList.add('select')
+    const isError = !!s.error
+    const card = createBookingCard(s, {
+      classPrefix: 'coach-booking-summary',
+      defaultSelected: !isError,
+      showCoach: false,
+      removable: true,
+    })
 
     listEl.appendChild(card)
   })
@@ -1733,7 +1693,7 @@ function renderSummaryListStep4(listEl, items) {
 
 function areSummaryAllSelected() {
   const rows = document.querySelectorAll(
-    '.coach-booking-summary-list .book-card-2-row'
+    '.coach-booking-summary-list .book-card-2-row:not(.disable)'
   )
   const selected = document.querySelectorAll(
     '.coach-booking-summary-list .book-card-2-row.select'
@@ -1753,7 +1713,7 @@ function bindSummarySelectAllButton() {
 
   btn.addEventListener('click', () => {
     const rows = document.querySelectorAll(
-      '.coach-booking-summary-list .book-card-2-row'
+      '.coach-booking-summary-list .book-card-2-row:not(.disable)'
     )
     if (!rows.length) return
     const all = areSummaryAllSelected()
@@ -1786,7 +1746,7 @@ function removeSlotByKeyFromSummary(slotKey) {
   return false
 }
 
-function wireSummaryInteractionsStep4() {
+function wireSummaryInteractionsStep4(response) {
   const listEl = document.querySelector('.coach-booking-summary-list')
   const bottom = document.querySelector('.coach-booking-summary-bottom')
   if (!listEl || listEl.dataset.boundClick) {
@@ -1797,6 +1757,11 @@ function wireSummaryInteractionsStep4() {
       async (ev) => {
         const card = ev.target.closest('.booking-summary-card')
         if (!card) return
+
+        const rowEl = ev.target.closest('.book-card-2-row')
+        if (rowEl && rowEl.classList.contains('disable')) {
+          return
+        }
 
         // ปุ่ม close -> call API (ถ้ามี transRef จริง) จากนั้นลบการ์ดออก
         if (ev.target.closest('.book-card-2-row-close')) {
@@ -1821,7 +1786,6 @@ function wireSummaryInteractionsStep4() {
         }
 
         // toggle select
-        const rowEl = ev.target.closest('.book-card-2-row')
         if (rowEl) {
           rowEl.classList.toggle('select')
           updateSummaryStep4()
@@ -1840,16 +1804,22 @@ function wireSummaryInteractionsStep4() {
       btnProceed.addEventListener(
         'click',
         () => {
-          const selectedCards = getSelectedSummaryCards()
-          const refs = selectedCards
-            .map((c) => c.dataset.transRef)
-            .filter(Boolean)
-          const uniqueRefs = [...new Set(refs)]
-          if (uniqueRefs.length === 0) return
-          const query = uniqueRefs
-            .map((r) => `transaction=${encodeURIComponent(r)}`)
-            .join('&')
-          push({ route: `/payment?${query}` })
+          // new Alert().setError({
+          //   header: response.header,
+          //   desc: response.message,
+          //   closeFunction: goToHome,
+          // })
+          goToHome()
+          // const selectedCards = getSelectedSummaryCards()
+          // const refs = selectedCards
+          //   .map((c) => c.dataset.transRef)
+          //   .filter(Boolean)
+          // const uniqueRefs = [...new Set(refs)]
+          // if (uniqueRefs.length === 0) return
+          // const query = uniqueRefs
+          //   .map((r) => `transaction=${encodeURIComponent(r)}`)
+          //   .join('&')
+          // push({ route: `/payment?${query}` })
         },
         { passive: true }
       )

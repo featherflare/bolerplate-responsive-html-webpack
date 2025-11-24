@@ -6,6 +6,7 @@ import SnapQRImage from '../util/snapQrImg.js'
 import { goToHome } from '../util/navigation.js'
 import { handleApiError } from '../util/errorHandler.js'
 import { formatNumber, formatThaiDateTime } from '../util/formatters.js'
+import { createBookingCard } from '../util/bookingCard.js'
 
 let selectBox = 'QR'
 let transRef
@@ -20,10 +21,35 @@ function initPayment({ paymentMethod, transDetail }) {
   const paymentMethodCardAmount = document.querySelector(
     '.payment-method-card-amount'
   )
+  const paymentMethodCardWalletAmount = document.querySelector(
+    '.payment-method-card-wallet-amount'
+  )
 
   const paymentmethod = document.querySelector('.payment-method')
   const paymentQR = document.querySelector('.payment-QR')
   const paymentMethodBTN = document.querySelector('.payment-method-btn')
+
+  const paymentMethodCard = document.querySelector('.payment-method-card')
+  const paymentModal = document.getElementById('paymentModal')
+  const paymentBody = document.getElementById('paymentBody')
+
+  if (paymentMethodCard && paymentModal) {
+    if (!paymentMethodCard.dataset.modalBound) {
+      paymentMethodCard.addEventListener('click', () => {
+        paymentModal.classList.add('show')
+      })
+      paymentMethodCard.dataset.modalBound = 'true'
+    }
+  }
+
+  if (paymentModal && !paymentModal.dataset.backdropBound) {
+    paymentModal.addEventListener('click', (e) => {
+      if (!e.target.closest('.payment-container')) {
+        paymentModal.classList.remove('show')
+      }
+    })
+    paymentModal.dataset.backdropBound = 'true'
+  }
 
   paymentmethod.style.display = 'flex'
   paymentQR.style.display = 'none'
@@ -37,6 +63,31 @@ function initPayment({ paymentMethod, transDetail }) {
   paymentMethodCardAmount.innerHTML = formatNumber(
     transDetail.data.amount ?? transDetail.data.totalAmount
   )
+  paymentMethodCardWalletAmount.innerHTML = formatNumber(
+    Storage.profileData.walletBalance
+  )
+
+  if (paymentBody && transDetail?.data?.transactions) {
+    paymentBody.innerHTML = ``
+    const list = document.createElement('div')
+    const btn = document.createElement('div')
+    list.classList = 'payment-list'
+    btn.classList = 'payment-btn'
+    btn.innerHTML = 'Next'
+    paymentBody.appendChild(list)
+    paymentBody.appendChild(btn)
+    transDetail.data.transactions.forEach((item) => {
+      const card = createBookingCard(item, {
+        classPrefix: 'payment-detail',
+        defaultSelected: false,
+        removable: false,
+      })
+      list.appendChild(card)
+    })
+    btn.addEventListener('click', () => {
+      paymentModal.classList.remove('show')
+    })
+  }
 
   const paymentMethodsHTML = paymentMethod
     .map(
@@ -172,7 +223,7 @@ async function loadPaymentDetail({ paymentMethod }) {
       console.log('Response:', response)
 
       selectBox = response.data.paymentType
-      response.data.transRef.forEach((trans) => {
+      response.data.transactions.forEach((trans) => {
         transRef.push(trans.transRef)
       })
       console.log(transRef)

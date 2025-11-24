@@ -518,9 +518,9 @@ async function fetchBookingPageForLoc(locId, page) {
 
 function pushToHome() {
   window.scrollTo(0, 0)
-  selectedDates = []
-  selectedCourt = []
-  selectedTime = []
+  // selectedDates = []
+  // selectedCourt = []
+  // selectedTime = []
   push({ route: '/' })
 }
 

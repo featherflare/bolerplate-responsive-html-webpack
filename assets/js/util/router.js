@@ -1,3 +1,27 @@
+;(() => {
+  let viewport = document.querySelector('meta[name="viewport"]')
+  if (!viewport) {
+    viewport = document.createElement('meta')
+    viewport.name = 'viewport'
+    document.head.appendChild(viewport)
+  }
+  viewport.content =
+    'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no'
+})()
+;(() => {
+  const style = document.createElement('style')
+  style.textContent = `
+    body {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+  `
+  document.head.appendChild(style)
+})()
+
 const routes = {
   '/': 'index.html',
   '/booking': 'screen/booking/booking.html',
@@ -19,6 +43,11 @@ const routes = {
 function router() {
   const path = window.location.pathname
   const route = routes[path]
+
+  if (!route) {
+    push({ route: '/', replace: true })
+    return
+  }
 
   const routeUrl = route.startsWith('/') ? route : `/${route}`
 

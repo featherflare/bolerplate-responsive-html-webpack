@@ -479,6 +479,18 @@ body {
   background-color: #fff;
   @include border(0.25, $border-color);
   @include border-radius(4);
+  &.disable {
+    background-color: $textread-light-color;
+    box-shadow: $card-shadow;
+    opacity: 0.75;
+    .book-card-2-row-row {
+      .book-card-2-row-amount {
+        @extend .prompt-medium;
+        color: $red-color;
+        text-transform: uppercase;
+      }
+    }
+  }
   &.select {
     background-color: $textread-light-color;
     box-shadow: $card-shadow;

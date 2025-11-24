@@ -42,6 +42,13 @@
           <div class="payment-method-bottom">
             <div class="payment-method-card">
               <div class="payment-method-card-row">
+                <divfontstyle class="payment-method-card-wallet-text"
+                  >Wallet คงเหลือ</divfontstyle
+                >
+                <div class="payment-method-card-wallet-amount">-</div>
+              </div>
+              <div class="payment-method-card-divider"></div>
+              <div class="payment-method-card-row">
                 <div class="payment-method-card-col">
                   <div class="payment-method-card-tol">Total</div>
                   <div class="payment-method-card-text">-</div>
@@ -93,6 +100,14 @@
             </div>
           </div>
         </section>
+      </div>
+    </div>
+
+    <div id="paymentModal" class="payment-modal">
+      <div class="payment-modal-backdrop"></div>
+      <div class="payment-container">
+        <div class="payment-header">Payment Details</div>
+        <div id="paymentBody" class="payment-body"></div>
       </div>
     </div>
   </body>

@@ -5,7 +5,7 @@ import { intFrom, formatNumber, parseApiDate } from '../util/formatters.js'
 
 export function createBookingCard(
   item,
-  { classPrefix, defaultSelected = false, removable = true }
+  { classPrefix, defaultSelected = false, removable = true, showCoach = true }
 ) {
   const card = document.createElement('div')
   card.className = `${classPrefix}-card`
@@ -17,8 +17,14 @@ export function createBookingCard(
   const totalAmount = intFrom(item.totalAmount)
   const courtAmount = intFrom(item.courtAmount)
   const coachAmount = intFrom(item.coachAmount)
-  const hasCoach = item.coachName || item.coachNickName || item.coachType
+  const hasCoach =
+    showCoach && (item.coachName || item.coachNickName || item.coachType)
+  const isError = !!item.error
 
+  const rowClass = isError ? 'disable' : defaultSelected ? 'select' : ''
+  const amountContent = isError
+    ? item.message || 'Error'
+    : formatNumber(totalAmount)
   card.dataset.slotKey = String(item.transRef || '')
   card.dataset.transRef = String(item.transRef || '')
   card.dataset.totalAmount = String(totalAmount)
@@ -42,7 +48,7 @@ export function createBookingCard(
     : ''
 
   card.innerHTML = `
-        <div class="book-card-2-row ${defaultSelected ? 'select' : ''}">
+         <div class="book-card-2-row ${rowClass}">
             <div class="book-card-2-row-row location">${item.locName || ''}</div>
             <div class="book-card-2-row-row header">
                 Court : <span class="court">${item.courtName || ''}</span>${coachHeaderHTML}
@@ -53,7 +59,7 @@ export function createBookingCard(
                     <div class="book-card-2-row-divider">|</div>
                     <div class="book-card-2-row-time">${item.timeName || ''}</div>
                 </div>
-                <div class="book-card-2-row-amount">${formatNumber(totalAmount)}</div>
+                <div class="book-card-2-row-amount">${amountContent}</div>
             </div>
             ${removable ? '<div class="book-card-2-row-close"></div>' : ''}
         </div>
@@ -65,6 +71,13 @@ export function createBookingCard(
     if (teamSpan) {
       renderTeamIcons(teamSpan, item.coachType, 'team-icon')
       teamSpan.style.display = 'inline-flex'
+    }
+  }
+
+  if (isError) {
+    const amountEl = card.querySelector('.book-card-2-row-amount')
+    if (amountEl) {
+      amountEl.classList.add('error-message')
     }
   }
 

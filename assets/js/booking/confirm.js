@@ -121,7 +121,13 @@ function renderSlotsToListWithCoach(listEl, slots) {
   if (!listEl.dataset.boundClick) {
     listEl.addEventListener('click', async (ev) => {
       const card = ev.target.closest('.booking-summary-card')
+      const rowEl = ev.target.closest('.book-card-2-row')
       if (!card) return
+
+      if (rowEl && rowEl.classList.contains('disable')) {
+        // Do nothing for disabled rows
+        return
+      }
 
       if (ev.target.closest('.book-card-2-row-close')) {
         const transRef = card.dataset.transRef
@@ -170,9 +176,7 @@ function renderSlotsToListWithCoach(listEl, slots) {
         }
         return
       }
-
-      const rowEl = ev.target.closest('.book-card-2-row')
-      if (rowEl) {
+      if (rowEl && !rowEl.classList.contains('disable')) {
         rowEl.classList.toggle('select')
         updateSummary()
       }
@@ -186,7 +190,7 @@ function renderSlotsToListWithCoach(listEl, slots) {
 function applyDefaultSelectAllOnce() {
   if (didDefaultSelectAll) return
   document
-    .querySelectorAll('.booking-summary-card .book-card-2-row')
+    .querySelectorAll('.booking-summary-card .book-card-2-row:not(.disable)')
     .forEach((row) => row.classList.add('select'))
   didDefaultSelectAll = true
   updateSummary()
@@ -194,7 +198,7 @@ function applyDefaultSelectAllOnce() {
 
 function areAllSelected() {
   const rows = document.querySelectorAll(
-    '.booking-summary-card .book-card-2-row'
+    '.booking-summary-card .book-card-2-row:not(.disable)'
   )
   const selected = document.querySelectorAll(
     '.booking-summary-card .book-card-2-row.select'
@@ -210,7 +214,7 @@ function wireSelectAll() {
     'click',
     () => {
       const rows = document.querySelectorAll(
-        '.booking-summary-card .book-card-2-row'
+        '.booking-summary-card .book-card-2-row:not(.disable)'
       )
       if (!rows.length) return
 

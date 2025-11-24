@@ -88,7 +88,7 @@
   font-style: normal;
 }
 
-.prompt-medium, .container .coach-booking-summary-book .coach-booking-summary-bottom .coach-booking-summary-btn, .container .coach-booking-summary-book .coach-booking-summary-bottom .coach-booking-summary-col .coach-booking-summary-row .coach-booking-summary-header, .container .coach-booking-summary-book .coach-booking-summary-top .coach-booking-summary-select-all, .container .coach-booking-book-suggest .coach-booking-book-suggest-container .coach-booking-book-suggest-select-all, .container .coach-booking-list-book .coach-booking-list-book-list .coach-booking-list-book-card .coach-booking-list-book-select-list .coach-booking-list-book-coach-header, .container .coach-booking-list-book .coach-booking-list-book-select-all, .container .coach-booking-list-book .coach-booking-list-book-header, .book-card-single-row .medium, .book-card-single-row.multi::after, .book-card-2-row .book-card-2-row-row .book-card-2-row-amount, .book-card-2-row .book-card-2-row-row.header .coach, .book-card-2-row .book-card-2-row-row.header .court {
+.prompt-medium, .container .coach-booking-summary-book .coach-booking-summary-bottom .coach-booking-summary-btn, .container .coach-booking-summary-book .coach-booking-summary-bottom .coach-booking-summary-col .coach-booking-summary-row .coach-booking-summary-header, .container .coach-booking-summary-book .coach-booking-summary-top .coach-booking-summary-select-all, .container .coach-booking-book-suggest .coach-booking-book-suggest-container .coach-booking-book-suggest-select-all, .container .coach-booking-list-book .coach-booking-list-book-list .coach-booking-list-book-card .coach-booking-list-book-select-list .coach-booking-list-book-coach-header, .container .coach-booking-list-book .coach-booking-list-book-select-all, .container .coach-booking-list-book .coach-booking-list-book-header, .book-card-single-row .medium, .book-card-single-row.multi::after, .book-card-2-row .book-card-2-row-row .book-card-2-row-amount, .book-card-2-row .book-card-2-row-row.header .coach, .book-card-2-row .book-card-2-row-row.header .court, .book-card-2-row.disable .book-card-2-row-row .book-card-2-row-amount {
   font-family: "Prompt", sans-serif;
   font-weight: 500;
   font-style: normal;
@@ -412,6 +412,15 @@ body {
   background-color: #fff;
   border: calc(0.25 * var(--perwidth)) solid #dddddd;
   border-radius: calc(4 * var(--perwidth) + 0%);
+}
+.book-card-2-row.disable {
+  background-color: #f3f3f3;
+  box-shadow: 0px 4px 0px 0px rgba(0, 0, 0, 0.0509803922);
+  opacity: 0.75;
+}
+.book-card-2-row.disable .book-card-2-row-row .book-card-2-row-amount {
+  color: #ef1414;
+  text-transform: uppercase;
 }
 .book-card-2-row.select {
   background-color: #f3f3f3;

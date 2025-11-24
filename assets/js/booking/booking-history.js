@@ -113,7 +113,7 @@ function updateSummary() {
 function defaultSelectAllIfNeeded() {
   if (currentTap !== '1' || hasAutoSelectedUnpaid) return
   const rows = document.querySelectorAll(
-    '.booking-history-group.unpaid .book-card-2-row'
+    '.booking-history-group.unpaid .book-card-2-row:not(.disable)'
   )
   rows.forEach((row) => row.classList.add('select'))
   hasAutoSelectedUnpaid = true
@@ -243,6 +243,11 @@ function renderSlotsToListWithCoach(listEl, slots, options = {}) {
       const card = ev.target.closest('.booking-history-card')
       if (!card) return
 
+      const rowEl = ev.target.closest('.book-card-2-row')
+      if (rowEl && rowEl.classList.contains('disable')) {
+        return
+      }
+
       if (ev.target.closest('.book-card-2-row-close')) {
         const transRef = card.dataset.transRef
         const result = await cancelBookingItem({
@@ -279,8 +284,7 @@ function renderSlotsToListWithCoach(listEl, slots, options = {}) {
         return
       }
 
-      const rowEl = ev.target.closest('.book-card-2-row')
-      if (rowEl && currentTap === '1') {
+      if (rowEl && currentTap === '1' && !rowEl.classList.contains('disable')) {
         rowEl.classList.toggle('select')
         updateSummary()
       }
@@ -335,7 +339,7 @@ function renderPendingGroups(listEl, groups) {
 
 function areAllSelected() {
   const rows = document.querySelectorAll(
-    '.booking-history-card .book-card-2-row'
+    '.booking-history-card .book-card-2-row:not(.disable)'
   )
   const selected = document.querySelectorAll(
     '.booking-history-card .book-card-2-row.select'
@@ -352,7 +356,7 @@ function wireSelectAll() {
     () => {
       if (currentTap !== '1') return
       const rows = document.querySelectorAll(
-        '.booking-history-card .book-card-2-row'
+        '.booking-history-card .book-card-2-row:not(.disable)'
       )
       if (!rows.length) return
 

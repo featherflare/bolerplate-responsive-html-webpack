@@ -36,7 +36,7 @@
   font-style: normal;
 }
 
-.prompt-medium, .container .payment-history-main-profile-name, .book-card-single-row .medium, .book-card-single-row.multi::after, .book-card-2-row .book-card-2-row-row .book-card-2-row-amount, .book-card-2-row .book-card-2-row-row.header .coach, .book-card-2-row .book-card-2-row-row.header .court {
+.prompt-medium, .container .payment-history-main-profile-name, .book-card-single-row .medium, .book-card-single-row.multi::after, .book-card-2-row .book-card-2-row-row .book-card-2-row-amount, .book-card-2-row .book-card-2-row-row.header .coach, .book-card-2-row .book-card-2-row-row.header .court, .book-card-2-row.disable .book-card-2-row-row .book-card-2-row-amount {
   font-family: "Prompt", sans-serif;
   font-weight: 500;
   font-style: normal;
@@ -300,6 +300,15 @@ body {
   background-color: #fff;
   border: calc(0.25 * var(--perwidth)) solid #dddddd;
   border-radius: calc(4 * var(--perwidth) + 0%);
+}
+.book-card-2-row.disable {
+  background-color: #f3f3f3;
+  box-shadow: 0px 4px 0px 0px rgba(0, 0, 0, 0.0509803922);
+  opacity: 0.75;
+}
+.book-card-2-row.disable .book-card-2-row-row .book-card-2-row-amount {
+  color: #ef1414;
+  text-transform: uppercase;
 }
 .book-card-2-row.select {
   background-color: #f3f3f3;

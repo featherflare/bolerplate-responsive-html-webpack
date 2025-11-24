@@ -72,7 +72,7 @@
   font-style: normal;
 }
 
-.prompt-medium, .containerBG .container .booking-summary .booking-summary-bottom .booking-summary-btn-rol .booking-summary-btn, .containerBG .container .booking-summary .booking-summary-bottom .booking-summary-col .booking-summary-row .booking-summary-header, .containerBG .container .booking-summary .booking-summary-top .booking-summary-list .booking-summary-card .booking-summary-select-list .booking-summary-coach-header, .containerBG .container .booking-summary .booking-summary-top .booking-summary-select-all, .containerBG .container .booking-select-coach .booking-select-coach-bottom .booking-select-coach-col .booking-select-coach-row .booking-select-coach-header, .containerBG .container .booking-select-coach .booking-select-coach-top .booking-select-coach-list .booking-select-coach-card .booking-select-coach-select-list .booking-select-coach-select-list-header, .containerBG .container .booking-select-filter .recommend-booking .recommend-booking-location-list .recommend-booking-location-group .recommend-booking-location-group-list .recommend-booking-location-card .medium, .containerBG .container .booking-select-filter .booking-court-box .select-box .button, .containerBG .container .booking-select-filter .booking-court-box .select-box .text, .book-card-single-row .medium, .book-card-single-row.multi::after, .book-card-2-row .book-card-2-row-row .book-card-2-row-amount, .book-card-2-row .book-card-2-row-row.header .coach, .book-card-2-row .book-card-2-row-row.header .court {
+.prompt-medium, .containerBG .container .booking-summary .booking-summary-bottom .booking-summary-btn-rol .booking-summary-btn, .containerBG .container .booking-summary .booking-summary-bottom .booking-summary-col .booking-summary-row .booking-summary-header, .containerBG .container .booking-summary .booking-summary-top .booking-summary-list .booking-summary-card .booking-summary-select-list .booking-summary-coach-header, .containerBG .container .booking-summary .booking-summary-top .booking-summary-select-all, .containerBG .container .booking-select-coach .booking-select-coach-bottom .booking-select-coach-col .booking-select-coach-row .booking-select-coach-header, .containerBG .container .booking-select-coach .booking-select-coach-top .booking-select-coach-list .booking-select-coach-card .booking-select-coach-select-list .booking-select-coach-select-list-header, .containerBG .container .booking-select-filter .recommend-booking .recommend-booking-location-list .recommend-booking-location-group .recommend-booking-location-group-list .recommend-booking-location-card .medium, .containerBG .container .booking-select-filter .booking-court-box .select-box .button, .containerBG .container .booking-select-filter .booking-court-box .select-box .text, .book-card-single-row .medium, .book-card-single-row.multi::after, .book-card-2-row .book-card-2-row-row .book-card-2-row-amount, .book-card-2-row .book-card-2-row-row.header .coach, .book-card-2-row .book-card-2-row-row.header .court, .book-card-2-row.disable .book-card-2-row-row .book-card-2-row-amount {
   font-family: "Prompt", sans-serif;
   font-weight: 500;
   font-style: normal;
@@ -382,6 +382,15 @@ body {
   background-color: #fff;
   border: calc(0.25 * var(--perwidth)) solid #dddddd;
   border-radius: calc(4 * var(--perwidth) + 0%);
+}
+.book-card-2-row.disable {
+  background-color: #f3f3f3;
+  box-shadow: 0px 4px 0px 0px rgba(0, 0, 0, 0.0509803922);
+  opacity: 0.75;
+}
+.book-card-2-row.disable .book-card-2-row-row .book-card-2-row-amount {
+  color: #ef1414;
+  text-transform: uppercase;
 }
 .book-card-2-row.select {
   background-color: #f3f3f3;

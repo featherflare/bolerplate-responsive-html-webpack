@@ -120,6 +120,7 @@
       position: relative;
       @include width(0, 100%);
       .payment-method-card {
+        position: relative;
         @include width(-10, 100%);
         background-color: $textread-light-color;
         @include border(0.25, $border-color);
@@ -129,7 +130,23 @@
         box-shadow: $button-shadow;
         @extend .prompt-light;
         @include fontstyle(4.5, $textread-medium-color, left, 1.5);
+        .payment-method-card-divider {
+          @include width(0, 100%);
+          @include height(0.25);
+          @include padding1(0.125);
+          background-color: $border-color;
+          @include margin2(1, 0);
+        }
         .payment-method-card-row {
+          .payment-method-card-wallet- {
+            @include fontstyle(4.5, $textread-medium-color, left, 1.5);
+            &text {
+              @extend .prompt-medium;
+            }
+            &amount {
+              @extend .prompt-semibold;
+            }
+          }
           @include fontstyle(4.5, $textread-color, left, 1.5);
           @include flex(space-between, flex-start);
           .payment-method-card-col {
@@ -287,6 +304,76 @@
             }
           }
         }
+      }
+    }
+  }
+}
+
+.payment-modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 9999;
+
+  &.show {
+    display: block;
+    .payment-container {
+      bottom: 0;
+    }
+  }
+
+  .payment-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .payment-container {
+    position: fixed;
+    @include width(88);
+    @extend .prompt-semibold;
+    margin: auto;
+    background: #fff;
+    max-height: calc(100dvh - (46 * var(--perwidth)));
+    @include padding4(10, 6, 20, 6);
+    @include border-radius4(10, 10, 0, 0);
+    filter: drop-shadow(0px -4px 8px rgba(0, 0, 0, 0.15));
+    backdrop-filter: blur(20.5px);
+    bottom: calc(-180 * var(--perwidth));
+    transition: bottom 0.3s ease;
+    left: 50%;
+    transform: translateX(-50%);
+    .payment-header {
+      @include fontstyle(4.5, $primary-color, center, 1);
+      @include height(10);
+      @include padding2(2.75, 0);
+    }
+
+    .payment-body {
+      position: relative;
+      @include height(-56, 100dvh);
+
+      .payment-list {
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        max-height: calc(100% - (3 * var(--perwidth)));
+      }
+
+      .payment-btn {
+        @include border-radius(10);
+        @include flex(center, center, 2.5);
+        @extend .prompt-semibold;
+        @include fontstyle(4.5, $primary-color, right, 1);
+        @include margin4(4, 23, 0, 23);
+        width: min-content;
+        word-wrap: normal;
+        white-space: nowrap;
+        @include padding2(3.5, 16);
+        background-color: $primary-color;
+        box-shadow: $button-shadow;
+        color: #fff;
       }
     }
   }

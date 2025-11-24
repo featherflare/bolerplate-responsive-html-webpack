@@ -36,13 +36,13 @@
   font-style: normal;
 }
 
-.prompt-medium, .container .payment-QR .payment-QR-bottom .payment-QR-card .payment-QR-card-col, .container .payment-QR .payment-QR-top .payment-QR-amount, .container .payment-QR .payment-QR-top .payment-QR-text, .container .payment-QR .payment-QR-top .payment-QR-header, .container .payment-method .payment-method-bottom .payment-method-card .payment-method-card-row .payment-method-card-col .payment-method-card-tol, .container .payment-method .payment-method-top .payment-method-type .payment-method-type-box .payment-method-type-box-row .payment-method-type-box-title, .container .payment-method .payment-method-top .payment-method-header, .book-card-single-row .medium, .book-card-single-row.multi::after, .book-card-2-row .book-card-2-row-row .book-card-2-row-amount, .book-card-2-row .book-card-2-row-row.header .coach, .book-card-2-row .book-card-2-row-row.header .court {
+.prompt-medium, .container .payment-QR .payment-QR-bottom .payment-QR-card .payment-QR-card-col, .container .payment-QR .payment-QR-top .payment-QR-amount, .container .payment-QR .payment-QR-top .payment-QR-text, .container .payment-QR .payment-QR-top .payment-QR-header, .container .payment-method .payment-method-bottom .payment-method-card .payment-method-card-row .payment-method-card-col .payment-method-card-tol, .container .payment-method .payment-method-bottom .payment-method-card .payment-method-card-row .payment-method-card-wallet-text, .container .payment-method .payment-method-top .payment-method-type .payment-method-type-box .payment-method-type-box-row .payment-method-type-box-title, .container .payment-method .payment-method-top .payment-method-header, .book-card-single-row .medium, .book-card-single-row.multi::after, .book-card-2-row .book-card-2-row-row .book-card-2-row-amount, .book-card-2-row .book-card-2-row-row.header .coach, .book-card-2-row .book-card-2-row-row.header .court, .book-card-2-row.disable .book-card-2-row-row .book-card-2-row-amount {
   font-family: "Prompt", sans-serif;
   font-weight: 500;
   font-style: normal;
 }
 
-.prompt-semibold, .container .payment-QR .payment-QR-top .payment-QR-btn, .container .payment-method .payment-method-bottom .payment-method-btn, .container .payment-method .payment-method-bottom .payment-method-card .payment-method-card-row .payment-method-card-col .payment-method-card-amount, .container .payment-method .payment-method-top .payment-method-remark, .containerBG .appbar .appbar-title {
+.prompt-semibold, .payment-modal .payment-container .payment-body .payment-btn, .payment-modal .payment-container, .container .payment-QR .payment-QR-top .payment-QR-btn, .container .payment-method .payment-method-bottom .payment-method-btn, .container .payment-method .payment-method-bottom .payment-method-card .payment-method-card-row .payment-method-card-col .payment-method-card-amount, .container .payment-method .payment-method-bottom .payment-method-card .payment-method-card-row .payment-method-card-wallet-amount, .container .payment-method .payment-method-top .payment-method-remark, .containerBG .appbar .appbar-title {
   font-family: "Prompt", sans-serif;
   font-weight: 600;
   font-style: normal;
@@ -300,6 +300,15 @@ body {
   background-color: #fff;
   border: calc(0.25 * var(--perwidth)) solid #dddddd;
   border-radius: calc(4 * var(--perwidth) + 0%);
+}
+.book-card-2-row.disable {
+  background-color: #f3f3f3;
+  box-shadow: 0px 4px 0px 0px rgba(0, 0, 0, 0.0509803922);
+  opacity: 0.75;
+}
+.book-card-2-row.disable .book-card-2-row-row .book-card-2-row-amount {
+  color: #ef1414;
+  text-transform: uppercase;
 }
 .book-card-2-row.select {
   background-color: #f3f3f3;
@@ -638,6 +647,7 @@ body {
   width: calc(0 * var(--perwidth) + 100%);
 }
 .container .payment-method .payment-method-bottom .payment-method-card {
+  position: relative;
   width: calc(-10 * var(--perwidth) + 100%);
   background-color: #f3f3f3;
   border: calc(0.25 * var(--perwidth)) solid #dddddd;
@@ -650,6 +660,13 @@ body {
   text-align: left;
   line-height: 1.5;
 }
+.container .payment-method .payment-method-bottom .payment-method-card .payment-method-card-divider {
+  width: calc(0 * var(--perwidth) + 100%);
+  height: calc(0.25 * var(--perwidth) + 0%);
+  padding: calc(0.125 * var(--perwidth) + 0%);
+  background-color: #dddddd;
+  margin: calc(1 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
 .container .payment-method .payment-method-bottom .payment-method-card .payment-method-card-row {
   font-size: calc(4.5 * var(--perwidth));
   color: #333333;
@@ -659,6 +676,12 @@ body {
   justify-content: space-between;
   align-items: flex-start;
   gap: calc(0 * var(--perwidth));
+}
+.container .payment-method .payment-method-bottom .payment-method-card .payment-method-card-row .payment-method-card-wallet- {
+  font-size: calc(4.5 * var(--perwidth));
+  color: #c1c1c1;
+  text-align: left;
+  line-height: 1.5;
 }
 .container .payment-method .payment-method-bottom .payment-method-card .payment-method-card-row .payment-method-card-col {
   font-size: calc(4 * var(--perwidth));
@@ -859,4 +882,77 @@ body {
   background-position: 0% 50%;
   background-repeat: no-repeat;
   background-size: contain;
+}
+
+.payment-modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 9999;
+}
+.payment-modal.show {
+  display: block;
+}
+.payment-modal.show .payment-container {
+  bottom: 0;
+}
+.payment-modal .payment-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+.payment-modal .payment-container {
+  position: fixed;
+  width: calc(88 * var(--perwidth) + 0%);
+  margin: auto;
+  background: #fff;
+  max-height: calc(100dvh - 46 * var(--perwidth));
+  padding: calc(10 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%) calc(20 * var(--perwidth) + 0%) calc(6 * var(--perwidth) + 0%);
+  border-radius: calc(10 * var(--perwidth) + 0%) calc(10 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+  filter: drop-shadow(0px -4px 8px rgba(0, 0, 0, 0.15));
+  -webkit-backdrop-filter: blur(20.5px);
+          backdrop-filter: blur(20.5px);
+  bottom: calc(-180 * var(--perwidth));
+  transition: bottom 0.3s ease;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.payment-modal .payment-container .payment-header {
+  font-size: calc(4.5 * var(--perwidth));
+  color: #10183f;
+  text-align: center;
+  line-height: 1;
+  height: calc(10 * var(--perwidth) + 0%);
+  padding: calc(2.75 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%);
+}
+.payment-modal .payment-container .payment-body {
+  position: relative;
+  height: calc(-56 * var(--perwidth) + 100dvh);
+}
+.payment-modal .payment-container .payment-body .payment-list {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  max-height: calc(100% - 3 * var(--perwidth));
+}
+.payment-modal .payment-container .payment-body .payment-btn {
+  border-radius: calc(10 * var(--perwidth) + 0%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: calc(2.5 * var(--perwidth));
+  font-size: calc(4.5 * var(--perwidth));
+  color: #10183f;
+  text-align: right;
+  line-height: 1;
+  margin: calc(4 * var(--perwidth) + 0%) calc(23 * var(--perwidth) + 0%) calc(0 * var(--perwidth) + 0%) calc(23 * var(--perwidth) + 0%);
+  width: -moz-min-content;
+  width: min-content;
+  word-wrap: normal;
+  white-space: nowrap;
+  padding: calc(3.5 * var(--perwidth) + 0%) calc(16 * var(--perwidth) + 0%);
+  background-color: #10183f;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.1490196078);
+  color: #fff;
 }/*# sourceMappingURL=payment.css.map */
