@@ -81,6 +81,7 @@ function initPayment({ paymentMethod, transDetail }) {
         classPrefix: 'payment-detail',
         defaultSelected: false,
         removable: false,
+        showCoach: false,
       })
       list.appendChild(card)
     })

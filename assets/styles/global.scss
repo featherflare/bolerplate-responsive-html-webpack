@@ -509,12 +509,15 @@ body {
     &.header {
       width: 100%;
       @extend .prompt-bold;
-      @include flex(flex-start, center, 2);
+      @include flex(flex-start, start, 2);
+      white-space: nowrap;
       .court {
         @extend .prompt-medium;
+        white-space: pre-line;
       }
       .coach {
         @extend .prompt-medium;
+        white-space: pre-line;
       }
       .team {
         background-color: $box-color;
