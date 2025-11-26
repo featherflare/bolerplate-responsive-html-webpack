@@ -32,6 +32,11 @@ function initPayment({ paymentMethod, transDetail }) {
   const paymentMethodCard = document.querySelector('.payment-method-card')
   const paymentModal = document.getElementById('paymentModal')
   const paymentBody = document.getElementById('paymentBody')
+  const paymentMethodRemark = document.querySelector('.payment-method-remark')
+
+  console.log(Storage.getContent())
+
+  paymentMethodRemark.innerHTML = Storage.getContent().paymentTerm
 
   if (paymentMethodCard && paymentModal) {
     if (!paymentMethodCard.dataset.modalBound) {

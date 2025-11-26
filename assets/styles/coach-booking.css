@@ -455,8 +455,15 @@ body {
   width: 100%;
   display: flex;
   justify-content: flex-start;
-  align-items: center;
+  align-items: start;
   gap: calc(2 * var(--perwidth));
+  white-space: nowrap;
+}
+.book-card-2-row .book-card-2-row-row.header .court {
+  white-space: pre-line;
+}
+.book-card-2-row .book-card-2-row-row.header .coach {
+  white-space: pre-line;
 }
 .book-card-2-row .book-card-2-row-row.header .team {
   background-color: #dadada;

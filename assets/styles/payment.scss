@@ -100,7 +100,11 @@
         @include padding2(2, 6);
         @extend .prompt-semibold;
         @include fontstyle(4, $textread-color, left, 1.5);
-        .payment-method-remark-detail {
+        p {
+          @extend .prompt-semibold;
+          @include fontstyle(4, $textread-color, left, 1.5);
+        }
+        li {
           list-style: none;
           position: relative;
           @include padding4(0, 0, 0, 4);

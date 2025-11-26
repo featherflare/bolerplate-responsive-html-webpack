@@ -33,6 +33,12 @@ export default class Storage {
     walletBalance: '',
     zipcode: '',
   }
+
+  static contentData = {
+    paymentTerm: '',
+    privacyLink: '',
+    termLink: '',
+  }
   static setLogin({ mobile, code, token }) {
     Storage.loginData = {
       mobile: mobile,
@@ -104,5 +110,17 @@ export default class Storage {
 
   static getProfile() {
     return Storage.profileData
+  }
+
+  static setContent({ paymentTerm, privacyLink, termLink }) {
+    Storage.contentData = {
+      paymentTerm: paymentTerm,
+      privacyLink: privacyLink,
+      termLink: termLink,
+    }
+  }
+
+  static getContent() {
+    return Storage.contentData
   }
 }

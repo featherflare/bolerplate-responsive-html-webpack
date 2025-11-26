@@ -44,6 +44,15 @@ export default class Alert {
             height: 100dvh;
             z-index: 999;
             background-color: #000000b7;
+            @media (max-aspect-ratio: 1/1.7) {
+              width: 100dvw;
+              margin: 0;
+            }
+
+            @media (min-aspect-ratio: 1/1.7) {
+              width: calc(100dvh * 1 / 1.7);
+              margin: 0 auto;
+            }
         }
 
         .alert-bg .alert-box {

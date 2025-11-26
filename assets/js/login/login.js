@@ -2,11 +2,36 @@ import NetworkAPI from '../api/networkapi.js'
 import NetworkService from '../api/networkservice.js'
 import Alert from '../util/alert.js'
 import Cookie from '../util/cookie.js'
+import { goToLogin } from '../util/navigation.js'
 import { push } from '../util/router.js'
 import Storage from '../util/storage.js'
 
 function initLogin() {
+  getContent()
   setLineLogin()
+}
+
+async function getContent() {
+  const accessToken = Cookie.getCookie({ key: 'accessToken' })
+  const service = new NetworkService()
+
+  try {
+    const response = await service.getMethod({
+      api: NetworkAPI.getContent,
+      header: {},
+    })
+    console.log('Response:', response)
+
+    Storage.setContent({
+      paymentTerm: response.paymentTerm,
+      privacyLink: response.privacyLink,
+      termLink: response.termLink,
+    })
+
+    setTimeout(() => {}, 0)
+  } catch (e) {
+    goToLogin()
+  }
 }
 
 function setLineLogin() {
@@ -14,6 +39,9 @@ function setLineLogin() {
   const loginBottom = document.querySelector('.login-bottom')
   const loginChange = document.querySelector('.login-change.mobile')
   const loginButton = document.querySelector('.login-button.line')
+  const privacy = document.querySelector('.privacy')
+
+  
 
   backBtn.style.display = 'none'
   loginBottom.style.display = 'none'
@@ -106,6 +134,8 @@ function setLogin() {
 
   var policyVal = false
   var mobileNumber = ''
+  inputField.value = ''
+  loginPolicy.checked = false
 
   inputField.removeEventListener
   loginPolicy.removeEventListener
@@ -118,8 +148,7 @@ function setLogin() {
   loginBottom.style.display = 'block'
 
   loginInput.style.display = 'flex'
-  inputDesc.innerHTML =
-    'Please verify your phone number then accept Privacy Policy and Term &amp; Conditions'
+  inputDesc.innerHTML = ''
   otpInput.style.display = 'none'
   otpTimer.style.display = 'none'
   otpCode.style.display = 'none'
@@ -209,6 +238,7 @@ async function sendMobileLogin({ isCheck, mobileNumber }) {
     })
   } catch (error) {
     console.error('Login failed:', error)
+    goToLogin()
   }
 
   console.log(isCheck, mobileNumber)

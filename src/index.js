@@ -9,6 +9,7 @@ import Storage from '../assets/js/util/storage.js'
 import { handleApiError } from '../assets/js/util/errorHandler.js'
 import { format } from 'date-fns'
 import { enUS } from 'date-fns/locale'
+import { formatNumber } from '../assets/js/util/formatters.js'
 
 console.log('test')
 let selectedLocation
@@ -147,6 +148,29 @@ async function getBookingUpcoming() {
   }
 }
 
+async function getContent() {
+  const accessToken = Cookie.getCookie({ key: 'accessToken' })
+  const service = new NetworkService()
+
+  try {
+    const response = await service.getMethod({
+      api: NetworkAPI.getContent,
+      header: { Authorization: `bearer ${accessToken}` },
+    })
+    console.log('Response:', response)
+
+    Storage.setContent({
+      paymentTerm: response.paymentTerm,
+      privacyLink: response.privacyLink,
+      termLink: response.termLink,
+    })
+
+    setTimeout(() => {}, 0)
+  } catch (e) {
+    goToLogin()
+  }
+}
+
 async function getData() {
   const accessToken = Cookie.getCookie({ key: 'accessToken' })
   if (accessToken === null || accessToken === 'null') {
@@ -154,6 +178,7 @@ async function getData() {
     return goToLogin()
   } else {
     await getprofile()
+    await getContent()
     await getLocation()
     await getCoachList()
     await getBookingUpcoming()
@@ -214,10 +239,7 @@ function renderDashboard() {
   coachsCount[0].innerHTML = profile.totalcoach
   review[0].innerHTML = '(' + profile.totalreview + ')'
   courtsCount[0].innerHTML = profile.totalcourt
-  walletTotalNum[0].innerHTML = profile.walletBalance.slice(
-    0,
-    profile.walletBalance.length - 2
-  )
+  walletTotalNum[0].innerHTML = formatNumber(profile.walletBalance)
 }
 
 function renderBookingUpcoming(container, groups) {

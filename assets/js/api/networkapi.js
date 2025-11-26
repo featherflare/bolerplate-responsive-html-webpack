@@ -15,6 +15,9 @@ class NetworkAPI {
     }
   }
 
+  //Content
+  static getContent = '/api/v2/content'
+
   //Auth
   static mobileLogin = '/api/v2/auth/mobilelogin'
   static mobileVerify = '/api/v2/auth/mobileverify'
